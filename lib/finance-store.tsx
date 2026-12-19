@@ -6,9 +6,57 @@ import React, {
   useCallback,
   useSyncExternalStore,
 } from "react";
-import { FinanceInvoice, InvoiceStatus, JtpsItem } from "./types";
+import { FinanceInvoice, InvoiceStatus, JtpsItem, TenantAdmission } from "./types";
 
 const STORAGE_KEY = "fhl_finance_tracking_v3";
+const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_v2";
+
+function addMonthsIso(isoDate: string, months: number): string {
+  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate;
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const target = new Date(y, m - 1 + months, 1);
+  const maxDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+  target.setDate(Math.min(d, maxDay));
+  return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(target.getDate()).padStart(2, "0")}`;
+}
+
+function syncAdmissionRenewal(inv: FinanceInvoice) {
+  if (typeof window === "undefined") return;
+  try {
+    const raw = window.localStorage.getItem(ADMISSION_STORAGE_KEY);
+    if (!raw) return;
+    const list = JSON.parse(raw) as TenantAdmission[];
+    if (!Array.isArray(list)) return;
+
+    const months = Math.max(1, inv.jumlahPeriode || 1);
+    let updated = false;
+    const nextList = list.map((adm) => {
+      const sameUnit =
+        adm.kodeProperty === inv.kodeProperty &&
+        adm.nomorProperty === inv.nomorProperty;
+      const sameName =
+        adm.nama.trim().toLowerCase() === inv.namaPenyewa.trim().toLowerCase();
+      if (!sameUnit && !sameName) return adm;
+
+      updated = true;
+      const prevMonths = Number(String(adm.masaSewa || "0").replace(/\D/g, "")) || 0;
+      return {
+        ...adm,
+        masaSewa: String(prevMonths + months),
+        tanggalSelesaiKontrak: adm.tanggalSelesaiKontrak
+          ? addMonthsIso(adm.tanggalSelesaiKontrak, months)
+          : adm.tanggalSelesaiKontrak,
+      };
+    });
+
+    if (updated) {
+      window.localStorage.setItem(ADMISSION_STORAGE_KEY, JSON.stringify(nextList));
+      window.dispatchEvent(new Event("fhl_admission_updated"));
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 interface FinanceState {
   invoices: FinanceInvoice[];
@@ -169,6 +217,7 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
   const updateInvoice = useCallback(
     (id: string, data: Partial<FinanceInvoice>) => {
       const current = getSnapshot();
+      const newlyPaidInvoices: FinanceInvoice[] = [];
       const nextInvoices = current.invoices.map((inv) => {
         if (inv.id !== id) return inv;
         const merged = { ...inv, ...data };
@@ -180,11 +229,53 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
         } else if (merged.status === "Paid" || merged.status === "Partial") {
           nextStatus = "Unpaid";
         }
-        return { ...merged, status: nextStatus };
+        const shouldExtend = nextStatus === "Paid" && !inv.extendedLease;
+        const finalized: FinanceInvoice = {
+          ...merged,
+          status: nextStatus,
+          extendedLease: shouldExtend ? true : merged.extendedLease,
+        };
+        if (shouldExtend) {
+          newlyPaidInvoices.push(finalized);
+        }
+        return finalized;
       });
+
+      const generatedNext: FinanceInvoice[] = [];
+      newlyPaidInvoices.forEach((paidInv, idx) => {
+        syncAdmissionRenewal(paidInv);
+        const months = Math.max(1, paidInv.jumlahPeriode || 1);
+        const nextDue = addMonthsIso(paidInv.jatuhTempo, months);
+        const alreadyExists = nextInvoices.some(
+          (x) =>
+            x.kodeProperty === paidInv.kodeProperty &&
+            x.nomorProperty === paidInv.nomorProperty &&
+            x.jatuhTempo === nextDue
+        );
+        if (!alreadyExists && nextDue) {
+          const seq = String(current.invoices.length + idx + 1).padStart(3, "0");
+          const rentBase = paidInv.biayaSewa || paidInv.jumlahTagihan;
+          generatedNext.push({
+            id: `INV-${seq}-${Date.now().toString().slice(-3)}`,
+            nomorInvoice: `INV/FHL/${nextDue.slice(5, 7)}/${nextDue.slice(0, 4)}/${seq}`,
+            kodeProperty: paidInv.kodeProperty,
+            nomorProperty: paidInv.nomorProperty,
+            namaPenyewa: paidInv.namaPenyewa,
+            status: "Unpaid",
+            jatuhTempo: nextDue,
+            jumlahTagihan: rentBase * months,
+            terbayar: 0,
+            biayaSewa: rentBase,
+            jumlahPeriode: months,
+            createdAt: new Date().toISOString(),
+          });
+        }
+      });
+
+      const allInvoices = [...generatedNext, ...nextInvoices];
       writeSnapshot({
-        invoices: nextInvoices,
-        jtpsList: syncJtpsWithInvoices(current.jtpsList, nextInvoices),
+        invoices: allInvoices,
+        jtpsList: syncJtpsWithInvoices(current.jtpsList, allInvoices),
       });
     },
     []
@@ -192,17 +283,61 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
 
   const recordInvoicePayment = useCallback((id: string, amount: number) => {
     const current = getSnapshot();
+    const newlyPaidInvoices: FinanceInvoice[] = [];
     const nextInvoices = current.invoices.map((inv) => {
       if (inv.id !== id) return inv;
       const nextPaid = Math.min(inv.jumlahTagihan, inv.terbayar + amount);
       let nextStatus: InvoiceStatus = "Unpaid";
       if (nextPaid >= inv.jumlahTagihan) nextStatus = "Paid";
       else if (nextPaid > 0) nextStatus = "Partial";
-      return { ...inv, terbayar: nextPaid, status: nextStatus };
+      const shouldExtend = nextStatus === "Paid" && !inv.extendedLease;
+      const finalized: FinanceInvoice = {
+        ...inv,
+        terbayar: nextPaid,
+        status: nextStatus,
+        extendedLease: shouldExtend ? true : inv.extendedLease,
+      };
+      if (shouldExtend) {
+        newlyPaidInvoices.push(finalized);
+      }
+      return finalized;
     });
+
+    const generatedNext: FinanceInvoice[] = [];
+    newlyPaidInvoices.forEach((paidInv, idx) => {
+      syncAdmissionRenewal(paidInv);
+      const months = Math.max(1, paidInv.jumlahPeriode || 1);
+      const nextDue = addMonthsIso(paidInv.jatuhTempo, months);
+      const alreadyExists = nextInvoices.some(
+        (x) =>
+          x.kodeProperty === paidInv.kodeProperty &&
+          x.nomorProperty === paidInv.nomorProperty &&
+          x.jatuhTempo === nextDue
+      );
+      if (!alreadyExists && nextDue) {
+        const seq = String(current.invoices.length + idx + 1).padStart(3, "0");
+        const rentBase = paidInv.biayaSewa || paidInv.jumlahTagihan;
+        generatedNext.push({
+          id: `INV-${seq}-${Date.now().toString().slice(-3)}`,
+          nomorInvoice: `INV/FHL/${nextDue.slice(5, 7)}/${nextDue.slice(0, 4)}/${seq}`,
+          kodeProperty: paidInv.kodeProperty,
+          nomorProperty: paidInv.nomorProperty,
+          namaPenyewa: paidInv.namaPenyewa,
+          status: "Unpaid",
+          jatuhTempo: nextDue,
+          jumlahTagihan: rentBase * months,
+          terbayar: 0,
+          biayaSewa: rentBase,
+          jumlahPeriode: months,
+          createdAt: new Date().toISOString(),
+        });
+      }
+    });
+
+    const allInvoices = [...generatedNext, ...nextInvoices];
     writeSnapshot({
-      invoices: nextInvoices,
-      jtpsList: syncJtpsWithInvoices(current.jtpsList, nextInvoices),
+      invoices: allInvoices,
+      jtpsList: syncJtpsWithInvoices(current.jtpsList, allInvoices),
     });
   }, []);
 

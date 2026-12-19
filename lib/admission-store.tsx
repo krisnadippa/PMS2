@@ -130,10 +130,13 @@ function subscribe(listener: () => void) {
   const onStorage = (e: StorageEvent) => {
     if (e.key === STORAGE_KEY) listener();
   };
+  const onCustom = () => listener();
   window.addEventListener("storage", onStorage);
+  window.addEventListener("fhl_admission_updated", onCustom);
   return () => {
     listeners.delete(listener);
     window.removeEventListener("storage", onStorage);
+    window.removeEventListener("fhl_admission_updated", onCustom);
   };
 }
 

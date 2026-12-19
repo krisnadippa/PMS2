@@ -97,6 +97,7 @@ export interface FinanceInvoice {
   biayaSewa?: number;
   jumlahPeriode?: number;
   cashOuts?: InvoiceCashOutItem[];
+  extendedLease?: boolean;
   createdAt: string;
 }
 
