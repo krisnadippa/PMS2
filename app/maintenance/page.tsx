@@ -263,7 +263,7 @@ export default function MaintenanceListPage() {
                     </td>
 
                     <td className="py-3.5 px-4 align-middle whitespace-nowrap">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-col items-start gap-1">
                         <span
                           className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                             WORK_STATUS_BADGE[item.statusPekerjaan]
