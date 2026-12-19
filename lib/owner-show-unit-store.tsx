@@ -13,7 +13,7 @@ import {
   OwnerSurveyStatus,
 } from "./types";
 
-const STORAGE_KEY = "fhl_owner_show_unit_v2";
+const STORAGE_KEY = "fhl_owner_show_unit_v3";
 
 interface OwnerShowUnitState {
   surveys: OwnerShowUnit[];
@@ -114,7 +114,7 @@ const INITIAL_STATE: OwnerShowUnitState = {
       ktpOwnerPhoto: null,
       pksSignedFile: null,
       unitPhotos: [null, null, null],
-      status: "Menunggu PKS",
+      status: "Aktif",
       createdAt: "2026-12-15T10:00:00.000Z",
     },
     {

@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { AdmissionStatus, TenantAdmission } from "./types";
 
-const STORAGE_KEY = "fhl_tenant_admissions_v2";
+const STORAGE_KEY = "fhl_tenant_admissions_v3";
 
 const INITIAL_ADMISSIONS: TenantAdmission[] = [
   {
@@ -72,7 +72,7 @@ const INITIAL_ADMISSIONS: TenantAdmission[] = [
     ktpPhoto: null,
     unitPhotos: [null, null, null],
     signedContractFile: null,
-    status: "Menunggu TTD",
+    status: "Aktif",
     createdAt: "2026-12-15T10:00:00.000Z",
   },
   {
