@@ -135,6 +135,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {/* Brand */}
         <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200">
           <Link
+            prefetch={false}
             href="/"
             onClick={closeMobile}
             className="flex items-center gap-3 overflow-hidden"
@@ -172,6 +173,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
           {/* Dashboard */}
           <Link
+            prefetch={false}
             href="/"
             onClick={closeMobile}
             className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors ${
@@ -230,6 +232,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {!sidebarCollapsed && showUnitOpen && (
               <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
                 <Link
+            prefetch={false}
                   href="/show-unit/create"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -249,6 +252,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/show-unit"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -268,6 +272,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/admission"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -287,6 +292,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/show-unit/riwayat"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -350,6 +356,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {!sidebarCollapsed && ownerShowUnitOpen && (
               <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
                 <Link
+            prefetch={false}
                   href="/owner-show-unit/create"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -369,6 +376,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/owner-show-unit"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -390,6 +398,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/owner-admission"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -409,6 +418,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/owner-show-unit/riwayat"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -472,6 +482,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {!sidebarCollapsed && additionalOpen && (
               <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
                 <Link
+            prefetch={false}
                   href="/additional-request/create"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -491,6 +502,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/additional-request/parking/create"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -510,6 +522,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/additional-request"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -573,6 +586,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {!sidebarCollapsed && maintenanceOpen && (
               <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
                 <Link
+            prefetch={false}
                   href="/maintenance/create"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -592,6 +606,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/maintenance"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -653,6 +668,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {!sidebarCollapsed && materialOpen && (
               <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
                 <Link
+            prefetch={false}
                   href="/material/create"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -672,6 +688,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/material"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -691,6 +708,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/material/stock"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -710,6 +728,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/material/vendor-payment"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -729,6 +748,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/material/vendors"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -792,6 +812,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {!sidebarCollapsed && financeOpen && (
               <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
                 <Link
+            prefetch={false}
                   href="/finance/invoices/create"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -811,6 +832,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/finance/invoices"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -832,6 +854,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/finance/jtps"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -893,6 +916,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {!sidebarCollapsed && ownerFinanceOpen && (
               <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
                 <Link
+            prefetch={false}
                   href="/finance-owner/dsp"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -912,6 +936,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/finance-owner/transfer"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -931,6 +956,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/finance-owner/transfer-list"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -950,6 +976,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/finance-owner/deposit"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -1002,6 +1029,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {!sidebarCollapsed && masterDataOpen && (
               <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
                 <Link
+            prefetch={false}
                   href="/master-data/property"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -1021,6 +1049,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/master-data/unit"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -1040,6 +1069,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/master-data/owner"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -1059,6 +1089,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/master-data/tenant"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -1078,6 +1109,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/master-data/pic"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -1130,6 +1162,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {!sidebarCollapsed && reportOpen && (
               <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
                 <Link
+            prefetch={false}
                   href="/report/revenue"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -1149,6 +1182,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/report/tiering"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -1168,6 +1202,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
 
                 <Link
+            prefetch={false}
                   href="/report/cs-tr"
                   onClick={closeMobile}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
@@ -1277,6 +1312,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                                 Work Order ({activeWorkOrders.length})
                               </span>
                               <Link
+            prefetch={false}
                                 href="/maintenance"
                                 onClick={() => setNotifOpen(false)}
                                 className="text-[11px] font-semibold text-[#EA580C] hover:underline"
@@ -1327,6 +1363,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                                 Tenant Show Unit ({scheduledTenantShow.length})
                               </span>
                               <Link
+            prefetch={false}
                                 href="/show-unit"
                                 onClick={() => setNotifOpen(false)}
                                 className="text-[11px] font-semibold text-[#EA580C] hover:underline"
@@ -1377,6 +1414,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                                 Owner Show Unit ({scheduledOwnerShow.length})
                               </span>
                               <Link
+            prefetch={false}
                                 href="/owner-show-unit"
                                 onClick={() => setNotifOpen(false)}
                                 className="text-[11px] font-semibold text-[#EA580C] hover:underline"
@@ -1427,6 +1465,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                                 Additional Request ({pendingAdditional.length})
                               </span>
                               <Link
+            prefetch={false}
                                 href="/additional-request"
                                 onClick={() => setNotifOpen(false)}
                                 className="text-[11px] font-semibold text-[#EA580C] hover:underline"
@@ -1467,6 +1506,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                                 Penagihan Belum Lunas ({unpaidInvoices.length})
                               </span>
                               <Link
+            prefetch={false}
                                 href="/finance/invoices"
                                 onClick={() => setNotifOpen(false)}
                                 className="text-[11px] font-semibold text-[#EA580C] hover:underline"
