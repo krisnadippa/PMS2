@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { FinanceInvoice, InvoiceStatus, JtpsItem } from "./types";
 
-const STORAGE_KEY = "fhl_finance_tracking_v2";
+const STORAGE_KEY = "fhl_finance_tracking_v3";
 
 interface FinanceState {
   invoices: FinanceInvoice[];
@@ -31,34 +31,6 @@ const INITIAL_STATE: FinanceState = {
       jumlahPeriode: 1,
       createdAt: "2026-12-01T08:00:00.000Z",
     },
-    {
-      id: "INV-002",
-      nomorInvoice: "INV/FHL/XII/2026/002",
-      kodeProperty: "FHL-02",
-      nomorProperty: "FHL02 - A01",
-      namaPenyewa: "Dimas Anggara",
-      status: "Partial",
-      jatuhTempo: "2026-12-22",
-      jumlahTagihan: 5800000,
-      terbayar: 3000000,
-      biayaSewa: 5800000,
-      jumlahPeriode: 1,
-      createdAt: "2026-12-12T09:00:00.000Z",
-    },
-    {
-      id: "INV-003",
-      nomorInvoice: "INV/FHL/XII/2026/003",
-      kodeProperty: "FHL-03",
-      nomorProperty: "FHL03 - 02B",
-      namaPenyewa: "Nadia Kusuma",
-      status: "Overdue",
-      jatuhTempo: "2026-12-15",
-      jumlahTagihan: 8500000,
-      terbayar: 0,
-      biayaSewa: 8500000,
-      jumlahPeriode: 1,
-      createdAt: "2026-12-10T10:00:00.000Z",
-    },
   ],
   jtpsList: [
     {
@@ -72,30 +44,6 @@ const INITIAL_STATE: FinanceState = {
       sisaTagihan: 0,
       periodeBayar: "Per 1 Bulan",
       jatuhTempo: "2026-12-05",
-    },
-    {
-      id: "JTPS-002",
-      aptUnit: "FHL-02 • FHL02 - A01",
-      kodeProperty: "FHL-02",
-      status: "Mendekati JT",
-      namaPenyewa: "Dimas Anggara",
-      noWhatsapp: "085799022002",
-      hargaSewa: 5800000,
-      sisaTagihan: 2800000,
-      periodeBayar: "Per 1 Bulan",
-      jatuhTempo: "2026-12-22",
-    },
-    {
-      id: "JTPS-003",
-      aptUnit: "FHL-03 • FHL03 - 02B",
-      kodeProperty: "FHL-03",
-      status: "Jatuh Tempo",
-      namaPenyewa: "Nadia Kusuma",
-      noWhatsapp: "081977033003",
-      hargaSewa: 8500000,
-      sisaTagihan: 8500000,
-      periodeBayar: "Per 1 Bulan",
-      jatuhTempo: "2026-12-15",
     },
   ],
 };
