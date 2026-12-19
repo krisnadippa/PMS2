@@ -2,39 +2,57 @@
 
 import Link from "next/link";
 import {
-  CalendarCheck,
-  Clock,
-  Building2,
-  Receipt,
-  PlusCircle,
+  AlertTriangle,
   ArrowRight,
-  Phone,
+  CalendarCheck,
+  ClipboardList,
+  Package,
+  PlusCircle,
+  Receipt,
   UserCheck,
+  Wrench,
 } from "lucide-react";
 import { useShowUnits } from "@/lib/show-unit-store";
-import {
-  PROPERTY_OPTIONS,
-  formatIndonesianDate,
-  getPicLabel,
-  getPropertyLabel,
-} from "@/lib/types";
-import { StatusBadge } from "@/components/status-badge";
+import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
+import { useFinance } from "@/lib/finance-store";
+import { useWorkOrders } from "@/lib/maintenance-store";
+import { useAdditionalRequests } from "@/lib/additional-store";
+import { useMaterials } from "@/lib/material-store";
+import { formatIndonesianDate, getPicLabel } from "@/lib/types";
+
+function formatRp(n: number): string {
+  return "Rp " + Math.round(n || 0).toLocaleString("id-ID");
+}
 
 export default function DashboardPage() {
   const { requests } = useShowUnits();
+  const { surveys } = useOwnerShowUnits();
+  const { invoices } = useFinance();
+  const { workOrders } = useWorkOrders();
+  const { items: additionalItems } = useAdditionalRequests();
+  const { stocks } = useMaterials();
 
-  const totalRequests = requests.length;
-  const scheduledCount = requests.filter(
-    (r) => r.status === "Terjadwal"
-  ).length;
-  const dealCount = requests.filter((r) => r.status === "Deal").length;
+  // 1. Req Show Unit Tenant yang akan datang
+  const upcomingTenantShow = requests.filter((r) => r.status === "Terjadwal");
 
-  const totalUnits = PROPERTY_OPTIONS.reduce((acc, p) => acc + p.totalUnits, 0);
-  const occupiedUnits = PROPERTY_OPTIONS.reduce(
-    (acc, p) => acc + p.occupiedUnits,
-    0
+  // 2. Penagihan ke Tenant yang telat / belum lunas
+  const overdueInvoices = invoices.filter(
+    (inv) => inv.status === "Overdue" || inv.status === "Partial" || inv.status === "Unpaid"
   );
-  const occupancyRate = Math.round((occupiedUnits / totalUnits) * 100);
+
+  // 3. Jadwal Show Unit Owner
+  const upcomingOwnerShow = surveys.filter((s) => s.status === "Terjadwal");
+
+  // 4. Work Order aktif / hari ini
+  const activeWorkOrders = workOrders.filter(
+    (w) => w.statusPekerjaan !== "Selesai" && w.statusPekerjaan !== "Batal"
+  );
+
+  // 5. List Request (Additional & Parkir) yang diproses / aktif
+  const activeRequests = additionalItems.filter((i) => i.status === "Diproses");
+
+  // 6. Stok material di bawah / sama dengan 2
+  const criticalStocks = stocks.filter((s) => s.stok <= 2);
 
   return (
     <div className="space-y-6">
@@ -42,20 +60,20 @@ export default function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-[22px] font-bold text-slate-900 tracking-tight">
-            Dashboard
+            Dashboard Operasional
           </h1>
           <p className="text-[13px] text-slate-500 mt-0.5">
-            Ringkasan operasional manajemen apartemen, jadwal show unit, dan
-            penagihan.
+            Fokus pada agenda penting hari ini: show unit, penagihan telat, work order, request, dan stok kritis.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link
-            href="/show-unit"
+            href="/maintenance/create"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
           >
-            List Show Unit
+            <Wrench className="w-4 h-4 text-[#EA580C]" />
+            Buat Work Order
           </Link>
           <Link
             href="/show-unit/create"
@@ -67,209 +85,394 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl border border-slate-200 p-5">
+      {/* 6 Quick Priority Counters */}
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
+        <Link
+          href="/show-unit"
+          className="rounded-xl border border-slate-200 bg-white p-4 hover:border-[#EA580C]/50 transition-colors"
+        >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-              Total Show Unit
-            </span>
-            <div className="w-9 h-9 rounded-lg bg-[#FFFBEB] text-[#D97706] flex items-center justify-center">
-              <CalendarCheck className="w-[18px] h-[18px]" />
-            </div>
+            <span className="text-[11px] font-semibold text-slate-500">Show Unit Tenant</span>
+            <CalendarCheck className="w-4 h-4 text-[#EA580C]" />
           </div>
-          <div className="mt-3 text-2xl font-bold text-slate-900 tabular-nums">
-            {totalRequests}
+          <div className="mt-2 text-2xl font-bold text-slate-900">
+            {upcomingTenantShow.length}
           </div>
-          <p className="mt-1 text-xs text-slate-500">
-            <span className="font-semibold text-emerald-600">
-              {dealCount} Deal
-            </span>{" "}
-            dari seluruh request
-          </p>
-        </div>
+          <div className="mt-0.5 text-[11px] text-slate-400">Akan datang</div>
+        </Link>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-5">
+        <Link
+          href="/finance/invoices"
+          className="rounded-xl border border-slate-200 bg-white p-4 hover:border-rose-300 transition-colors"
+        >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-              Jadwal Terjadwal
-            </span>
-            <div className="w-9 h-9 rounded-lg bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center">
-              <Clock className="w-[18px] h-[18px]" />
-            </div>
+            <span className="text-[11px] font-semibold text-slate-500">Tagihan Telat</span>
+            <Receipt className="w-4 h-4 text-rose-600" />
           </div>
-          <div className="mt-3 text-2xl font-bold text-slate-900 tabular-nums">
-            {scheduledCount}
+          <div className="mt-2 text-2xl font-bold text-rose-600">
+            {overdueInvoices.length}
           </div>
-          <p className="mt-1 text-xs text-slate-500">
-            Menunggu kunjungan calon tenant
-          </p>
-        </div>
+          <div className="mt-0.5 text-[11px] text-slate-400">Perlu ditagih</div>
+        </Link>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-5">
+        <Link
+          href="/owner-show-unit"
+          className="rounded-xl border border-slate-200 bg-white p-4 hover:border-blue-300 transition-colors"
+        >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-              Okupansi Unit
-            </span>
-            <div className="w-9 h-9 rounded-lg bg-[#FFFBEB] text-[#D97706] flex items-center justify-center">
-              <Building2 className="w-[18px] h-[18px]" />
-            </div>
+            <span className="text-[11px] font-semibold text-slate-500">Show Unit Owner</span>
+            <UserCheck className="w-4 h-4 text-blue-600" />
           </div>
-          <div className="mt-3 text-2xl font-bold text-slate-900 tabular-nums">
-            {occupancyRate}%
+          <div className="mt-2 text-2xl font-bold text-slate-900">
+            {upcomingOwnerShow.length}
           </div>
-          <p className="mt-1 text-xs text-slate-500">
-            <span className="font-semibold text-slate-700">
-              {occupiedUnits}/{totalUnits}
-            </span>{" "}
-            unit terisi
-          </p>
-        </div>
+          <div className="mt-0.5 text-[11px] text-slate-400">Terjadwal</div>
+        </Link>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-5">
+        <Link
+          href="/maintenance"
+          className="rounded-xl border border-slate-200 bg-white p-4 hover:border-amber-300 transition-colors"
+        >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-              Tagihan Berjalan
-            </span>
-            <div className="w-9 h-9 rounded-lg bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center">
-              <Receipt className="w-[18px] h-[18px]" />
-            </div>
+            <span className="text-[11px] font-semibold text-slate-500">Work Order</span>
+            <Wrench className="w-4 h-4 text-amber-600" />
           </div>
-          <div className="mt-3 text-2xl font-bold text-slate-900 tabular-nums">
-            Rp 48.500.000
+          <div className="mt-2 text-2xl font-bold text-slate-900">
+            {activeWorkOrders.length}
           </div>
-          <p className="mt-1 text-xs text-slate-500">
-            <span className="font-semibold text-[#EA580C]">6 Invoice</span>{" "}
-            menunggu pembayaran
-          </p>
-        </div>
+          <div className="mt-0.5 text-[11px] text-slate-400">Aktif / Berjalan</div>
+        </Link>
+
+        <Link
+          href="/additional-request"
+          className="rounded-xl border border-slate-200 bg-white p-4 hover:border-sky-300 transition-colors"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-semibold text-slate-500">List Request</span>
+            <ClipboardList className="w-4 h-4 text-sky-600" />
+          </div>
+          <div className="mt-2 text-2xl font-bold text-slate-900">
+            {activeRequests.length}
+          </div>
+          <div className="mt-0.5 text-[11px] text-slate-400">Diproses</div>
+        </Link>
+
+        <Link
+          href="/material/stock"
+          className="rounded-xl border border-slate-200 bg-white p-4 hover:border-rose-300 transition-colors"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-semibold text-slate-500">Stok &le; 2</span>
+            <Package className="w-4 h-4 text-rose-600" />
+          </div>
+          <div className="mt-2 text-2xl font-bold text-rose-600">
+            {criticalStocks.length}
+          </div>
+          <div className="mt-0.5 text-[11px] text-slate-400">Perlu restock</div>
+        </Link>
       </div>
 
-      {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Recent Show Unit */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-            <div>
-              <h2 className="text-[15px] font-bold text-slate-900">
-                Request Show Unit Terbaru
+      {/* 6 Focused Operational Panels */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {/* 1. Req Show Unit Tenant yang Akan Datang */}
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+            <div className="flex items-center gap-2">
+              <CalendarCheck className="w-4 h-4 text-[#EA580C]" />
+              <h2 className="text-sm font-bold text-slate-900">
+                Req Show Unit Tenant Akan Datang
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Daftar kunjungan calon tenant yang baru masuk
-              </p>
             </div>
             <Link
               href="/show-unit"
               className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
             >
-              Semua Data
-              <ArrowRight className="w-3.5 h-3.5" />
+              Lihat Semua <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-
           <div className="divide-y divide-slate-100">
-            {requests.slice(0, 5).map((item) => (
-              <div
-                key={item.id}
-                className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors"
-              >
-                <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="font-semibold text-sm text-slate-900">
+            {upcomingTenantShow.length === 0 ? (
+              <p className="py-8 text-center text-xs text-slate-400">
+                Tidak ada jadwal show unit tenant yang akan datang.
+              </p>
+            ) : (
+              upcomingTenantShow.slice(0, 4).map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/show-unit/edit?id=${encodeURIComponent(item.id)}`}
+                  className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-slate-50 transition-colors"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-slate-900 truncate">
                       {item.nama}
-                    </span>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">
-                      {item.id}
-                    </span>
-                    <StatusBadge status={item.status} />
-                  </div>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-                    <span className="inline-flex items-center gap-1">
-                      <Phone className="w-3.5 h-3.5 text-slate-400" />
-                      {item.noWhatsapp}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Building2 className="w-3.5 h-3.5 text-slate-400" />
-                      {getPropertyLabel(item.kodeProperty)}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <UserCheck className="w-3.5 h-3.5 text-slate-400" />
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      {item.kodeProperty} • {item.typeUnit || "-"} • PIC:{" "}
                       {getPicLabel(item.kodePic)}
-                    </span>
+                    </div>
                   </div>
-                </div>
-
-                <div className="sm:text-right shrink-0">
-                  <div className="text-xs font-semibold text-slate-800">
-                    {formatIndonesianDate(item.tanggalShowUnit)} •{" "}
-                    {item.jamShowUnit} WIB
+                  <div className="text-right shrink-0">
+                    <div className="text-xs font-semibold text-[#EA580C]">
+                      {formatIndonesianDate(item.tanggalShowUnit)}
+                    </div>
+                    <div className="text-[11px] text-slate-400">
+                      {item.jamShowUnit} WIB
+                    </div>
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">
-                    {item.typeUnit || "Unit Fleksibel"} •{" "}
-                    {item.rangeBudget ? `Rp ${item.rangeBudget}` : "-"}
-                  </div>
-                </div>
-              </div>
-            ))}
+                </Link>
+              ))
+            )}
           </div>
         </div>
 
-        {/* Right Column */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-[15px] font-bold text-slate-900">
-                Okupansi Properti
+        {/* 2. Penagihan ke Tenant yang Telat */}
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+            <div className="flex items-center gap-2">
+              <Receipt className="w-4 h-4 text-rose-600" />
+              <h2 className="text-sm font-bold text-slate-900">
+                Penagihan Tenant Telat / Belum Lunas
               </h2>
-              <Link
-                href="/properties"
-                className="text-xs font-semibold text-[#EA580C] hover:underline"
-              >
-                Detail
-              </Link>
             </div>
-            <div className="space-y-4">
-              {PROPERTY_OPTIONS.map((prop) => {
-                const pct = Math.round(
-                  (prop.occupiedUnits / prop.totalUnits) * 100
-                );
-                return (
-                  <div key={prop.code} className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-slate-700">
-                        {prop.code} — {prop.name}
-                      </span>
-                      <span className="font-semibold text-slate-900 tabular-nums">
-                        {prop.occupiedUnits}/{prop.totalUnits} ({pct}%)
-                      </span>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-[#F59E0B]"
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl border border-slate-200 p-6">
-            <h3 className="text-[14px] font-bold text-slate-900">
-              Penagihan & Invoice
-            </h3>
-            <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
-              Pantau tagihan sewa bulanan, status lunas, dan jatuh tempo tenant
-              apartemen.
-            </p>
             <Link
               href="/finance/invoices"
-              className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#EA580C] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
             >
-              Buka List Invoice
-              <ArrowRight className="w-3.5 h-3.5" />
+              Lihat Semua <ArrowRight className="w-3.5 h-3.5" />
             </Link>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {overdueInvoices.length === 0 ? (
+              <p className="py-8 text-center text-xs text-slate-400">
+                Semua tagihan tenant sudah lunas.
+              </p>
+            ) : (
+              overdueInvoices.slice(0, 4).map((inv) => {
+                const sisa = Math.max(0, inv.jumlahTagihan - inv.terbayar);
+                return (
+                  <Link
+                    key={inv.id}
+                    href={`/finance/invoices/edit?id=${encodeURIComponent(inv.id)}`}
+                    className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-slate-50 transition-colors"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-slate-900 truncate">
+                        {inv.namaPenyewa}
+                      </div>
+                      <div className="text-[11px] text-slate-500 mt-0.5">
+                        {inv.kodeProperty} • {inv.nomorProperty} • JT{" "}
+                        {formatIndonesianDate(inv.jatuhTempo)}
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="text-xs font-bold text-rose-600">
+                        {formatRp(sisa)}
+                      </div>
+                      <span className="inline-block rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-700">
+                        {inv.status}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })
+            )}
+          </div>
+        </div>
+
+        {/* 3. Jadwal Show Unit Owner */}
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+            <div className="flex items-center gap-2">
+              <UserCheck className="w-4 h-4 text-blue-600" />
+              <h2 className="text-sm font-bold text-slate-900">
+                Jadwal Show Unit Owner
+              </h2>
+            </div>
+            <Link
+              href="/owner-show-unit"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
+            >
+              Lihat Semua <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {upcomingOwnerShow.length === 0 ? (
+              <p className="py-8 text-center text-xs text-slate-400">
+                Tidak ada jadwal survey show unit owner yang terjadwal.
+              </p>
+            ) : (
+              upcomingOwnerShow.slice(0, 4).map((s) => (
+                <Link
+                  key={s.id}
+                  href={`/owner-show-unit/edit?id=${encodeURIComponent(s.id)}`}
+                  className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-slate-50 transition-colors"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-slate-900 truncate">
+                      {s.namaPemilik}
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      {s.kodeProperty} • {s.noUnit} • PIC {s.picSurvey}
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="text-xs font-semibold text-blue-600">
+                      {formatIndonesianDate(s.tanggalSurvey)}
+                    </div>
+                    <div className="text-[11px] text-slate-400">
+                      {s.jamSurvey || "--:--"} WIB
+                    </div>
+                  </div>
+                </Link>
+              ))
+            )}
+          </div>
+        </div>
+
+        {/* 4. Work Order Per Hari Ini / Aktif */}
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+            <div className="flex items-center gap-2">
+              <Wrench className="w-4 h-4 text-amber-600" />
+              <h2 className="text-sm font-bold text-slate-900">
+                Work Order Aktif / Hari Ini
+              </h2>
+            </div>
+            <Link
+              href="/maintenance"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
+            >
+              Lihat Semua <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {activeWorkOrders.length === 0 ? (
+              <p className="py-8 text-center text-xs text-slate-400">
+                Tidak ada work order aktif saat ini.
+              </p>
+            ) : (
+              activeWorkOrders.slice(0, 4).map((wo) => (
+                <Link
+                  key={wo.id}
+                  href={`/maintenance/work-order?id=${encodeURIComponent(wo.id)}`}
+                  className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-slate-50 transition-colors"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-slate-900 truncate">
+                      {wo.pekerjaan}
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5 truncate">
+                      {wo.kodeProperty} • {wo.nomorProperty} • {wo.namaPetugas}
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <span className="inline-block rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
+                      {wo.statusPekerjaan}
+                    </span>
+                    <div className="text-[11px] text-slate-400 mt-0.5">
+                      {formatIndonesianDate(wo.tanggalPengerjaan)}
+                    </div>
+                  </div>
+                </Link>
+              ))
+            )}
+          </div>
+        </div>
+
+        {/* 5. List Request (Additional & Parkir) */}
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+            <div className="flex items-center gap-2">
+              <ClipboardList className="w-4 h-4 text-sky-600" />
+              <h2 className="text-sm font-bold text-slate-900">
+                List Request Diproses
+              </h2>
+            </div>
+            <Link
+              href="/additional-request"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
+            >
+              Lihat Semua <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {activeRequests.length === 0 ? (
+              <p className="py-8 text-center text-xs text-slate-400">
+                Tidak ada request tambahan yang menunggu diproses.
+              </p>
+            ) : (
+              activeRequests.slice(0, 4).map((req) => (
+                <Link
+                  key={req.id}
+                  href="/additional-request"
+                  className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-slate-50 transition-colors"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-slate-900 truncate">
+                      {req.jenisRequest || "Member Parkir"} — {req.nama}
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      {req.noUnit} • {req.tagihKe || req.jenisKendaraan}
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="text-xs font-bold text-slate-900">
+                      Rp {req.biaya}
+                    </div>
+                    <span className="inline-block rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-semibold text-sky-700">
+                      {req.status}
+                    </span>
+                  </div>
+                </Link>
+              ))
+            )}
+          </div>
+        </div>
+
+        {/* 6. Stok Material di Bawah 2 */}
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+            <div className="flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-rose-600" />
+              <h2 className="text-sm font-bold text-slate-900">
+                Stok Material Menipis (Stok &le; 2)
+              </h2>
+            </div>
+            <Link
+              href="/material/stock"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
+            >
+              Cek Gudang <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {criticalStocks.length === 0 ? (
+              <p className="py-8 text-center text-xs text-slate-400">
+                Semua stok material gudang dalam kondisi aman (&gt; 2).
+              </p>
+            ) : (
+              criticalStocks.slice(0, 4).map((st) => (
+                <Link
+                  key={st.id}
+                  href="/material/stock"
+                  className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-slate-50 transition-colors"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-slate-900 truncate">
+                      {st.namaMaterial}
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      {st.kodeMaterial} • {st.kategori}
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <span className="inline-flex rounded-full bg-rose-50 border border-rose-200 px-2.5 py-0.5 text-xs font-bold text-rose-700">
+                      Sisa {st.stok} {st.satuan}
+                    </span>
+                  </div>
+                </Link>
+              ))
+            )}
           </div>
         </div>
       </div>
