@@ -35,10 +35,25 @@ export function CalendarFilter({
   const initialMonth =
     value !== "Semua" && /^\d{4}-\d{2}/.test(value)
       ? Number(value.slice(5, 7)) - 1
-      : 11; // December
+      : 11;
 
   const [viewYear, setViewYear] = useState(initialYear);
   const [viewMonth, setViewMonth] = useState(initialMonth); // 0..11
+  const [todayIso, setTodayIso] = useState<string>("");
+  const currentYm = todayIso ? todayIso.slice(0, 7) : "";
+
+  const handleToggleOpen = () => {
+    if (!open) {
+      const now = new Date();
+      const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      setTodayIso(iso);
+      if (value === "Semua") {
+        setViewYear(now.getFullYear());
+        setViewMonth(now.getMonth());
+      }
+    }
+    setOpen((prev) => !prev);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -92,7 +107,7 @@ export function CalendarFilter({
       <div className="flex items-center">
         <button
           type="button"
-          onClick={() => setOpen((prev) => !prev)}
+          onClick={handleToggleOpen}
           className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer ${
             value !== "Semua"
               ? "border-[#EA580C]/40 bg-[#FFF7ED] text-[#C2410C]"
@@ -158,6 +173,7 @@ export function CalendarFilter({
                 {MONTHS_SHORT.map((label, idx) => {
                   const ym = `${viewYear}-${String(idx + 1).padStart(2, "0")}`;
                   const isSelected = value === ym;
+                  const isCurrentMonth = ym === currentYm;
                   const hasData = highlightSet.has(ym);
                   return (
                     <button
@@ -170,6 +186,8 @@ export function CalendarFilter({
                       className={`relative flex h-9 flex-col items-center justify-center rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-[#EA580C] text-white"
+                          : isCurrentMonth
+                          ? "bg-[#FFF7ED] text-[#C2410C] ring-1 ring-[#EA580C]/60"
                           : "text-slate-700 hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                       }`}
                     >
@@ -186,16 +204,33 @@ export function CalendarFilter({
                 })}
               </div>
 
-              <div className="mt-3 border-t border-slate-100 pt-2.5">
+              <div className="mt-2.5 flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-600">
+                <span>Bulan ini:</span>
+                <span className="font-bold text-[#C2410C]">
+                  {formatMonthLabel(currentYm)}
+                </span>
+              </div>
+
+              <div className="mt-2.5 flex gap-2 border-t border-slate-100 pt-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onChange(currentYm);
+                    setOpen(false);
+                  }}
+                  className="flex-1 rounded-lg bg-[#FFF7ED] py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-orange-100"
+                >
+                  Bulan Ini
+                </button>
                 <button
                   type="button"
                   onClick={() => {
                     onChange("Semua");
                     setOpen(false);
                   }}
-                  className="w-full rounded-lg border border-slate-200 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                  className="flex-1 rounded-lg border border-slate-200 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
                 >
-                  Tampilkan Semua Bulan
+                  Semua
                 </button>
               </div>
             </div>
@@ -240,6 +275,7 @@ export function CalendarFilter({
                   const day = idx + 1;
                   const iso = `${currentMonthYm}-${String(day).padStart(2, "0")}`;
                   const isSelected = value === iso;
+                  const isToday = iso === todayIso;
                   const hasData = highlightSet.has(iso);
                   return (
                     <button
@@ -252,6 +288,8 @@ export function CalendarFilter({
                       className={`relative flex h-8 flex-col items-center justify-center rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-[#EA580C] font-bold text-white"
+                          : isToday
+                          ? "bg-[#FFF7ED] font-bold text-[#C2410C] ring-1 ring-[#EA580C]/60"
                           : "text-slate-700 hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                       }`}
                     >
@@ -268,11 +306,18 @@ export function CalendarFilter({
                 })}
               </div>
 
-              <div className="mt-3 flex gap-2 border-t border-slate-100 pt-2.5">
+              <div className="mt-2.5 flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-600">
+                <span>Hari ini:</span>
+                <span className="font-bold text-[#C2410C]">
+                  {formatIndonesianDate(todayIso)}
+                </span>
+              </div>
+
+              <div className="mt-2.5 flex gap-2 border-t border-slate-100 pt-2.5">
                 <button
                   type="button"
                   onClick={() => {
-                    onChange(new Date().toISOString().slice(0, 10));
+                    onChange(todayIso);
                     setOpen(false);
                   }}
                   className="flex-1 rounded-lg bg-[#FFF7ED] py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-orange-100"
