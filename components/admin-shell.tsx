@@ -41,11 +41,19 @@ import {
   FileSpreadsheet,
 } from "lucide-react";
 import { useShowUnits } from "@/lib/show-unit-store";
+import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
+import { useWorkOrders } from "@/lib/maintenance-store";
+import { useAdditionalRequests } from "@/lib/additional-store";
+import { useFinance } from "@/lib/finance-store";
 import { formatIndonesianDate } from "@/lib/types";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { requests } = useShowUnits();
+  const { surveys } = useOwnerShowUnits();
+  const { workOrders } = useWorkOrders();
+  const { items: additionalItems } = useAdditionalRequests();
+  const { invoices } = useFinance();
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -59,9 +67,39 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const [masterDataOpen, setMasterDataOpen] = useState(true);
   const [reportOpen, setReportOpen] = useState(true);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [todayIso, setTodayIso] = useState("");
   const [signOutNotice, setSignOutNotice] = useState(false);
 
-  const scheduledRequests = requests.filter((r) => r.status === "Terjadwal");
+  const scheduledTenantShow = requests.filter((r) => r.status === "Terjadwal");
+  const scheduledOwnerShow = surveys.filter((s) => s.status === "Terjadwal");
+  const activeWorkOrders = workOrders.filter(
+    (w) =>
+      w.statusPekerjaan !== "Selesai" &&
+      w.statusPekerjaan !== "Batal"
+  );
+  const pendingAdditional = additionalItems.filter(
+    (a) => a.status === "Diproses"
+  );
+  const unpaidInvoices = invoices.filter(
+    (i) => i.status === "Overdue" || i.status === "Unpaid" || i.status === "Partial"
+  );
+
+  const totalNotifCount =
+    activeWorkOrders.length +
+    scheduledTenantShow.length +
+    scheduledOwnerShow.length +
+    pendingAdditional.length +
+    unpaidInvoices.length;
+
+  const handleToggleNotif = () => {
+    if (!notifOpen) {
+      const now = new Date();
+      setTodayIso(
+        `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`
+      );
+    }
+    setNotifOpen((prev) => !prev);
+  };
   const isShowUnitActive =
     pathname.startsWith("/show-unit") || pathname.startsWith("/admission");
   const isOwnerShowUnitActive =
@@ -1193,57 +1231,274 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setNotifOpen((prev) => !prev)}
+                onClick={handleToggleNotif}
                 className="relative p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
                 aria-label="Notifikasi"
               >
                 <Bell className="w-[18px] h-[18px]" />
-                {scheduledRequests.length > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#EA580C]" />
+                {totalNotifCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#EA580C] text-white text-[10px] font-bold flex items-center justify-center">
+                    {totalNotifCount > 99 ? "99+" : totalNotifCount}
+                  </span>
                 )}
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl border border-slate-200 shadow-lg p-3 z-50">
-                  <div className="flex items-center justify-between px-2 pb-2 border-b border-slate-100">
-                    <span className="text-xs font-semibold text-slate-800">
-                      Jadwal Show Unit Aktif ({scheduledRequests.length})
+                <div className="absolute right-0 mt-2 w-[360px] max-w-[calc(100vw-2rem)] bg-white rounded-xl border border-slate-200 shadow-lg z-50 overflow-hidden">
+                  {/* Header */}
+                  <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/70">
+                    <div>
+                      <span className="text-xs font-bold text-slate-900">
+                        Pusat Notifikasi &amp; Jadwal
+                      </span>
+                      {todayIso && (
+                        <p className="text-[11px] text-slate-500">
+                          Hari ini: {formatIndonesianDate(todayIso)}
+                        </p>
+                      )}
+                    </div>
+                    <span className="rounded-full bg-[#FFF7ED] px-2.5 py-0.5 text-[11px] font-bold text-[#C2410C]">
+                      {totalNotifCount} Aktif
                     </span>
-                    <Link
-                      href="/show-unit"
-                      onClick={() => setNotifOpen(false)}
-                      className="text-xs font-medium text-[#EA580C] hover:underline"
-                    >
-                      Lihat Semua
-                    </Link>
                   </div>
-                  <div className="mt-2 space-y-1 max-h-60 overflow-y-auto">
-                    {scheduledRequests.length === 0 ? (
-                      <p className="text-xs text-slate-400 text-center py-4">
-                        Tidak ada jadwal show unit aktif.
+
+                  <div className="max-h-[70vh] overflow-y-auto divide-y divide-slate-100">
+                    {totalNotifCount === 0 ? (
+                      <p className="text-xs text-slate-400 text-center py-8">
+                        Semua jadwal dan tugas sudah selesai.
                       </p>
                     ) : (
-                      scheduledRequests.slice(0, 4).map((item) => (
-                        <Link
-                          key={item.id}
-                          href="/show-unit"
-                          onClick={() => setNotifOpen(false)}
-                          className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors"
-                        >
-                          <div className="w-7 h-7 rounded-lg bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center shrink-0 mt-0.5">
-                            <Clock className="w-3.5 h-3.5" />
+                      <>
+                        {/* 1. Work Order */}
+                        {activeWorkOrders.length > 0 && (
+                          <div className="p-3">
+                            <div className="flex items-center justify-between px-1 mb-1.5">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                Work Order ({activeWorkOrders.length})
+                              </span>
+                              <Link
+                                href="/maintenance"
+                                onClick={() => setNotifOpen(false)}
+                                className="text-[11px] font-semibold text-[#EA580C] hover:underline"
+                              >
+                                Lihat Semua
+                              </Link>
+                            </div>
+                            <div className="space-y-1">
+                              {activeWorkOrders.slice(0, 3).map((wo) => {
+                                const isToday = todayIso && wo.tanggalPengerjaan === todayIso;
+                                return (
+                                  <Link
+                                    key={wo.id}
+                                    href={`/maintenance/work-order?id=${encodeURIComponent(wo.id)}`}
+                                    onClick={() => setNotifOpen(false)}
+                                    className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors"
+                                  >
+                                    <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                                      <Wrench className="w-3.5 h-3.5" />
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                      <div className="flex items-center justify-between gap-1.5">
+                                        <p className="text-xs font-semibold text-slate-800 truncate">
+                                          {wo.pekerjaan}
+                                        </p>
+                                        {isToday && (
+                                          <span className="shrink-0 rounded bg-[#EA580C] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                                            Hari Ini
+                                          </span>
+                                        )}
+                                      </div>
+                                      <p className="text-[11px] text-slate-500 truncate">
+                                        {wo.kodeProperty} • {wo.nomorProperty} • {wo.statusPekerjaan}
+                                      </p>
+                                    </div>
+                                  </Link>
+                                );
+                              })}
+                            </div>
                           </div>
-                          <div className="min-w-0">
-                            <p className="text-xs font-semibold text-slate-800 truncate">
-                              {item.nama}
-                            </p>
-                            <p className="text-[11px] text-slate-500">
-                              {formatIndonesianDate(item.tanggalShowUnit)} •{" "}
-                              {item.jamShowUnit} WIB ({item.kodeProperty})
-                            </p>
+                        )}
+
+                        {/* 2. Tenant Show Unit */}
+                        {scheduledTenantShow.length > 0 && (
+                          <div className="p-3">
+                            <div className="flex items-center justify-between px-1 mb-1.5">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                Tenant Show Unit ({scheduledTenantShow.length})
+                              </span>
+                              <Link
+                                href="/show-unit"
+                                onClick={() => setNotifOpen(false)}
+                                className="text-[11px] font-semibold text-[#EA580C] hover:underline"
+                              >
+                                Lihat Semua
+                              </Link>
+                            </div>
+                            <div className="space-y-1">
+                              {scheduledTenantShow.slice(0, 3).map((item) => {
+                                const isToday = todayIso && item.tanggalShowUnit === todayIso;
+                                return (
+                                  <Link
+                                    key={item.id}
+                                    href="/show-unit"
+                                    onClick={() => setNotifOpen(false)}
+                                    className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors"
+                                  >
+                                    <div className="w-7 h-7 rounded-lg bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center shrink-0 mt-0.5">
+                                      <Clock className="w-3.5 h-3.5" />
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                      <div className="flex items-center justify-between gap-1.5">
+                                        <p className="text-xs font-semibold text-slate-800 truncate">
+                                          {item.nama}
+                                        </p>
+                                        {isToday && (
+                                          <span className="shrink-0 rounded bg-[#EA580C] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                                            Hari Ini
+                                          </span>
+                                        )}
+                                      </div>
+                                      <p className="text-[11px] text-slate-500">
+                                        {formatIndonesianDate(item.tanggalShowUnit)} • {item.jamShowUnit} WIB ({item.kodeProperty})
+                                      </p>
+                                    </div>
+                                  </Link>
+                                );
+                              })}
+                            </div>
                           </div>
-                        </Link>
-                      ))
+                        )}
+
+                        {/* 3. Owner Show Unit */}
+                        {scheduledOwnerShow.length > 0 && (
+                          <div className="p-3">
+                            <div className="flex items-center justify-between px-1 mb-1.5">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                Owner Show Unit ({scheduledOwnerShow.length})
+                              </span>
+                              <Link
+                                href="/owner-show-unit"
+                                onClick={() => setNotifOpen(false)}
+                                className="text-[11px] font-semibold text-[#EA580C] hover:underline"
+                              >
+                                Lihat Semua
+                              </Link>
+                            </div>
+                            <div className="space-y-1">
+                              {scheduledOwnerShow.slice(0, 3).map((s) => {
+                                const isToday = todayIso && s.tanggalSurvey === todayIso;
+                                return (
+                                  <Link
+                                    key={s.id}
+                                    href="/owner-show-unit"
+                                    onClick={() => setNotifOpen(false)}
+                                    className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors"
+                                  >
+                                    <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+                                      <UserCheck className="w-3.5 h-3.5" />
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                      <div className="flex items-center justify-between gap-1.5">
+                                        <p className="text-xs font-semibold text-slate-800 truncate">
+                                          {s.namaPemilik}
+                                        </p>
+                                        {isToday && (
+                                          <span className="shrink-0 rounded bg-[#EA580C] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                                            Hari Ini
+                                          </span>
+                                        )}
+                                      </div>
+                                      <p className="text-[11px] text-slate-500">
+                                        {formatIndonesianDate(s.tanggalSurvey)} • {s.jamSurvey || "--:--"} WIB ({s.kodeProperty} • {s.noUnit})
+                                      </p>
+                                    </div>
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* 4. Additional Request */}
+                        {pendingAdditional.length > 0 && (
+                          <div className="p-3">
+                            <div className="flex items-center justify-between px-1 mb-1.5">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                Additional Request ({pendingAdditional.length})
+                              </span>
+                              <Link
+                                href="/additional-request"
+                                onClick={() => setNotifOpen(false)}
+                                className="text-[11px] font-semibold text-[#EA580C] hover:underline"
+                              >
+                                Lihat Semua
+                              </Link>
+                            </div>
+                            <div className="space-y-1">
+                              {pendingAdditional.slice(0, 3).map((req) => (
+                                <Link
+                                  key={req.id}
+                                  href="/additional-request"
+                                  onClick={() => setNotifOpen(false)}
+                                  className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors"
+                                >
+                                  <div className="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <ClipboardPlus className="w-3.5 h-3.5" />
+                                  </div>
+                                  <div className="min-w-0 flex-1">
+                                    <p className="text-xs font-semibold text-slate-800 truncate">
+                                      {req.jenisRequest || "Member Parkir"} — {req.nama}
+                                    </p>
+                                    <p className="text-[11px] text-slate-500 truncate">
+                                      {req.noUnit} • {req.status}
+                                    </p>
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* 5. Tagihan Belum Lunas */}
+                        {unpaidInvoices.length > 0 && (
+                          <div className="p-3">
+                            <div className="flex items-center justify-between px-1 mb-1.5">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                Penagihan Belum Lunas ({unpaidInvoices.length})
+                              </span>
+                              <Link
+                                href="/finance/invoices"
+                                onClick={() => setNotifOpen(false)}
+                                className="text-[11px] font-semibold text-[#EA580C] hover:underline"
+                              >
+                                Lihat Semua
+                              </Link>
+                            </div>
+                            <div className="space-y-1">
+                              {unpaidInvoices.slice(0, 3).map((inv) => (
+                                <Link
+                                  key={inv.id}
+                                  href="/finance/invoices"
+                                  onClick={() => setNotifOpen(false)}
+                                  className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors"
+                                >
+                                  <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <Receipt className="w-3.5 h-3.5" />
+                                  </div>
+                                  <div className="min-w-0 flex-1">
+                                    <p className="text-xs font-semibold text-slate-800 truncate">
+                                      {inv.namaPenyewa} ({inv.nomorProperty})
+                                    </p>
+                                    <p className="text-[11px] text-slate-500">
+                                      JT {formatIndonesianDate(inv.jatuhTempo)} • {inv.status}
+                                    </p>
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>
