@@ -7,7 +7,6 @@ import {
   CalendarCheck,
   ClipboardList,
   Package,
-  PlusCircle,
   Receipt,
   UserCheck,
   Wrench,
@@ -57,32 +56,13 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-[22px] font-bold text-slate-900 tracking-tight">
-            Dashboard Operasional
-          </h1>
-          <p className="text-[13px] text-slate-500 mt-0.5">
-            Fokus pada agenda penting hari ini: show unit, penagihan telat, work order, request, dan stok kritis.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Link
-            href="/maintenance/create"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
-          >
-            <Wrench className="w-4 h-4 text-[#EA580C]" />
-            Buat Work Order
-          </Link>
-          <Link
-            href="/show-unit/create"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-[13px] font-semibold transition-colors"
-          >
-            <PlusCircle className="w-4 h-4" />
-            Create Show Unit
-          </Link>
-        </div>
+      <div>
+        <h1 className="text-[22px] font-bold text-slate-900 tracking-tight">
+          Dashboard Operasional
+        </h1>
+        <p className="text-[13px] text-slate-500 mt-0.5">
+          Fokus pada agenda penting hari ini: show unit, penagihan telat, work order, request, dan stok kritis.
+        </p>
       </div>
 
       {/* 6 Quick Priority Counters */}
