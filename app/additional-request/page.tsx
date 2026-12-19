@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useAdditionalRequests } from "@/lib/additional-store";
+import { CalendarFilter } from "@/components/calendar-filter";
 import {
   AdditionalItemStatus,
   AdditionalRequestType,
@@ -73,11 +74,18 @@ function ListContent() {
   const [categoryTab, setCategoryTab] = useState<"semua" | "request" | "parkir">(
     initialTab
   );
+  const [dateFilter, setDateFilter] = useState<string>("Semua");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const dateOptions = items
+    .map((item) => (item.createdAt || "").slice(0, 10))
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return items.filter((item) => {
+      const matchesDate =
+        dateFilter === "Semua" || (item.createdAt || "").slice(0, 10) === dateFilter;
       const matchesTab =
         categoryTab === "semua" || item.category === categoryTab;
       const matchesSearch =
@@ -87,9 +95,9 @@ function ListContent() {
         item.id.toLowerCase().includes(q) ||
         (item.jenisRequest ?? "").toLowerCase().includes(q) ||
         (item.platNomor ?? "").toLowerCase().includes(q);
-      return matchesTab && matchesSearch;
+      return matchesDate && matchesTab && matchesSearch;
     });
-  }, [items, categoryTab, searchQuery]);
+  }, [items, categoryTab, dateFilter, searchQuery]);
 
   return (
     <div className="space-y-5">
@@ -152,15 +160,23 @@ function ListContent() {
           })}
         </div>
 
-        <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari kode, nama, unit, plat nomor..."
-            className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <CalendarFilter
+            mode="date"
+            value={dateFilter}
+            onChange={setDateFilter}
+            highlightedValues={dateOptions}
           />
+          <div className="relative flex-1 md:w-72">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari kode, nama, unit, plat nomor..."
+              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+            />
+          </div>
         </div>
       </div>
 

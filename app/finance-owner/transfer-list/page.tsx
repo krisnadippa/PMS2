@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Eye, Search, Send, Trash2, X } from "lucide-react";
 import { useOwnerFinance } from "@/lib/owner-finance-store";
+import { CalendarFilter } from "@/components/calendar-filter";
 import { formatIndonesianDate } from "@/lib/types";
 
 function formatRp(n: number): string {
@@ -108,19 +109,12 @@ export default function TransferOwnerListPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-          <select
-            aria-label="Filter Bulan Transfer Owner"
+          <CalendarFilter
+            mode="month"
             value={monthFilter}
-            onChange={(e) => setMonthFilter(e.target.value)}
-            className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-[#EA580C]"
-          >
-            <option value="Semua">Semua Bulan</option>
-            {monthOptions.map((m) => (
-              <option key={m} value={m}>
-                {m}
-              </option>
-            ))}
-          </select>
+            onChange={setMonthFilter}
+            highlightedValues={monthOptions}
+          />
 
           <div className="relative flex-1 sm:w-72">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />

@@ -14,6 +14,7 @@ import {
 import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
 import { useMasterData } from "@/lib/master-data-store";
 import { usePdfPreview } from "@/components/pdf-preview-modal";
+import { CalendarFilter } from "@/components/calendar-filter";
 import { buildPdfHtml, escapePdfHtml } from "@/lib/pdf-template";
 import {
   OwnerShowUnit,
@@ -27,6 +28,7 @@ export default function OwnerRiwayatShowUnitPage() {
   const { openPdfPreview } = usePdfPreview();
 
   const [statusFilter, setStatusFilter] = useState<"Semua" | "Selesai" | "Batal">("Semua");
+  const [monthFilter, setMonthFilter] = useState<string>("Semua");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<OwnerShowUnit | null>(null);
   const [enlargedPhoto, setEnlargedPhoto] = useState<string | null>(null);
@@ -35,8 +37,15 @@ export default function OwnerRiwayatShowUnitPage() {
     (s) => s.status === "Selesai" || s.status === "Batal"
   );
 
+  const monthOptions = historyItems
+    .map((s) => (s.tanggalSurvey || "").slice(0, 7))
+    .filter((m) => /^\d{4}-\d{2}$/.test(m));
+
   const q = search.trim().toLowerCase();
   const filtered = historyItems.filter((item) => {
+    if (monthFilter !== "Semua" && (item.tanggalSurvey || "").slice(0, 7) !== monthFilter) {
+      return false;
+    }
     if (statusFilter !== "Semua" && item.status !== statusFilter) return false;
     if (!q) return true;
     return (
@@ -203,15 +212,23 @@ export default function OwnerRiwayatShowUnitPage() {
           })}
         </div>
 
-        <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari nama pemilik, unit, properti..."
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#EA580C]"
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <CalendarFilter
+            mode="month"
+            value={monthFilter}
+            onChange={setMonthFilter}
+            highlightedValues={monthOptions}
           />
+          <div className="relative flex-1 sm:w-64">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Cari nama pemilik, unit, properti..."
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#EA580C]"
+            />
+          </div>
         </div>
       </div>
 

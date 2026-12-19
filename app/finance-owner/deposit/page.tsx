@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import {
-  Calendar,
   Check,
   CheckCircle2,
   Copy,
@@ -16,6 +15,7 @@ import {
 } from "lucide-react";
 import { useOwnerFinance } from "@/lib/owner-finance-store";
 import { usePdfPreview } from "@/components/pdf-preview-modal";
+import { CalendarFilter } from "@/components/calendar-filter";
 import { buildPdfHtml, escapePdfHtml } from "@/lib/pdf-template";
 import {
   DepositDeductionItem,
@@ -24,7 +24,6 @@ import {
   compressImageFile,
   formatCurrencyInput,
   formatIndonesianDate,
-  formatMonthLabel,
 } from "@/lib/types";
 
 const RFD_BADGE: Record<DepositRefundStatus, string> = {
@@ -388,22 +387,12 @@ export default function DepositListPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-          <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5">
-            <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <select
-              aria-label="Filter Bulan Deposit"
-              value={monthFilter}
-              onChange={(e) => setMonthFilter(e.target.value)}
-              className="bg-transparent text-xs font-semibold text-slate-700 outline-none"
-            >
-              <option value="Semua">Semua Bulan</option>
-              {monthOptions.map((m) => (
-                <option key={m} value={m}>
-                  {formatMonthLabel(m)}
-                </option>
-              ))}
-            </select>
-          </div>
+          <CalendarFilter
+            mode="month"
+            value={monthFilter}
+            onChange={setMonthFilter}
+            highlightedValues={monthOptions}
+          />
 
           <div className="relative flex-1 md:w-72">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />

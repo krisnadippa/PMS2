@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useWorkOrders } from "@/lib/maintenance-store";
+import { CalendarFilter } from "@/components/calendar-filter";
 import {
   PaymentStatus,
   WorkOrderStatus,
@@ -83,11 +84,18 @@ export default function MaintenanceListPage() {
   const { workOrders, deleteWorkOrder } = useWorkOrders();
 
   const [statusFilter, setStatusFilter] = useState<string>("Semua");
+  const [dateFilter, setDateFilter] = useState<string>("Semua");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const dateOptions = workOrders
+    .map((item) => item.tanggalPengerjaan || "")
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return workOrders.filter((item) => {
+      const matchesDate =
+        dateFilter === "Semua" || item.tanggalPengerjaan === dateFilter;
       const matchesStatus =
         statusFilter === "Semua" || item.statusPekerjaan === statusFilter;
       const matchesSearch =
@@ -98,9 +106,9 @@ export default function MaintenanceListPage() {
         item.namaPetugas.toLowerCase().includes(q) ||
         item.nomorProperty.toLowerCase().includes(q) ||
         item.kodeProperty.toLowerCase().includes(q);
-      return matchesStatus && matchesSearch;
+      return matchesDate && matchesStatus && matchesSearch;
     });
-  }, [workOrders, statusFilter, searchQuery]);
+  }, [workOrders, statusFilter, dateFilter, searchQuery]);
 
   return (
     <div className="space-y-5">
@@ -151,15 +159,23 @@ export default function MaintenanceListPage() {
           })}
         </div>
 
-        <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari kode, pekerjaan, petugas, unit..."
-            className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <CalendarFilter
+            mode="date"
+            value={dateFilter}
+            onChange={setDateFilter}
+            highlightedValues={dateOptions}
           />
+          <div className="relative flex-1 md:w-72">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari kode, pekerjaan, petugas, unit..."
+              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+            />
+          </div>
         </div>
       </div>
 

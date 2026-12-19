@@ -3,7 +3,6 @@
 import { useState } from "react";
 import {
   AlertCircle,
-  Calendar,
   CalendarCheck,
   CheckCircle2,
   FileText,
@@ -12,6 +11,7 @@ import {
 import { useWorkOrders } from "@/lib/maintenance-store";
 import { useShowUnits } from "@/lib/show-unit-store";
 import { usePdfPreview } from "@/components/pdf-preview-modal";
+import { CalendarFilter } from "@/components/calendar-filter";
 import { buildPdfHtml, escapePdfHtml } from "@/lib/pdf-template";
 
 function parseRp(val: string | number | undefined): number {
@@ -215,21 +215,12 @@ export default function LaporanBulananCsTrPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5">
-            <Calendar className="h-4 w-4 text-slate-400" />
-            <select
-              value={monthFilter}
-              onChange={(e) => setMonthFilter(e.target.value)}
-              className="bg-transparent text-xs font-semibold text-slate-700 outline-none"
-            >
-              <option value="Semua">Semua Periode</option>
-              {monthOptions.map((m) => (
-                <option key={m} value={m}>
-                  Periode {m}
-                </option>
-              ))}
-            </select>
-          </div>
+          <CalendarFilter
+            mode="month"
+            value={monthFilter}
+            onChange={setMonthFilter}
+            highlightedValues={monthOptions}
+          />
 
           <button
             type="button"
