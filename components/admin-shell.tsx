@@ -45,7 +45,7 @@ import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
 import { useWorkOrders } from "@/lib/maintenance-store";
 import { useAdditionalRequests } from "@/lib/additional-store";
 import { useFinance } from "@/lib/finance-store";
-import { formatIndonesianDate } from "@/lib/types";
+import { formatIndonesianDate, getWibTodayIso } from "@/lib/types";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -93,10 +93,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   const handleToggleNotif = () => {
     if (!notifOpen) {
-      const now = new Date();
-      setTodayIso(
-        `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`
-      );
+      setTodayIso(getWibTodayIso());
     }
     setNotifOpen((prev) => !prev);
   };

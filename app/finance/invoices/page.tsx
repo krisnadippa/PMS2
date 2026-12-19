@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useState } from "react";
+import React, { Suspense, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -19,6 +19,7 @@ import {
   FinanceInvoice,
   InvoiceStatus,
   formatIndonesianDate,
+  getWibCurrentMonthYm,
 } from "@/lib/types";
 
 const INVOICE_BADGE: Record<InvoiceStatus, string> = {
@@ -66,12 +67,21 @@ function UpdatedBanner() {
   );
 }
 
+const emptySubscribe = () => () => {};
+
 export default function FinanceInvoicesPage() {
   const { invoices } = useFinance();
   const { openPdfPreview } = usePdfPreview();
 
+  const currentWibMonth = useSyncExternalStore(
+    emptySubscribe,
+    getWibCurrentMonthYm,
+    () => "Semua"
+  );
   const [filterTab, setFilterTab] = useState<"Semua" | InvoiceStatus>("Semua");
-  const [monthFilter, setMonthFilter] = useState<string>("Semua");
+  const [monthOverride, setMonthOverride] = useState<string | null>(null);
+  const monthFilter = monthOverride ?? currentWibMonth;
+  const setMonthFilter = (val: string) => setMonthOverride(val);
   const [searchQuery, setSearchQuery] = useState("");
 
   const monthOptions = Array.from(

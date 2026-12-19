@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Calendar, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { formatIndonesianDate, formatMonthLabel } from "@/lib/types";
+import { formatIndonesianDate, formatMonthLabel, getWibTodayIso } from "@/lib/types";
 
 const MONTHS_SHORT = [
   "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
@@ -44,12 +44,11 @@ export function CalendarFilter({
 
   const handleToggleOpen = () => {
     if (!open) {
-      const now = new Date();
-      const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const iso = getWibTodayIso();
       setTodayIso(iso);
       if (value === "Semua") {
-        setViewYear(now.getFullYear());
-        setViewMonth(now.getMonth());
+        setViewYear(Number(iso.slice(0, 4)));
+        setViewMonth(Number(iso.slice(5, 7)) - 1);
       }
     }
     setOpen((prev) => !prev);

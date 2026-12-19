@@ -30,10 +30,11 @@ const TONE_MAP: Record<PdfStatusTone, { bg: string; fg: string; bd: string }> = 
 export function buildPdfHtml(opts: PdfTemplateOptions): string {
   const tone = TONE_MAP[opts.statusTone || "slate"];
   const today = new Date().toLocaleDateString("id-ID", {
+    timeZone: "Asia/Jakarta",
     day: "2-digit",
     month: "long",
     year: "numeric",
-  });
+  }) + " (WIB)";
 
   return `<!DOCTYPE html>
 <html lang="id">

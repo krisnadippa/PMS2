@@ -548,6 +548,19 @@ export function formatMonthLabel(ym: string): string {
   return `${BULAN_INDO[idx] || m} ${y}`;
 }
 
+export function getWibTodayIso(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+export function getWibCurrentMonthYm(): string {
+  return getWibTodayIso().slice(0, 7);
+}
+
 export function formatDashedDate(isoDate: string): string {
   if (!isoDate) return "-";
   const parts = isoDate.split("-");
