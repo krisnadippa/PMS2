@@ -130,6 +130,7 @@ export interface DspItem {
   perbaikanLainnya: number;
   dspNetOwner: number;
   status: DspStatus;
+  periodeBulan?: string; // YYYY-MM
 }
 
 export interface OwnerTransferItem {
@@ -532,6 +533,18 @@ export function formatIndonesianDate(isoDate: string): string {
   const parts = isoDate.split("-");
   if (parts.length !== 3) return isoDate;
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+const BULAN_INDO = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+];
+
+export function formatMonthLabel(ym: string): string {
+  if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym;
+  const [y, m] = ym.split("-");
+  const idx = Number(m) - 1;
+  return `${BULAN_INDO[idx] || m} ${y}`;
 }
 
 export function formatDashedDate(isoDate: string): string {

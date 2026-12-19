@@ -37,6 +37,7 @@ const INITIAL_STATE: OwnerFinanceState = {
       perbaikanLainnya: 150000,
       dspNetOwner: 3190000,
       status: "Sudah Transfer",
+      periodeBulan: "2026-12",
     },
     {
       id: "DSP-002",
@@ -51,6 +52,7 @@ const INITIAL_STATE: OwnerFinanceState = {
       perbaikanLainnya: 250000,
       dspNetOwner: 3840000,
       status: "Siap Transfer",
+      periodeBulan: "2026-12",
     },
     {
       id: "DSP-003",
@@ -65,6 +67,7 @@ const INITIAL_STATE: OwnerFinanceState = {
       perbaikanLainnya: 0,
       dspNetOwner: 6050000,
       status: "Pending",
+      periodeBulan: "2026-12",
     },
   ],
   transfers: [

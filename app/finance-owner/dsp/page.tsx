@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Pencil, Search, Send, X } from "lucide-react";
+import { Calendar, Pencil, Search, Send, X } from "lucide-react";
 import { useOwnerFinance } from "@/lib/owner-finance-store";
-import { DspItem, DspStatus, formatCurrencyInput } from "@/lib/types";
+import { DspItem, DspStatus, formatCurrencyInput, formatMonthLabel } from "@/lib/types";
 
 const DSP_BADGE: Record<DspStatus, string> = {
   Pending: "bg-slate-100 text-slate-700 border-slate-200",
@@ -32,6 +32,7 @@ function formatRp(n: number): string {
 export default function DspPage() {
   const { dspList, updateDsp } = useOwnerFinance();
   const [filterTab, setFilterTab] = useState<"Semua" | DspStatus>("Semua");
+  const [monthFilter, setMonthFilter] = useState<string>("Semua");
   const [searchQuery, setSearchQuery] = useState("");
 
   // Edit Modal
@@ -42,16 +43,25 @@ export default function DspPage() {
   const [perbaikanStr, setPerbaikanStr] = useState("");
   const [editStatus, setEditStatus] = useState<DspStatus>("Pending");
 
-  const totalBruto = dspList.reduce((s, d) => s + d.jtpsBruto, 0);
-  const totalRevFhl = dspList.reduce((s, d) => s + d.revFhl, 0);
-  const totalPotongan = dspList.reduce(
+  const monthOptions = Array.from(
+    new Set(dspList.map((d) => d.periodeBulan || "2026-12").filter((m) => /^\d{4}-\d{2}$/.test(m)))
+  ).sort().reverse();
+
+  const monthScoped =
+    monthFilter === "Semua"
+      ? dspList
+      : dspList.filter((d) => (d.periodeBulan || "2026-12") === monthFilter);
+
+  const totalBruto = monthScoped.reduce((s, d) => s + d.jtpsBruto, 0);
+  const totalRevFhl = monthScoped.reduce((s, d) => s + d.revFhl, 0);
+  const totalPotongan = monthScoped.reduce(
     (s, d) => s + d.ipl + d.perbaikanLainnya,
     0
   );
-  const totalNetOwner = dspList.reduce((s, d) => s + d.dspNetOwner, 0);
+  const totalNetOwner = monthScoped.reduce((s, d) => s + d.dspNetOwner, 0);
 
   const q = searchQuery.trim().toLowerCase();
-  const filtered = dspList.filter((item) => {
+  const filtered = monthScoped.filter((item) => {
     const matchesTab = filterTab === "Semua" || item.status === filterTab;
     const matchesSearch =
       !q ||
@@ -184,15 +194,34 @@ export default function DspPage() {
           )}
         </div>
 
-        <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari no. properti atau nama owner..."
-            className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
-          />
+        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5">
+            <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <select
+              aria-label="Filter Bulan DSP"
+              value={monthFilter}
+              onChange={(e) => setMonthFilter(e.target.value)}
+              className="bg-transparent text-xs font-semibold text-slate-700 outline-none"
+            >
+              <option value="Semua">Semua Bulan</option>
+              {monthOptions.map((m) => (
+                <option key={m} value={m}>
+                  {formatMonthLabel(m)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="relative flex-1 md:w-72">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari no. properti atau nama owner..."
+              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+            />
+          </div>
         </div>
       </div>
 

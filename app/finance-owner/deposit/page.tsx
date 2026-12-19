@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import {
+  Calendar,
   Check,
   CheckCircle2,
   Copy,
@@ -23,6 +24,7 @@ import {
   compressImageFile,
   formatCurrencyInput,
   formatIndonesianDate,
+  formatMonthLabel,
 } from "@/lib/types";
 
 const RFD_BADGE: Record<DepositRefundStatus, string> = {
@@ -54,6 +56,7 @@ export default function DepositListPage() {
   const [filterTab, setFilterTab] = useState<"Semua" | DepositRefundStatus>(
     "Semua"
   );
+  const [monthFilter, setMonthFilter] = useState<string>("Semua");
   const [searchQuery, setSearchQuery] = useState("");
 
   // Edit Deposit Modal
@@ -79,20 +82,29 @@ export default function DepositListPage() {
     src: string;
   } | null>(null);
 
-  const totalDepositMasuk = deposits.reduce(
+  const monthOptions = Array.from(
+    new Set(deposits.map((d) => (d.tglDepositT1 || "").slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)))
+  ).sort().reverse();
+
+  const monthScoped =
+    monthFilter === "Semua"
+      ? deposits
+      : deposits.filter((d) => (d.tglDepositT1 || "").slice(0, 7) === monthFilter);
+
+  const totalDepositMasuk = monthScoped.reduce(
     (s, d) => s + d.depositT1 + d.depositT2,
     0
   );
-  const totalPotongan = deposits.reduce((s, d) => s + d.potongan, 0);
-  const totalSudahRefund = deposits
+  const totalPotongan = monthScoped.reduce((s, d) => s + d.potongan, 0);
+  const totalSudahRefund = monthScoped
     .filter((d) => d.statusRfd === "Sudah Refund")
     .reduce((s, d) => s + d.sisaRefund, 0);
-  const totalSisaRefund = deposits
+  const totalSisaRefund = monthScoped
     .filter((d) => d.statusRfd !== "Sudah Refund")
     .reduce((s, d) => s + d.sisaRefund, 0);
 
   const q = searchQuery.trim().toLowerCase();
-  const filtered = deposits.filter((item) => {
+  const filtered = monthScoped.filter((item) => {
     const matchesTab = filterTab === "Semua" || item.statusRfd === filterTab;
     const matchesSearch =
       !q ||
@@ -375,15 +387,34 @@ export default function DepositListPage() {
           )}
         </div>
 
-        <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari nama tenant, unit, no rekening..."
-            className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
-          />
+        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5">
+            <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <select
+              aria-label="Filter Bulan Deposit"
+              value={monthFilter}
+              onChange={(e) => setMonthFilter(e.target.value)}
+              className="bg-transparent text-xs font-semibold text-slate-700 outline-none"
+            >
+              <option value="Semua">Semua Bulan</option>
+              {monthOptions.map((m) => (
+                <option key={m} value={m}>
+                  {formatMonthLabel(m)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="relative flex-1 md:w-72">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari nama tenant, unit, no rekening..."
+              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+            />
+          </div>
         </div>
       </div>
 

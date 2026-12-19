@@ -49,14 +49,24 @@ function CreatedBanner() {
 export default function TransferOwnerListPage() {
   const dialog = useDialog();
   const { transfers, deleteOwnerTransfer } = useOwnerFinance();
+  const [monthFilter, setMonthFilter] = useState<string>("Semua");
   const [searchQuery, setSearchQuery] = useState("");
   const [previewProof, setPreviewProof] = useState<{
     title: string;
     src: string;
   } | null>(null);
 
+  const monthOptions = Array.from(
+    new Set(transfers.map((t) => (t.tanggalTransfer || "").slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)))
+  ).sort().reverse();
+
+  const monthScoped =
+    monthFilter === "Semua"
+      ? transfers
+      : transfers.filter((t) => (t.tanggalTransfer || "").slice(0, 7) === monthFilter);
+
   const q = searchQuery.trim().toLowerCase();
-  const filteredTransfers = transfers.filter(
+  const filteredTransfers = monthScoped.filter(
     (t) =>
       !q ||
       t.id.toLowerCase().includes(q) ||
@@ -91,21 +101,37 @@ export default function TransferOwnerListPage() {
       </div>
 
       {/* Search Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-2.5 flex items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-slate-200 p-2.5 flex flex-wrap items-center justify-between gap-3">
         <div className="px-2 text-xs font-semibold text-slate-500">
           Total Transfer:{" "}
-          <span className="text-slate-900">{transfers.length}</span>
+          <span className="text-slate-900">{filteredTransfers.length}</span>
         </div>
 
-        <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari kode, properti, owner, rekening..."
-            className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
-          />
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <select
+            aria-label="Filter Bulan Transfer Owner"
+            value={monthFilter}
+            onChange={(e) => setMonthFilter(e.target.value)}
+            className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-[#EA580C]"
+          >
+            <option value="Semua">Semua Bulan</option>
+            {monthOptions.map((m) => (
+              <option key={m} value={m}>
+                {m}
+              </option>
+            ))}
+          </select>
+
+          <div className="relative flex-1 sm:w-72">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari kode, properti, owner, rekening..."
+              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+            />
+          </div>
         </div>
       </div>
 
