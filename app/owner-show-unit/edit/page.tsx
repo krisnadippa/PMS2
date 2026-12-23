@@ -18,7 +18,6 @@ import { useDialog } from "@/components/confirm-dialog";
 import {
   DoneShowUnitEntry,
   OwnerShowUnit,
-  PROPERTY_OPTIONS,
   compressImageFile,
   formatDashedDate,
 } from "@/lib/types";
@@ -42,8 +41,9 @@ function EditForm({ record }: { record: OwnerShowUnit }) {
   const router = useRouter();
   const dialog = useDialog();
   const { updateSurvey } = useOwnerShowUnits();
-  const { pics } = useMasterData();
+  const { pics, properties } = useMasterData();
   const activePics = pics.filter((p) => p.status === "Aktif");
+  const activeProperties = properties.filter((p) => p.status === "Aktif");
 
   const [namaPemilik, setNamaPemilik] = useState(record.namaPemilik);
   const [noWhatsapp, setNoWhatsapp] = useState(record.noWhatsapp);
@@ -217,8 +217,8 @@ function EditForm({ record }: { record: OwnerShowUnit }) {
               onChange={(e) => setKodeProperty(e.target.value)}
               className={inputBase}
             >
-              {PROPERTY_OPTIONS.map((p) => (
-                <option key={p.code} value={p.code}>
+              {activeProperties.map((p) => (
+                <option key={p.id} value={p.code}>
                   {p.code} — {p.name}
                 </option>
               ))}

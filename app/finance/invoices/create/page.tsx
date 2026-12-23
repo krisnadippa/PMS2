@@ -16,10 +16,9 @@ import {
 } from "lucide-react";
 import { useFinance } from "@/lib/finance-store";
 import { useAdmissions } from "@/lib/admission-store";
+import { useMasterData } from "@/lib/master-data-store";
 import {
   InvoiceCashOutItem,
-  PROPERTY_OPTIONS,
-  PROPERTY_UNITS,
   formatCurrencyInput,
   formatIndonesianDate,
 } from "@/lib/types";
@@ -45,6 +44,8 @@ export default function CreateInvoicePage() {
   const router = useRouter();
   const { addInvoice, jtpsList } = useFinance();
   const { admissions } = useAdmissions();
+  const { properties, units } = useMasterData();
+  const activeProperties = properties.filter((p) => p.status === "Aktif");
 
   const [kodeProperty, setKodeProperty] = useState("FHL-01");
   const [nomorProperty, setNomorProperty] = useState("");
@@ -80,8 +81,8 @@ export default function CreateInvoicePage() {
   const [error, setError] = useState<string | null>(null);
 
   const availableUnits = useMemo(
-    () => PROPERTY_UNITS[kodeProperty] ?? [],
-    [kodeProperty]
+    () => units.filter((u) => u.kodeProperty === kodeProperty),
+    [units, kodeProperty]
   );
 
   const handlePropertyChange = (nextProp: string) => {
@@ -281,8 +282,8 @@ export default function CreateInvoicePage() {
               onChange={(e) => handlePropertyChange(e.target.value)}
               className={inputBase}
             >
-              {PROPERTY_OPTIONS.map((p) => (
-                <option key={p.code} value={p.code}>
+              {activeProperties.map((p) => (
+                <option key={p.id} value={p.code}>
                   {p.code} — {p.name}
                 </option>
               ))}

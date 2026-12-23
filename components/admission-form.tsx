@@ -14,12 +14,11 @@ import {
 } from "lucide-react";
 import { useAdmissions } from "@/lib/admission-store";
 import { useShowUnits } from "@/lib/show-unit-store";
+import { useMasterData } from "@/lib/master-data-store";
 import { usePdfPreview } from "@/components/pdf-preview-modal";
 import { buildPdfHtml, escapePdfHtml } from "@/lib/pdf-template";
 import {
   PIC_OPTIONS,
-  PROPERTY_OPTIONS,
-  PROPERTY_UNITS,
   REFERRAL_OPTIONS,
   ShowUnitRequest,
   TenantAdmission,
@@ -41,6 +40,8 @@ export function AdmissionForm({
   const router = useRouter();
   const { addAdmission, updateAdmission } = useAdmissions();
   const { updateStatus } = useShowUnits();
+  const { properties, units } = useMasterData();
+  const activeProperties = properties.filter((p) => p.status === "Aktif");
   const { openPdfPreview } = usePdfPreview();
   const isEdit = Boolean(initialRecord);
 
@@ -131,14 +132,14 @@ export function AdmissionForm({
   const [enlargedPhoto, setEnlargedPhoto] = useState<string | null>(null);
 
   const availableUnits = useMemo(
-    () => PROPERTY_UNITS[kodeProperty] ?? [],
-    [kodeProperty]
+    () => units.filter((u) => u.kodeProperty === kodeProperty),
+    [units, kodeProperty]
   );
 
   const handlePropertyChange = (nextProp: string) => {
     setKodeProperty(nextProp);
     const valid = new Set(
-      (PROPERTY_UNITS[nextProp] ?? []).map((u) => u.unitNo)
+      units.filter((u) => u.kodeProperty === nextProp).map((u) => u.unitNo)
     );
     if (!valid.has(nomorProperty)) {
       setNomorProperty("");
@@ -540,8 +541,8 @@ export function AdmissionForm({
                 className={inputBase}
               >
                 <option value="">Pilih Property</option>
-                {PROPERTY_OPTIONS.map((p) => (
-                  <option key={p.code} value={p.code}>
+                {activeProperties.map((p) => (
+                  <option key={p.id} value={p.code}>
                     {p.code} — {p.name}
                   </option>
                 ))}

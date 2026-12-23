@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CalendarCheck, CheckCircle2 } from "lucide-react";
 import { useShowUnits } from "@/lib/show-unit-store";
+import { useMasterData } from "@/lib/master-data-store";
 import {
-  PROPERTY_OPTIONS,
   PIC_OPTIONS,
   REFERRAL_OPTIONS,
   UNIT_TYPE_OPTIONS,
@@ -28,6 +28,8 @@ interface FormErrors {
 export default function CreateShowUnitPage() {
   const router = useRouter();
   const { addRequest } = useShowUnits();
+  const { properties } = useMasterData();
+  const activeProperties = properties.filter((p) => p.status === "Aktif");
 
   const [nama, setNama] = useState("");
   const [noWhatsapp, setNoWhatsapp] = useState("");
@@ -349,8 +351,8 @@ export default function CreateShowUnitPage() {
                   }`}
                 >
                   <option value="">Pilih Property</option>
-                  {PROPERTY_OPTIONS.map((prop) => (
-                    <option key={prop.code} value={prop.code}>
+                  {activeProperties.map((prop) => (
+                    <option key={prop.id} value={prop.code}>
                       {prop.code} — {prop.name}
                     </option>
                   ))}

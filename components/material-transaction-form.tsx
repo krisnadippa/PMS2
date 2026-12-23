@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Info, Save } from "lucide-react";
 import { useMaterials } from "@/lib/material-store";
+import { useMasterData } from "@/lib/master-data-store";
 import {
   MaterialTransaction,
-  PROPERTY_OPTIONS,
   PaymentStatus,
   formatCurrencyInput,
   getPropertyLabel,
@@ -43,6 +43,8 @@ export function MaterialTransactionForm({
   const router = useRouter();
   const { vendors, stocks, addTransaction, updateTransaction } =
     useMaterials();
+  const { properties } = useMasterData();
+  const activeProperties = properties.filter((p) => p.status === "Aktif");
   const isEdit = Boolean(initialRecord);
 
   const [tanggal, setTanggal] = useState(
@@ -241,8 +243,8 @@ export function MaterialTransactionForm({
                 onChange={(e) => setKodeProperty(e.target.value)}
                 className={inputBase}
               >
-                {PROPERTY_OPTIONS.map((p) => (
-                  <option key={p.code} value={p.code}>
+                {activeProperties.map((p) => (
+                  <option key={p.id} value={p.code}>
                     {p.code} — {p.name}
                   </option>
                 ))}

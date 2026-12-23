@@ -14,7 +14,6 @@ import {
   OWNER_SURVEY_PICS,
   PIC_OPTIONS,
   PROPERTY_OPTIONS,
-  PROPERTY_UNITS,
 } from "./types";
 
 const STORAGE_KEY = "fhl_master_data_v2";
@@ -34,11 +33,11 @@ function buildInitialState(): MasterDataState {
     "FHL-05": "Jl. HR Rasuna Said Kav. C-11, Jakarta Selatan",
   };
   const ipls: Record<string, number> = {
-    "FHL-01": 650000,
-    "FHL-02": 550000,
-    "FHL-03": 750000,
-    "FHL-04": 500000,
-    "FHL-05": 600000,
+    "FHL-01": 18000,
+    "FHL-02": 16500,
+    "FHL-03": 20000,
+    "FHL-04": 15000,
+    "FHL-05": 17500,
   };
   const managers: Record<string, string> = {
     "FHL-01": "MAP - Muhammad Arif Pratama",

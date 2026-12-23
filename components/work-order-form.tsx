@@ -5,9 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Plus, Save, X } from "lucide-react";
 import { useWorkOrders } from "@/lib/maintenance-store";
+import { useMasterData } from "@/lib/master-data-store";
 import {
-  PROPERTY_OPTIONS,
-  PROPERTY_UNITS,
   PaymentStatus,
   VENDOR_CODES,
   WAREHOUSE_MATERIALS,
@@ -36,6 +35,8 @@ function formatNumber(n: number): string {
 
 export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
   const router = useRouter();
+  const { properties, units } = useMasterData();
+  const activeProperties = properties.filter((p) => p.status === "Aktif");
   const { addWorkOrder, updateWorkOrder } = useWorkOrders();
   const isEdit = Boolean(initialRecord);
 
@@ -98,8 +99,8 @@ export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
   const [formError, setFormError] = useState<string | null>(null);
 
   const availableUnits = useMemo(
-    () => PROPERTY_UNITS[kodeProperty] ?? [],
-    [kodeProperty]
+    () => units.filter((u) => u.kodeProperty === kodeProperty),
+    [units, kodeProperty]
   );
 
   const hargaTotalFormatted = useMemo(() => {
@@ -112,7 +113,7 @@ export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
   const handlePropertyChange = (nextProp: string) => {
     setKodeProperty(nextProp);
     const valid = new Set(
-      (PROPERTY_UNITS[nextProp] ?? []).map((u) => u.unitNo)
+      units.filter((u) => u.kodeProperty === nextProp).map((u) => u.unitNo)
     );
     if (!valid.has(nomorProperty)) setNomorProperty("");
   };
@@ -245,8 +246,8 @@ export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
               onChange={(e) => handlePropertyChange(e.target.value)}
               className={inputBase}
             >
-              {PROPERTY_OPTIONS.map((p) => (
-                <option key={p.code} value={p.code}>
+              {activeProperties.map((p) => (
+                <option key={p.id} value={p.code}>
                   {p.code} — {p.name}
                 </option>
               ))}

@@ -13,11 +13,10 @@ import {
   Save,
 } from "lucide-react";
 import { useShowUnits } from "@/lib/show-unit-store";
+import { useMasterData } from "@/lib/master-data-store";
 import {
   DoneShowUnitEntry,
   PIC_OPTIONS,
-  PROPERTY_OPTIONS,
-  PROPERTY_UNITS,
   REFERRAL_OPTIONS,
   ShowUnitRequest,
   UNIT_TYPE_OPTIONS,
@@ -44,6 +43,8 @@ function formatWaHref(phone: string): string {
 function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
   const router = useRouter();
   const { updateRequest } = useShowUnits();
+  const { properties, units } = useMasterData();
+  const activeProperties = properties.filter((p) => p.status === "Aktif");
 
   // Left form states (initialized from record)
   const [nama, setNama] = useState(record.nama);
@@ -73,14 +74,14 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
   const [formError, setFormError] = useState<string | null>(null);
 
   const availableUnits = useMemo(
-    () => PROPERTY_UNITS[kodeProperty] ?? [],
-    [kodeProperty]
+    () => units.filter((u) => u.kodeProperty === kodeProperty),
+    [units, kodeProperty]
   );
 
   const handlePropertyChange = (nextProp: string) => {
     setKodeProperty(nextProp);
     const validUnits = new Set(
-      (PROPERTY_UNITS[nextProp] ?? []).map((u) => u.unitNo)
+      units.filter((u) => u.kodeProperty === nextProp).map((u) => u.unitNo)
     );
     // Reset any unit selection that does not belong to the newly chosen property
     setDoneEntries((prev) =>
@@ -393,8 +394,8 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
               className={inputBase}
             >
               <option value="">Pilih Property</option>
-              {PROPERTY_OPTIONS.map((prop) => (
-                <option key={prop.code} value={prop.code}>
+              {activeProperties.map((prop) => (
+                <option key={prop.id} value={prop.code}>
                   {prop.code} — {prop.name}
                 </option>
               ))}

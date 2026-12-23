@@ -16,7 +16,6 @@ import {
 import {
   OwnerAdmission,
   OwnerShowUnit,
-  PROPERTY_OPTIONS,
   compressImageFile,
   formatCurrencyInput,
   formatIndonesianDate,
@@ -40,7 +39,8 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
   const dialog = useDialog();
   const { openPdfPreview } = usePdfPreview();
   const { addOwnerAdmission, updateOwnerAdmission, updateSurveyStatus } = useOwnerShowUnits();
-  const { pics, linkOwnerUnit } = useMasterData();
+  const { pics, properties, linkOwnerUnit } = useMasterData();
+  const activeProperties = properties.filter((p) => p.status === "Aktif");
   const isEdit = Boolean(initialRecord);
   const defaultProperty = initialRecord?.kodeProperty || sourceSurvey?.kodeProperty || "FHL-01";
   const defaultNoUnit = initialRecord?.noUnit || sourceSurvey?.noUnit || "";
@@ -463,8 +463,8 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
               onChange={(e) => setKodeProperty(e.target.value)}
               className={inputCls}
             >
-              {PROPERTY_OPTIONS.map((p) => (
-                <option key={p.code} value={p.code}>
+              {activeProperties.map((p) => (
+                <option key={p.id} value={p.code}>
                   {p.code} — {p.name}
                 </option>
               ))}

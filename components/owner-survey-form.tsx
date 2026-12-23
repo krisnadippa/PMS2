@@ -9,7 +9,6 @@ import { useMasterData } from "@/lib/master-data-store";
 import { useDialog } from "@/components/confirm-dialog";
 import {
   OwnerShowUnit,
-  PROPERTY_OPTIONS,
   formatIndonesianDate,
   getPropertyLabel,
 } from "@/lib/types";
@@ -29,8 +28,9 @@ export function OwnerSurveyForm({
   const router = useRouter();
   const dialog = useDialog();
   const { addSurvey, updateSurvey } = useOwnerShowUnits();
-  const { pics } = useMasterData();
+  const { pics, properties } = useMasterData();
   const activePics = pics.filter((p) => p.status === "Aktif");
+  const activeProperties = properties.filter((p) => p.status === "Aktif");
   const isEdit = Boolean(initialRecord);
 
   const [namaPemilik, setNamaPemilik] = useState(
@@ -186,8 +186,8 @@ export function OwnerSurveyForm({
                 onChange={(e) => setKodeProperty(e.target.value)}
                 className={inputBase}
               >
-                {PROPERTY_OPTIONS.map((p) => (
-                  <option key={p.code} value={p.code}>
+                {activeProperties.map((p) => (
+                  <option key={p.id} value={p.code}>
                     {p.code} — {p.name}
                   </option>
                 ))}

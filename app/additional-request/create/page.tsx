@@ -5,11 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Save } from "lucide-react";
 import { useAdditionalRequests } from "@/lib/additional-store";
+import { useMasterData } from "@/lib/master-data-store";
 import {
   ADDITIONAL_REQUEST_TYPES,
   AdditionalRequestType,
-  PROPERTY_OPTIONS,
-  PROPERTY_UNITS,
   formatCurrencyInput,
   getPropertyLabel,
 } from "@/lib/types";
@@ -17,6 +16,8 @@ import {
 export default function CreateAdditionalRequestPage() {
   const router = useRouter();
   const { addItem } = useAdditionalRequests();
+  const { properties, units } = useMasterData();
+  const activeProperties = properties.filter((p) => p.status === "Aktif");
 
   const [kodeProperty, setKodeProperty] = useState("FHL-01");
   const [noUnit, setNoUnit] = useState("");
@@ -31,14 +32,14 @@ export default function CreateAdditionalRequestPage() {
   const [error, setError] = useState<string | null>(null);
 
   const availableUnits = useMemo(
-    () => PROPERTY_UNITS[kodeProperty] ?? [],
-    [kodeProperty]
+    () => units.filter((u) => u.kodeProperty === kodeProperty),
+    [units, kodeProperty]
   );
 
   const handlePropertyChange = (nextProp: string) => {
     setKodeProperty(nextProp);
     const valid = new Set(
-      (PROPERTY_UNITS[nextProp] ?? []).map((u) => u.unitNo)
+      units.filter((u) => u.kodeProperty === nextProp).map((u) => u.unitNo)
     );
     if (!valid.has(noUnit)) setNoUnit("");
   };
@@ -118,8 +119,8 @@ export default function CreateAdditionalRequestPage() {
                 onChange={(e) => handlePropertyChange(e.target.value)}
                 className={inputBase}
               >
-                {PROPERTY_OPTIONS.map((p) => (
-                  <option key={p.code} value={p.code}>
+                {activeProperties.map((p) => (
+                  <option key={p.id} value={p.code}>
                     {p.code} — {p.name}
                   </option>
                 ))}

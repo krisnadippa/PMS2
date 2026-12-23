@@ -35,7 +35,7 @@ export default function MasterPropertyPage() {
   const [name, setName] = useState("");
   const [location, setLocation] = useState("");
   const [address, setAddress] = useState("");
-  const [iplDefault, setIplDefault] = useState("600.000");
+  const [iplDefault, setIplDefault] = useState("18.000");
   const [picManager, setPicManager] = useState("MAP - Muhammad Arif Pratama");
   const [status, setStatus] = useState<"Aktif" | "Non-Aktif">("Aktif");
   const [errorMsg, setErrorMsg] = useState("");
@@ -63,7 +63,7 @@ export default function MasterPropertyPage() {
     setName("");
     setLocation("");
     setAddress("");
-    setIplDefault("600.000");
+    setIplDefault("18.000");
     setPicManager("MAP - Muhammad Arif Pratama");
     setStatus("Aktif");
     setErrorMsg("");
@@ -225,7 +225,7 @@ export default function MasterPropertyPage() {
                 <th className="px-4 py-3">Nama Property &amp; Alamat</th>
                 <th className="px-4 py-3">Wilayah</th>
                 <th className="px-4 py-3">Unit (Terisi)</th>
-                <th className="px-4 py-3">IPL Default</th>
+                <th className="px-4 py-3">IPL / m²</th>
                 <th className="px-4 py-3">PIC Pengelola</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3 text-right">Aksi</th>
@@ -259,7 +259,7 @@ export default function MasterPropertyPage() {
                         <span className="text-slate-500">({propOccupied} terisi)</span>
                       </td>
                       <td className="px-4 py-3.5 font-semibold text-slate-800">
-                        Rp {item.iplDefault.toLocaleString("id-ID")}
+                        Rp {item.iplDefault.toLocaleString("id-ID")} <span className="text-[11px] font-normal text-slate-400">/ m²</span>
                       </td>
                       <td className="px-4 py-3.5 text-slate-700">{item.picManager}</td>
                       <td className="px-4 py-3.5">
@@ -399,7 +399,7 @@ export default function MasterPropertyPage() {
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                    IPL Default / Bulan
+                    IPL / m²
                   </label>
                   <div className="flex h-10 overflow-hidden rounded-lg border border-slate-200">
                     <span className="flex items-center border-r border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-600">
@@ -411,6 +411,9 @@ export default function MasterPropertyPage() {
                       onChange={(e) => setIplDefault(formatCurrencyInput(e.target.value))}
                       className="w-full px-3 text-sm text-slate-800 outline-none"
                     />
+                    <span className="flex items-center border-l border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-500">
+                      / m²
+                    </span>
                   </div>
                 </div>
               </div>
