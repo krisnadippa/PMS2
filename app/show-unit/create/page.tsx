@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, CalendarCheck, CheckCircle2 } from "lucide-react";
 import { useShowUnits } from "@/lib/show-unit-store";
 import { useMasterData } from "@/lib/master-data-store";
+import { Time24hInput } from "@/components/time-24h-input";
 import {
   PIC_OPTIONS,
   REFERRAL_OPTIONS,
@@ -230,18 +231,16 @@ export default function CreateShowUnitPage() {
                   Jam Show Unit <span className="text-slate-700">*</span>
                 </label>
                 <div className="flex items-center">
-                  <input
+                  <Time24hInput
                     id="jamShowUnit"
-                    type="time"
                     value={jamShowUnit}
-                    onChange={(e) => {
-                      setJamShowUnit(e.target.value);
+                    onChange={(val) => {
+                      setJamShowUnit(val);
                       if (errors.jamShowUnit)
                         setErrors({ ...errors, jamShowUnit: undefined });
                     }}
-                    className={`${inputBase} rounded-r-none border-r-0 ${
-                      errors.jamShowUnit ? inputError : ""
-                    }`}
+                    hasError={Boolean(errors.jamShowUnit)}
+                    className="rounded-r-none border-r-0"
                   />
                   <span className="px-3.5 py-2.5 rounded-r-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
                     WIB

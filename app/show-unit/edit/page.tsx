@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useShowUnits } from "@/lib/show-unit-store";
 import { useMasterData } from "@/lib/master-data-store";
+import { Time24hInput } from "@/components/time-24h-input";
 import {
   DoneShowUnitEntry,
   PIC_OPTIONS,
@@ -105,8 +106,8 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
   ) => {
     if (!file) return;
     setUploadError(null);
-    if (file.size > 2 * 1024 * 1024) {
-      setUploadError("Ukuran file melebihi batas maksimal 2 MB.");
+    if (file.size > 10 * 1024 * 1024) {
+      setUploadError("Ukuran file melebihi batas maksimal 10 MB.");
       return;
     }
     try {
@@ -308,12 +309,11 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
                 Jam Show Unit <span className="text-rose-500">*</span>
               </label>
               <div className="flex items-center gap-1.5">
-                <input
+                <Time24hInput
                   id="edit-jam"
-                  type="time"
                   value={jamShowUnit}
-                  onChange={(e) => setJamShowUnit(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-2 py-2 text-xs text-slate-800 focus:border-[#EA580C] focus:outline-none"
+                  onChange={setJamShowUnit}
+                  className="bg-slate-50/70"
                 />
                 <span className="text-[11px] font-bold text-slate-700">
                   WIB
@@ -635,7 +635,7 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
                             Upload
                           </span>
                           <span className="text-[10px] text-slate-400">
-                            Max 2 MB
+                            Max 10 MB
                           </span>
                           <input
                             type="file"

@@ -7,6 +7,7 @@ import { ArrowLeft, MessageCircle, Save } from "lucide-react";
 import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
 import { useMasterData } from "@/lib/master-data-store";
 import { useDialog } from "@/components/confirm-dialog";
+import { Time24hInput } from "@/components/time-24h-input";
 import {
   OwnerShowUnit,
   formatIndonesianDate,
@@ -224,11 +225,10 @@ export function OwnerSurveyForm({
                 Jam Survey
               </label>
               <div className={groupWrap}>
-                <input
-                  type="time"
+                <Time24hInput
                   value={jamSurvey}
-                  onChange={(e) => setJamSurvey(e.target.value)}
-                  className={groupInput}
+                  onChange={setJamSurvey}
+                  className="border-0 rounded-none h-full"
                 />
                 <span className="px-3 flex items-center bg-slate-50 text-xs font-semibold text-slate-600 border-l border-slate-200">
                   WIB

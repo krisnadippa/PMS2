@@ -15,6 +15,7 @@ import {
 import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
 import { useMasterData } from "@/lib/master-data-store";
 import { useDialog } from "@/components/confirm-dialog";
+import { Time24hInput } from "@/components/time-24h-input";
 import {
   DoneShowUnitEntry,
   OwnerShowUnit,
@@ -71,10 +72,10 @@ function EditForm({ record }: { record: OwnerShowUnit }) {
   ) => {
     if (!file) return;
     setUploadError(null);
-    if (file.size > 2 * 1024 * 1024) {
+    if (file.size > 10 * 1024 * 1024) {
       await dialog.notify({
         title: "File terlalu besar",
-        message: "Ukuran file foto melebihi batas maksimal 2 MB.",
+        message: "Ukuran file foto melebihi batas maksimal 10 MB.",
       });
       return;
     }
@@ -250,11 +251,10 @@ function EditForm({ record }: { record: OwnerShowUnit }) {
             </div>
             <div>
               <label className={labelCls}>Jam Survey (WIB)</label>
-              <input
-                type="time"
+              <Time24hInput
                 value={jamSurvey}
-                onChange={(e) => setJamSurvey(e.target.value)}
-                className={inputBase}
+                onChange={setJamSurvey}
+                className="bg-slate-50/70"
               />
             </div>
           </div>
@@ -404,7 +404,7 @@ function EditForm({ record }: { record: OwnerShowUnit }) {
                           <span className="text-xs font-semibold text-slate-600">
                             Upload
                           </span>
-                          <span className="text-[10px] text-slate-400">Max 2 MB</span>
+                          <span className="text-[10px] text-slate-400">Max 10 MB</span>
                           <input
                             type="file"
                             accept="image/*"

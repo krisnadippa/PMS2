@@ -94,8 +94,8 @@ export default function VendorPaymentPage() {
   const handleProofUpload = async (file: File | undefined) => {
     if (!file) return;
     setUploadError(null);
-    if (file.size > 2 * 1024 * 1024) {
-      setUploadError("Ukuran file melebihi batas maksimal 2 MB.");
+    if (file.size > 10 * 1024 * 1024) {
+      setUploadError("Ukuran file melebihi batas maksimal 10 MB.");
       return;
     }
     try {
@@ -452,7 +452,7 @@ export default function VendorPaymentPage() {
                       Upload Bukti Transfer
                     </span>
                     <span className="text-[10px] text-slate-400">
-                      PNG / JPG (Max 2 MB)
+                      PNG / JPG (Max 10 MB)
                     </span>
                     <input
                       type="file"

@@ -48,8 +48,8 @@ function TransferOwnerContent() {
   const handleUploadProof = async (file: File | undefined) => {
     if (!file) return;
     setError(null);
-    if (file.size > 2 * 1024 * 1024) {
-      setError("Ukuran file melebihi batas maksimal 2 MB.");
+    if (file.size > 10 * 1024 * 1024) {
+      setError("Ukuran file melebihi batas maksimal 10 MB.");
       return;
     }
     try {
@@ -243,7 +243,7 @@ function TransferOwnerContent() {
                   <span className="text-xs font-semibold text-slate-600">
                     Upload Bukti Transfer
                   </span>
-                  <span className="text-[10px] text-slate-400">Max 2 MB</span>
+                  <span className="text-[10px] text-slate-400">Max 10 MB</span>
                   <input
                     type="file"
                     accept="image/*"

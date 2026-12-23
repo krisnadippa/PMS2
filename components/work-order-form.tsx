@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Plus, Save, X } from "lucide-react";
 import { useWorkOrders } from "@/lib/maintenance-store";
 import { useMasterData } from "@/lib/master-data-store";
+import { Time24hInput } from "@/components/time-24h-input";
 import {
   PaymentStatus,
   VENDOR_CODES,
@@ -329,11 +330,10 @@ export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
               Jam Mulai <span className="text-rose-500">*</span>
             </label>
             <div className={groupWrap}>
-              <input
-                type="time"
+              <Time24hInput
                 value={jamMulai}
-                onChange={(e) => setJamMulai(e.target.value)}
-                className={groupInput}
+                onChange={setJamMulai}
+                className="border-0 rounded-none h-full"
               />
               <span className="px-3 flex items-center bg-slate-50 text-xs font-semibold text-slate-600 border-l border-slate-200">
                 WIB
@@ -346,11 +346,10 @@ export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
               Jam Selesai <span className="text-rose-500">*</span>
             </label>
             <div className={groupWrap}>
-              <input
-                type="time"
+              <Time24hInput
                 value={jamSelesai}
-                onChange={(e) => setJamSelesai(e.target.value)}
-                className={groupInput}
+                onChange={setJamSelesai}
+                className="border-0 rounded-none h-full"
               />
               <span className="px-3 flex items-center bg-slate-50 text-xs font-semibold text-slate-600 border-l border-slate-200">
                 WIB

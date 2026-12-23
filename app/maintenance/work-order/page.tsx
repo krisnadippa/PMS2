@@ -84,7 +84,7 @@ function PhotoUploadGrid({
               <span className={`text-xs font-semibold ${textColor}`}>
                 {labelText}
               </span>
-              <span className="text-[10px] text-slate-400">Max 2 MB</span>
+              <span className="text-[10px] text-slate-400">Max 10 MB</span>
               <input
                 type="file"
                 accept="image/*"
@@ -146,8 +146,8 @@ function WorkOrderExecution({ record }: { record: WorkOrderRequest }) {
   ) => {
     if (!file) return;
     setUploadError(null);
-    if (file.size > 2 * 1024 * 1024) {
-      setUploadError("Ukuran file melebihi batas maksimal 2 MB.");
+    if (file.size > 10 * 1024 * 1024) {
+      setUploadError("Ukuran file melebihi batas maksimal 10 MB.");
       return;
     }
     try {

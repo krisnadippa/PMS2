@@ -215,8 +215,8 @@ export default function DepositListPage() {
   const handleUploadRefundProof = async (file: File | undefined) => {
     if (!file) return;
     setUploadErr(null);
-    if (file.size > 2 * 1024 * 1024) {
-      setUploadErr("Ukuran file melebihi batas maksimal 2 MB.");
+    if (file.size > 10 * 1024 * 1024) {
+      setUploadErr("Ukuran file melebihi batas maksimal 10 MB.");
       return;
     }
     try {
@@ -981,7 +981,7 @@ export default function DepositListPage() {
                       Upload Bukti Refund
                     </span>
                     <span className="text-[10px] text-slate-400">
-                      Max 2 MB
+                      Max 10 MB
                     </span>
                     <input
                       type="file"
