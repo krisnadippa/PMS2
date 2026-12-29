@@ -13,8 +13,8 @@ import {
   TenantAdmission,
 } from "./types";
 
-const STORAGE_KEY = "fhl_owner_finance_clean_v2";
-const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_clean_v2";
+const STORAGE_KEY = "fhl_owner_finance_clean_v3";
+const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_clean_v3";
 
 interface OwnerFinanceState {
   dspList: DspItem[];

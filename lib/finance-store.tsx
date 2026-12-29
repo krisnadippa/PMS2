@@ -8,8 +8,8 @@ import React, {
 } from "react";
 import { FinanceInvoice, InvoiceStatus, JtpsItem, TenantAdmission } from "./types";
 
-const STORAGE_KEY = "fhl_finance_tracking_clean_v2";
-const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_clean_v2";
+const STORAGE_KEY = "fhl_finance_tracking_clean_v3";
+const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_clean_v3";
 
 function addMonthsIso(isoDate: string, months: number): string {
   if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate;

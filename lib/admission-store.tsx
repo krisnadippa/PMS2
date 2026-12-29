@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { AdmissionStatus, TenantAdmission } from "./types";
 
-const STORAGE_KEY = "fhl_tenant_admissions_clean_v2";
+const STORAGE_KEY = "fhl_tenant_admissions_clean_v3";
 
 const DEPRECATED_KEYS = [
   "fhl_additional_requests_v2",
@@ -29,6 +29,15 @@ const DEPRECATED_KEYS = [
   "fhl_owner_show_unit_clean_v1",
   "fhl_show_unit_requests_v2",
   "fhl_show_unit_requests_clean_v1",
+  "fhl_additional_requests_clean_v2",
+  "fhl_tenant_admissions_clean_v2",
+  "fhl_finance_tracking_clean_v2",
+  "fhl_work_orders_clean_v2",
+  "fhl_master_data_clean_v2",
+  "fhl_material_module_clean_v2",
+  "fhl_owner_finance_clean_v2",
+  "fhl_owner_show_unit_clean_v2",
+  "fhl_show_unit_requests_clean_v2",
 ];
 
 function purgeDeprecatedKeys() {
