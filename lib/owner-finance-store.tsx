@@ -13,8 +13,8 @@ import {
   TenantAdmission,
 } from "./types";
 
-const STORAGE_KEY = "fhl_owner_finance_v2";
-const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_v3";
+const STORAGE_KEY = "fhl_owner_finance_clean_v1";
+const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_clean_v1";
 
 interface OwnerFinanceState {
   dspList: DspItem[];
@@ -23,128 +23,9 @@ interface OwnerFinanceState {
 }
 
 const INITIAL_STATE: OwnerFinanceState = {
-  dspList: [
-    {
-      id: "DSP-001",
-      noProperti: "FHL-01 • FHL01 - 101",
-      namaOwner: "Hendra Kusuma",
-      namaBank: "BCA",
-      noRekening: "5271001122",
-      jtpsBruto: 4800000,
-      dealOwner: 3800000,
-      ipl: 500000,
-      revFhl: 960000,
-      perbaikanLainnya: 150000,
-      dspNetOwner: 3190000,
-      status: "Sudah Transfer",
-      periodeBulan: "2026-12",
-    },
-    {
-      id: "DSP-002",
-      noProperti: "FHL-02 • FHL02 - A01",
-      namaOwner: "Dewi Kartika",
-      namaBank: "Mandiri",
-      noRekening: "137000998811",
-      jtpsBruto: 5800000,
-      dealOwner: 4600000,
-      ipl: 550000,
-      revFhl: 1160000,
-      perbaikanLainnya: 250000,
-      dspNetOwner: 3840000,
-      status: "Siap Transfer",
-      periodeBulan: "2026-12",
-    },
-    {
-      id: "DSP-003",
-      noProperti: "FHL-03 • FHL03 - 02B",
-      namaOwner: "Bambang Sutrisno",
-      namaBank: "BNI",
-      noRekening: "0228899110",
-      jtpsBruto: 8500000,
-      dealOwner: 6800000,
-      ipl: 750000,
-      revFhl: 1700000,
-      perbaikanLainnya: 0,
-      dspNetOwner: 6050000,
-      status: "Pending",
-      periodeBulan: "2026-12",
-    },
-  ],
-  transfers: [
-    {
-      id: "TRF-OWN-001",
-      dspId: "DSP-001",
-      noProperti: "FHL-01 • FHL01 - 101",
-      namaOwner: "Hendra Kusuma",
-      bankTujuan: "BCA",
-      noRekeningTujuan: "5271001122",
-      nominalTransfer: 3190000,
-      tanggalTransfer: "2026-12-10",
-      bankPengirim: "BCA FHL Operasional",
-      buktiTransfer: null,
-      catatan: "Settlement sewa Desember 2026 (potong cuci AC Rp 150.000).",
-      createdAt: "2026-12-10T10:00:00.000Z",
-    },
-  ],
-  deposits: [
-    {
-      id: "DEP-001",
-      namaTenant: "Clarissa Wijaya",
-      noWhatsapp: "0812 - 8801 - 1001",
-      propertyUnit: "FHL-01 • FHL01 - 101",
-      depositT1: 4800000,
-      tglDepositT1: "2026-12-08",
-      depositT2: 0,
-      tglDepositT2: "",
-      potongan: 300000,
-      catatanPotongan: "Deep cleaning akhir masa sewa",
-      potonganItems: [
-        { id: "pot-1", keterangan: "Deep cleaning akhir masa sewa", nominal: 300000 },
-      ],
-      sisaRefund: 4500000,
-      bankRefund: "BCA",
-      noRekeningRefund: "8830112233",
-      atasNamaRefund: "Clarissa Wijaya",
-      statusRfd: "Sudah Refund",
-      buktiRefund: null,
-    },
-    {
-      id: "DEP-002",
-      namaTenant: "Dimas Anggara",
-      noWhatsapp: "0857 - 9902 - 2002",
-      propertyUnit: "FHL-02 • FHL02 - A01",
-      depositT1: 3000000,
-      tglDepositT1: "2026-12-15",
-      depositT2: 2000000,
-      tglDepositT2: "2026-12-25",
-      potongan: 0,
-      catatanPotongan: "",
-      sisaRefund: 5000000,
-      bankRefund: "Mandiri",
-      noRekeningRefund: "124000556677",
-      atasNamaRefund: "Dimas Anggara",
-      statusRfd: "Siap Refund",
-      buktiRefund: null,
-    },
-    {
-      id: "DEP-003",
-      namaTenant: "Nadia Kusuma",
-      noWhatsapp: "0819 - 7703 - 3003",
-      propertyUnit: "FHL-03 • FHL03 - 02B",
-      depositT1: 5000000,
-      tglDepositT1: "2026-12-18",
-      depositT2: 3500000,
-      tglDepositT2: "2026-12-28",
-      potongan: 0,
-      catatanPotongan: "",
-      sisaRefund: 8500000,
-      bankRefund: "BRI",
-      noRekeningRefund: "034101002233",
-      atasNamaRefund: "Nadia Kusuma",
-      statusRfd: "Ditahan",
-      buktiRefund: null,
-    },
-  ],
+  dspList: [],
+  transfers: [],
+  deposits: [],
 };
 
 interface OwnerFinanceContextValue {

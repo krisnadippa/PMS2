@@ -8,48 +8,9 @@ import React, {
 } from "react";
 import { AdditionalItemStatus, AdditionalRequestItem } from "./types";
 
-const STORAGE_KEY = "fhl_additional_requests_v2";
+const STORAGE_KEY = "fhl_additional_requests_clean_v1";
 
-const INITIAL_ITEMS: AdditionalRequestItem[] = [
-  {
-    id: "REQ-2026-001",
-    category: "request",
-    kodeProperty: "FHL-01",
-    noUnit: "FHL01 - 101",
-    nama: "Clarissa Wijaya",
-    jenisRequest: "Extra Access Card",
-    tagihKe: "Tenant",
-    biaya: "150.000",
-    keterangan: "Kartu akses tambahan untuk anggota keluarga.",
-    status: "Selesai",
-    createdAt: "2026-12-10T08:00:00.000Z",
-  },
-  {
-    id: "PRK-2026-001",
-    category: "parkir",
-    noUnit: "FHL02 - A01",
-    platNomor: "B 4512 KLM",
-    jenisKendaraan: "MOTOR",
-    nama: "Dimas Anggara",
-    email: "dimas.a@email.com",
-    biaya: "150.000",
-    status: "Aktif",
-    createdAt: "2026-12-14T09:30:00.000Z",
-  },
-  {
-    id: "REQ-2026-002",
-    category: "request",
-    kodeProperty: "FHL-03",
-    noUnit: "FHL03 - 02B",
-    nama: "Nadia Kusuma",
-    jenisRequest: "Deep Cleaning",
-    tagihKe: "Owner",
-    biaya: "350.000",
-    keterangan: "Pembersihan menyeluruh sebelum serah terima unit.",
-    status: "Diproses",
-    createdAt: "2026-12-18T10:00:00.000Z",
-  },
-];
+const INITIAL_ITEMS: AdditionalRequestItem[] = [];
 
 interface AdditionalContextValue {
   items: AdditionalRequestItem[];
@@ -85,7 +46,7 @@ function getSnapshot(): AdditionalRequestItem[] {
     cachedRaw = raw;
     if (raw) {
       const parsed = JSON.parse(raw) as AdditionalRequestItem[];
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      if (Array.isArray(parsed)) {
         cachedParsed = parsed;
         return cachedParsed;
       }

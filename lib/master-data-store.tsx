@@ -11,12 +11,9 @@ import {
   MasterProperty,
   MasterUnit,
   MasterUnitStatus,
-  OWNER_SURVEY_PICS,
-  PIC_OPTIONS,
-  PROPERTY_OPTIONS,
 } from "./types";
 
-const STORAGE_KEY = "fhl_master_data_v2";
+const STORAGE_KEY = "fhl_master_data_clean_v1";
 
 interface MasterDataState {
   properties: MasterProperty[];
@@ -24,133 +21,11 @@ interface MasterDataState {
   pics: MasterPic[];
 }
 
-function buildInitialState(): MasterDataState {
-  const addresses: Record<string, string> = {
-    "FHL-01": "Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan",
-    "FHL-02": "Jl. Kemang Raya No. 88, Jakarta Selatan",
-    "FHL-03": "Jl. Imam Bonjol No. 45, Menteng, Jakarta Pusat",
-    "FHL-04": "Jl. BSD Green Office Park, Tangerang Selatan",
-    "FHL-05": "Jl. HR Rasuna Said Kav. C-11, Jakarta Selatan",
-  };
-  const ipls: Record<string, number> = {
-    "FHL-01": 18000,
-    "FHL-02": 16500,
-    "FHL-03": 20000,
-    "FHL-04": 15000,
-    "FHL-05": 17500,
-  };
-  const managers: Record<string, string> = {
-    "FHL-01": "MAP - Muhammad Arif Pratama",
-    "FHL-02": "SAM - Samuel Wijaya",
-    "FHL-03": "BDW - Budi Darmawan",
-    "FHL-04": "KDP - Karina Dwi Putri",
-    "FHL-05": "KRS - Krisna Pradipa",
-  };
-
-  const properties: MasterProperty[] = PROPERTY_OPTIONS.slice(0, 3).map((p, idx) => ({
-    id: `MPROP-${String(idx + 1).padStart(3, "0")}`,
-    code: p.code,
-    name: p.name,
-    location: p.location,
-    address: addresses[p.code] || p.location,
-    iplDefault: ipls[p.code] || 550000,
-    picManager: managers[p.code] || "MAP - Muhammad Arif Pratama",
-    status: "Aktif",
-    createdAt: "2026-12-01T08:00:00.000Z",
-  }));
-
-  const units: MasterUnit[] = [
-    {
-      id: "MUNIT-001",
-      unitId: "UNT-001",
-      kodeProperty: "FHL-01",
-      apartemen: "FamilHaus Sudirman",
-      alamat: "Jl. Jend. Sudirman Kav. 45, Jakarta Selatan",
-      tower: "Tower A",
-      blok: "Blok A",
-      unitNo: "FHL01 - 101",
-      type: "Studio",
-      floor: "Lt. 1",
-      luasSqm: 28,
-      ipl: 504000,
-      kondisiUnit: "Fully Furnished (Baik)",
-      hargaSewaStandar: 4800000,
-      status: "Terisi",
-      catatan: "Fully Furnished, AC, Water Heater, Kitchen Set",
-      ownerName: "Hendra Kusuma",
-      ownerAdmissionId: "OADM-2026-001",
-      createdAt: "2026-12-01T08:00:00.000Z",
-    },
-    {
-      id: "MUNIT-002",
-      unitId: "UNT-002",
-      kodeProperty: "FHL-02",
-      apartemen: "FamilHaus Kemang",
-      alamat: "Jl. Kemang Raya No. 18, Jakarta Selatan",
-      tower: "Tower B",
-      blok: "Blok A",
-      unitNo: "FHL02 - A01",
-      type: "1 BR",
-      floor: "Lt. 1",
-      luasSqm: 38,
-      ipl: 684000,
-      kondisiUnit: "Fully Furnished (Baik)",
-      hargaSewaStandar: 5800000,
-      status: "Terisi",
-      catatan: "Fully Furnished, Balkon, Smart TV",
-      ownerName: "Dewi Kartika",
-      ownerAdmissionId: "OADM-2026-002",
-      createdAt: "2026-12-08T08:00:00.000Z",
-    },
-    {
-      id: "MUNIT-003",
-      unitId: "UNT-003",
-      kodeProperty: "FHL-03",
-      apartemen: "FamilHaus Menteng",
-      alamat: "Jl. HOS. Cokroaminoto No. 88, Jakarta Pusat",
-      tower: "Tower North",
-      blok: "Blok B",
-      unitNo: "FHL03 - 02B",
-      type: "2 BR",
-      floor: "Lt. 2",
-      luasSqm: 56,
-      ipl: 1008000,
-      kondisiUnit: "Fully Furnished (Siap Huni)",
-      hargaSewaStandar: 8500000,
-      status: "Tersedia",
-      catatan: "Fully Furnished, 2 Kamar Mandi, Kitchen Set",
-      ownerName: "Bambang Sutrisno",
-      ownerAdmissionId: "OADM-2026-003",
-      createdAt: "2026-12-14T08:00:00.000Z",
-    },
-  ];
-
-  return { properties, units, pics: buildInitialPics() };
-}
-
-function buildInitialPics(): MasterPic[] {
-  const owners: MasterPic[] = OWNER_SURVEY_PICS.map((p, i) => ({
-    id: `MPIC-O${i + 1}`,
-    code: p.code,
-    name: p.name,
-    role: "Owner Relations & Survey",
-    noWhatsapp: "",
-    status: "Aktif",
-    createdAt: "2026-01-10T08:00:00.000Z",
-  }));
-  const tenants: MasterPic[] = PIC_OPTIONS.map((p, i) => ({
-    id: `MPIC-T${i + 1}`,
-    code: p.code,
-    name: p.name,
-    role: p.role,
-    noWhatsapp: "",
-    status: "Aktif",
-    createdAt: "2026-01-10T08:00:00.000Z",
-  }));
-  return [...owners, ...tenants];
-}
-
-const INITIAL_STATE: MasterDataState = buildInitialState();
+const INITIAL_STATE: MasterDataState = {
+  properties: [],
+  units: [],
+  pics: [],
+};
 
 let cachedRaw: string | null = null;
 let cachedSnapshot: MasterDataState = INITIAL_STATE;

@@ -8,85 +8,9 @@ import React, {
 } from "react";
 import { WorkOrderRequest, WorkOrderStatus } from "./types";
 
-const STORAGE_KEY = "fhl_work_orders_v2";
+const STORAGE_KEY = "fhl_work_orders_clean_v1";
 
-const INITIAL_WORK_ORDERS: WorkOrderRequest[] = [
-  {
-    id: "WO-2026-001",
-    kodeProperty: "FHL-01",
-    nomorProperty: "FHL01 - 101",
-    requestOleh: "FHL",
-    keluhan: "Pembersihan rutin AC kamar utama",
-    tanggalPengerjaan: "2026-12-10",
-    jamMulai: "10:00",
-    jamSelesai: "11:00",
-    kodePekerjaan: "Teknis",
-    kodeVendor: "Int",
-    namaPetugas: "Agus Teknisi",
-    pekerjaan: "Cuci AC & Cek Freon",
-    quantity: 1,
-    satuan: "Unit",
-    materials: [],
-    hargaSatuan: "150.000",
-    biayaAdmin: "0",
-    hargaTotal: "150.000",
-    statusPekerjaan: "Selesai",
-    statusPembayaran: "Paid",
-    kodePembayaran: "Owner",
-    catatanPekerjaan: "Sudah selesai dicuci dan dingin normal.",
-    createdAt: "2026-12-10T07:30:00.000Z",
-  },
-  {
-    id: "WO-2026-002",
-    kodeProperty: "FHL-02",
-    nomorProperty: "FHL02 - A01",
-    requestOleh: "Tenant",
-    keluhan: "AC ruang tamu menetes air (bocor)",
-    tanggalPengerjaan: "2026-12-16",
-    jamMulai: "13:00",
-    jamSelesai: "14:30",
-    kodePekerjaan: "AC",
-    kodeVendor: "VND-001",
-    namaPetugas: "CV Jaya Teknik Mandiri",
-    pekerjaan: "Perbaikan Drainase AC",
-    quantity: 1,
-    satuan: "Unit",
-    materials: [],
-    hargaSatuan: "250.000",
-    biayaAdmin: "0",
-    hargaTotal: "250.000",
-    statusPekerjaan: "Pengerjaan",
-    statusPembayaran: "Unpaid",
-    kodePembayaran: "Owner",
-    catatanPekerjaan: "Sedang pembersihan saluran pembuangan AC.",
-    createdAt: "2026-12-16T09:00:00.000Z",
-  },
-  {
-    id: "WO-2026-003",
-    kodeProperty: "FHL-03",
-    nomorProperty: "FHL03 - 02B",
-    requestOleh: "FHL",
-    keluhan: "Pengecekan kran dapur bocor sebelum serah terima",
-    tanggalPengerjaan: "2026-12-18",
-    jamMulai: "15:00",
-    jamSelesai: "16:00",
-    kodePekerjaan: "Plumbing",
-    kodeVendor: "Int",
-    namaPetugas: "Rian Teknisi",
-    pekerjaan: "Pengecekan Kran Dapur",
-    quantity: 1,
-    satuan: "Unit",
-    materials: [],
-    hargaSatuan: "0",
-    biayaAdmin: "0",
-    hargaTotal: "0",
-    statusPekerjaan: "Baru",
-    statusPembayaran: "Unpaid",
-    kodePembayaran: "FHL",
-    catatanPekerjaan: "Menunggu pengecekan awal teknisi.",
-    createdAt: "2026-12-18T11:00:00.000Z",
-  },
-];
+const INITIAL_WORK_ORDERS: WorkOrderRequest[] = [];
 
 interface MaintenanceContextValue {
   workOrders: WorkOrderRequest[];
@@ -140,7 +64,7 @@ function getSnapshot(): WorkOrderRequest[] {
     cachedRaw = raw;
     if (raw) {
       const parsed = JSON.parse(raw) as WorkOrderRequest[];
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      if (Array.isArray(parsed)) {
         cachedParsed = parsed.map((item) => ({
           ...item,
           statusPekerjaan: normalizeStatus(item.statusPekerjaan),

@@ -8,67 +8,9 @@ import React, {
 } from "react";
 import { ShowUnitRequest, ShowUnitStatus } from "./types";
 
-const STORAGE_KEY = "fhl_show_unit_requests_v2";
+const STORAGE_KEY = "fhl_show_unit_requests_clean_v1";
 
-const INITIAL_SHOW_UNITS: ShowUnitRequest[] = [
-  {
-    id: "SU-2026-001",
-    nama: "Clarissa Wijaya",
-    noWhatsapp: "0812 - 8801 - 1001",
-    tanggalShowUnit: "2026-12-06",
-    jamShowUnit: "14:00",
-    rencanaCheckIn: "2026-12-10",
-    referral: "Agen",
-    namaReferral: "Properti Kita (Rendy)",
-    kodeProperty: "FHL-01",
-    kodePic: "PIC-01",
-    typeUnit: "Studio",
-    rangeBudget: "4.800.000",
-    catatanAwal: "Cari unit Studio siap huni dekat lift.",
-    status: "Deal",
-    createdAt: "2026-12-05T10:00:00.000Z",
-    doneShowUnits: [
-      { id: "done-1", unitNo: "FHL01 - 101", photos: [null, null, null, null] },
-    ],
-  },
-  {
-    id: "SU-2026-002",
-    nama: "Dimas Anggara",
-    noWhatsapp: "0857 - 9902 - 2002",
-    tanggalShowUnit: "2026-12-12",
-    jamShowUnit: "11:00",
-    rencanaCheckIn: "2026-12-20",
-    referral: "Media Sosial",
-    namaReferral: "Instagram @familhausliving",
-    kodeProperty: "FHL-02",
-    kodePic: "PIC-02",
-    typeUnit: "1 BR",
-    rangeBudget: "5.800.000",
-    catatanAwal: "Survey unit 1 BR untuk kontrak 6 bulan.",
-    status: "Selesai",
-    createdAt: "2026-12-11T09:00:00.000Z",
-    doneShowUnits: [
-      { id: "done-2", unitNo: "FHL02 - A01", photos: [null, null, null, null] },
-    ],
-  },
-  {
-    id: "SU-2026-003",
-    nama: "Nadia Kusuma",
-    noWhatsapp: "0819 - 7703 - 3003",
-    tanggalShowUnit: "2026-12-15",
-    jamShowUnit: "16:00",
-    rencanaCheckIn: "2026-12-25",
-    referral: "Security",
-    namaReferral: "Pak Hendra (Pos Utama)",
-    kodeProperty: "FHL-03",
-    kodePic: "PIC-03",
-    typeUnit: "2 BR",
-    rangeBudget: "8.500.000",
-    catatanAwal: "Batal karena pindah lokasi kerja ke luar kota.",
-    status: "Dibatalkan",
-    createdAt: "2026-12-14T14:00:00.000Z",
-  },
-];
+const INITIAL_SHOW_UNITS: ShowUnitRequest[] = [];
 
 interface ShowUnitContextValue {
   requests: ShowUnitRequest[];
@@ -105,7 +47,7 @@ function getSnapshot(): ShowUnitRequest[] {
     cachedRaw = raw;
     if (raw) {
       const parsed = JSON.parse(raw) as ShowUnitRequest[];
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      if (Array.isArray(parsed)) {
         cachedParsed = parsed;
         return cachedParsed;
       }

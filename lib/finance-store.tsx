@@ -8,8 +8,8 @@ import React, {
 } from "react";
 import { FinanceInvoice, InvoiceStatus, JtpsItem, TenantAdmission } from "./types";
 
-const STORAGE_KEY = "fhl_finance_tracking_v4";
-const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_v3";
+const STORAGE_KEY = "fhl_finance_tracking_clean_v1";
+const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_clean_v1";
 
 function addMonthsIso(isoDate: string, months: number): string {
   if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate;
@@ -64,89 +64,8 @@ interface FinanceState {
 }
 
 const INITIAL_STATE: FinanceState = {
-  invoices: [
-    {
-      id: "INV-002",
-      nomorInvoice: "INV/FHL/I/2027/001",
-      kodeProperty: "FHL-01",
-      nomorProperty: "FHL01 - 101",
-      namaPenyewa: "Clarissa Wijaya",
-      status: "Unpaid",
-      jatuhTempo: "2027-01-05",
-      jumlahTagihan: 4800000,
-      terbayar: 0,
-      biayaSewa: 4800000,
-      jumlahPeriode: 1,
-      createdAt: "2026-12-05T08:00:00.000Z",
-    },
-    {
-      id: "INV-001",
-      nomorInvoice: "INV/FHL/XII/2026/001",
-      kodeProperty: "FHL-01",
-      nomorProperty: "FHL01 - 101",
-      namaPenyewa: "Clarissa Wijaya",
-      status: "Paid",
-      jatuhTempo: "2026-12-05",
-      jumlahTagihan: 4800000,
-      terbayar: 4800000,
-      biayaSewa: 4800000,
-      jumlahPeriode: 1,
-      extendedLease: true,
-      createdAt: "2026-12-01T08:00:00.000Z",
-    },
-    {
-      id: "INV-003",
-      nomorInvoice: "INV/FHL/XII/2026/002",
-      kodeProperty: "FHL-02",
-      nomorProperty: "FHL02 - A01",
-      namaPenyewa: "Dimas Anggara",
-      status: "Overdue",
-      jatuhTempo: "2026-12-15",
-      jumlahTagihan: 5800000,
-      terbayar: 0,
-      biayaSewa: 5800000,
-      jumlahPeriode: 1,
-      createdAt: "2026-12-10T09:00:00.000Z",
-    },
-  ],
-  jtpsList: [
-    {
-      id: "JTPS-002",
-      aptUnit: "FHL-01 • FHL01 - 101",
-      kodeProperty: "FHL-01",
-      status: "Mendekati JT",
-      namaPenyewa: "Clarissa Wijaya",
-      noWhatsapp: "081288011001",
-      hargaSewa: 4800000,
-      sisaTagihan: 4800000,
-      periodeBayar: "Per 1 Bulan",
-      jatuhTempo: "2027-01-05",
-    },
-    {
-      id: "JTPS-001",
-      aptUnit: "FHL-01 • FHL01 - 101",
-      kodeProperty: "FHL-01",
-      status: "Lunas",
-      namaPenyewa: "Clarissa Wijaya",
-      noWhatsapp: "081288011001",
-      hargaSewa: 4800000,
-      sisaTagihan: 0,
-      periodeBayar: "Per 1 Bulan",
-      jatuhTempo: "2026-12-05",
-    },
-    {
-      id: "JTPS-003",
-      aptUnit: "FHL-02 • FHL02 - A01",
-      kodeProperty: "FHL-02",
-      status: "Jatuh Tempo",
-      namaPenyewa: "Dimas Anggara",
-      noWhatsapp: "085799022002",
-      hargaSewa: 5800000,
-      sisaTagihan: 5800000,
-      periodeBayar: "Per 1 Bulan",
-      jatuhTempo: "2026-12-15",
-    },
-  ],
+  invoices: [],
+  jtpsList: [],
 };
 
 interface FinanceContextValue {
