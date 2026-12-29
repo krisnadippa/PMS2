@@ -366,20 +366,23 @@ export default function MasterUnitPage() {
             return candidate;
           };
 
+          const normText = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
+
           rows.forEach((r) => {
             const uNo = (r.unitNo || "").trim();
-            const apartemen = (r.apartemen || "").trim();
+            const apartemen = (r.apartemen || "").replace(/\s+/g, " ").trim();
             const explicitCode = (r.kodeProperty || "").trim().toUpperCase();
             if (!uNo && !apartemen) return;
 
+            const aptNorm = normText(apartemen);
             let matchedProp = knownProps.find(
               (p) =>
                 (explicitCode && p.code.toUpperCase() === explicitCode) ||
-                (apartemen &&
-                  (p.name.toLowerCase() === apartemen.toLowerCase() ||
-                    p.name.toLowerCase().includes(apartemen.toLowerCase()) ||
-                    apartemen.toLowerCase().includes(p.name.toLowerCase()) ||
-                    p.code.toLowerCase() === apartemen.toLowerCase()))
+                (aptNorm &&
+                  (normText(p.name) === aptNorm ||
+                    normText(p.name).includes(aptNorm) ||
+                    aptNorm.includes(normText(p.name)) ||
+                    normText(p.code) === aptNorm))
             );
 
             const luasNum = Number((r.luasSqm || "").replace(/[^\d.]/g, "")) || 0;
