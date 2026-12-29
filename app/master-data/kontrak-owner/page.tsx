@@ -49,6 +49,8 @@ export default function MasterKontrakOwnerPage() {
     return (
       o.namaPemilik.toLowerCase().includes(q) ||
       o.id.toLowerCase().includes(q) ||
+      (o.contractId || "").toLowerCase().includes(q) ||
+      (o.ownerCode || "").toLowerCase().includes(q) ||
       (o.unitId || "").toLowerCase().includes(q) ||
       o.kodeProperty.toLowerCase().includes(q) ||
       o.noUnit.toLowerCase().includes(q)
@@ -174,20 +176,31 @@ export default function MasterKontrakOwnerPage() {
             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-3 py-3">No</th>
-                <th className="px-3 py-3">Owner ID / Kontrak</th>
+                <th className="px-3 py-3">Contract ID</th>
+                <th className="px-3 py-3">Owner ID</th>
                 <th className="px-3 py-3">Nama Owner</th>
-                <th className="px-3 py-3">Property &amp; Unit</th>
-                <th className="px-3 py-3">Periode PKS</th>
-                <th className="px-3 py-3">Deal Owner / Bln</th>
-                <th className="px-3 py-3">Rekening DSP</th>
-                <th className="px-3 py-3">Status</th>
+                <th className="px-3 py-3">Unit ID</th>
+                <th className="px-3 py-3">Referal Owner</th>
+                <th className="px-3 py-3">Jenis Kerjasama</th>
+                <th className="px-3 py-3">Harga Sewa</th>
+                <th className="px-3 py-3">Luas Unit</th>
+                <th className="px-3 py-3">IPL</th>
+                <th className="px-3 py-3">SFP</th>
+                <th className="px-3 py-3">% Fee</th>
+                <th className="px-3 py-3">Fee Management</th>
+                <th className="px-3 py-3">Nilai DSP</th>
+                <th className="px-3 py-3">Tanggal Mulai</th>
+                <th className="px-3 py-3">Tanggal Selesai</th>
+                <th className="px-3 py-3">Durasi Kontrak</th>
+                <th className="px-3 py-3">Lama Kontrak</th>
+                <th className="px-3 py-3">Status Kontrak</th>
                 <th className="px-3 py-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="px-4 py-12 text-center text-sm text-slate-500">
+                  <td colSpan={20} className="px-4 py-12 text-center text-sm text-slate-500">
                     Tidak ada data kontrak owner yang sesuai.
                   </td>
                 </tr>
@@ -196,40 +209,69 @@ export default function MasterKontrakOwnerPage() {
                   <tr key={item.id} className="hover:bg-slate-50/70">
                     <td className="px-3 py-3.5 font-medium text-slate-500">{idx + 1}</td>
                     <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[11px] font-semibold text-slate-800">
-                      {item.unitId || item.id}
+                      {item.contractId || item.id}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[11px] text-slate-700">
+                      {item.ownerCode || item.unitId || item.id}
                     </td>
                     <td className="px-3 py-3.5">
                       <div className="font-semibold text-slate-900">{item.namaPemilik}</div>
                       <div className="text-[11px] text-slate-500">{item.noWhatsapp || "-"}</div>
                     </td>
-                    <td className="px-3 py-3.5">
-                      <span className="inline-flex rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
-                        {item.kodeProperty}
-                      </span>
-                      <div className="mt-1 font-medium text-slate-800">{item.noUnit}</div>
-                    </td>
-                    <td className="px-3 py-3.5 text-slate-700">
-                      <div>
-                        {item.tanggalMulaiPks
-                          ? formatIndonesianDate(item.tanggalMulaiPks)
-                          : "-"}{" "}
-                        –{" "}
-                        {item.tanggalSelesaiPks
-                          ? formatIndonesianDate(item.tanggalSelesaiPks)
-                          : "-"}
+                    <td className="whitespace-nowrap px-3 py-3.5">
+                      <div className="font-mono text-[11px] font-semibold text-slate-800">
+                        {item.unitId || item.noUnit}
                       </div>
                       <div className="text-[11px] text-slate-500">
-                        Masa Kerja Sama: {item.masaKerjaSama || "-"} Bulan
+                        {item.kodeProperty} • {item.noUnit}
                       </div>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.referalOwner || "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.jenisKerjasama || "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.hargaSewa
+                        ? `Rp ${parseNum(item.hargaSewa).toLocaleString("id-ID")}`
+                        : "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.luasUnit ? `${item.luasUnit} m²` : "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.ipl ? `Rp ${parseNum(item.ipl).toLocaleString("id-ID")}` : "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.sfp ? `Rp ${parseNum(item.sfp).toLocaleString("id-ID")}` : "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.persenFee || "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.feeManagement
+                        ? `Rp ${parseNum(item.feeManagement).toLocaleString("id-ID")}`
+                        : "-"}
                     </td>
                     <td className="whitespace-nowrap px-3 py-3.5 font-semibold text-slate-900">
                       Rp {parseNum(item.dealOwner).toLocaleString("id-ID")}
                     </td>
-                    <td className="px-3 py-3.5">
-                      <div className="font-medium text-slate-800">{item.namaBank || "-"}</div>
-                      <div className="font-mono text-[11px] text-slate-600">
-                        {item.noRekening || "-"}
-                      </div>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.tanggalMulaiPks
+                        ? formatIndonesianDate(item.tanggalMulaiPks)
+                        : "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.tanggalSelesaiPks
+                        ? formatIndonesianDate(item.tanggalSelesaiPks)
+                        : "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.masaKerjaSama ? `${item.masaKerjaSama} Bulan` : "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.lamaKontrak || "-"}
                     </td>
                     <td className="px-3 py-3.5">
                       <span
@@ -312,25 +354,41 @@ export default function MasterKontrakOwnerPage() {
                 </div>
               </div>
               <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Deal Owner / Bulan</div>
+                <div className="text-slate-500">Contract ID &amp; Kerjasama</div>
+                <div className="mt-0.5 font-semibold text-slate-900">
+                  {selected.contractId || selected.id} • {selected.jenisKerjasama || "-"}
+                </div>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3">
+                <div className="text-slate-500">Fee Management (% Fee)</div>
+                <div className="mt-0.5 font-semibold text-slate-900">
+                  {selected.feeManagement
+                    ? `Rp ${parseNum(selected.feeManagement).toLocaleString("id-ID")}`
+                    : "-"}{" "}
+                  ({selected.persenFee || "-"})
+                </div>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3">
+                <div className="text-slate-500">Nilai DSP</div>
                 <div className="mt-0.5 font-semibold text-slate-900">
                   Rp {parseNum(selected.dealOwner).toLocaleString("id-ID")}
                 </div>
               </div>
               <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Masa Kerja Sama</div>
+                <div className="text-slate-500">IPL &amp; SFP</div>
                 <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.masaKerjaSama || "-"} Bulan
+                  IPL Rp {parseNum(selected.ipl).toLocaleString("id-ID")} • SFP Rp{" "}
+                  {parseNum(selected.sfp).toLocaleString("id-ID")}
                 </div>
               </div>
               <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Rekening DSP</div>
+                <div className="text-slate-500">Durasi &amp; Lama Kontrak</div>
                 <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.namaBank || "-"} • {selected.noRekening || "-"}
+                  {selected.masaKerjaSama || "-"} Bulan ({selected.lamaKontrak || "-"})
                 </div>
               </div>
               <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Status PKS</div>
+                <div className="text-slate-500">Status Kontrak</div>
                 <div className="mt-0.5 font-semibold text-slate-900">{selected.status}</div>
               </div>
             </div>
@@ -364,9 +422,11 @@ export default function MasterKontrakOwnerPage() {
         onImport={(rows) => {
           let count = 0;
           rows.forEach((r) => {
+            const contractId = (r.contractId || "").trim();
+            const ownerCode = (r.ownerCode || "").trim();
             const rawUnitId = (r.unitId || "").trim();
             const namaPemilik = (r.namaPemilik || "").trim();
-            if (!rawUnitId && !namaPemilik) return;
+            if (!contractId && !ownerCode && !rawUnitId && !namaPemilik) return;
 
             const rawNoUnit = (r.noUnit || "").trim();
             const rawKodeProp = (r.kodeProperty || "").trim().toUpperCase();
@@ -376,6 +436,9 @@ export default function MasterKontrakOwnerPage() {
                 (rawUnitId &&
                   (u.unitId?.toLowerCase() === rawUnitId.toLowerCase() ||
                     u.id.toLowerCase() === rawUnitId.toLowerCase())) ||
+                (ownerCode &&
+                  (u.unitId?.toLowerCase() === ownerCode.toLowerCase() ||
+                    u.id.toLowerCase() === ownerCode.toLowerCase())) ||
                 (rawNoUnit &&
                   u.unitNo.toLowerCase() === rawNoUnit.toLowerCase() &&
                   (!rawKodeProp || u.kodeProperty === rawKodeProp))
@@ -393,16 +456,37 @@ export default function MasterKontrakOwnerPage() {
 
             const existingOwner = admissions.find(
               (o) =>
+                (contractId && o.contractId?.toLowerCase() === contractId.toLowerCase()) ||
+                (ownerCode &&
+                  (o.ownerCode?.toLowerCase() === ownerCode.toLowerCase() ||
+                    o.unitId?.toLowerCase() === ownerCode.toLowerCase())) ||
                 (rawUnitId && o.unitId?.toLowerCase() === rawUnitId.toLowerCase()) ||
                 (namaPemilik && o.namaPemilik.toLowerCase() === namaPemilik.toLowerCase())
             );
 
+            const dealVal = (r.dealOwner || "").replace(/[^\d]/g, "");
+
             if (existingOwner) {
               updateOwnerAdmission(existingOwner.id, {
+                contractId: contractId || existingOwner.contractId,
+                ownerCode: ownerCode || existingOwner.ownerCode,
                 unitId: rawUnitId || existingOwner.unitId || matchedUnit?.unitId,
                 kodeProperty:
                   rawKodeProp || matchedUnit?.kodeProperty || existingOwner.kodeProperty,
                 noUnit: rawNoUnit || matchedUnit?.unitNo || existingOwner.noUnit,
+                referalOwner: (r.referalOwner || "").trim() || existingOwner.referalOwner,
+                jenisKerjasama:
+                  (r.jenisKerjasama || "").trim() || existingOwner.jenisKerjasama,
+                hargaSewa:
+                  (r.hargaSewa || "").replace(/[^\d]/g, "") || existingOwner.hargaSewa,
+                luasUnit: (r.luasUnit || "").trim() || existingOwner.luasUnit,
+                ipl: (r.ipl || "").replace(/[^\d]/g, "") || existingOwner.ipl,
+                sfp: (r.sfp || "").replace(/[^\d]/g, "") || existingOwner.sfp,
+                persenFee: (r.persenFee || "").trim() || existingOwner.persenFee,
+                feeManagement:
+                  (r.feeManagement || "").replace(/[^\d]/g, "") ||
+                  existingOwner.feeManagement,
+                dealOwner: dealVal || existingOwner.dealOwner,
                 tanggalMulaiPks:
                   (r.tanggalMulaiPks || "").trim() || existingOwner.tanggalMulaiPks,
                 tanggalSelesaiPks:
@@ -410,8 +494,7 @@ export default function MasterKontrakOwnerPage() {
                 masaKerjaSama:
                   (r.masaKerjaSama || "").replace(/[^\d]/g, "") ||
                   existingOwner.masaKerjaSama,
-                dealOwner:
-                  (r.dealOwner || "").replace(/[^\d]/g, "") || existingOwner.dealOwner,
+                lamaKontrak: (r.lamaKontrak || "").trim() || existingOwner.lamaKontrak,
                 status: r.status ? parsedStatus : existingOwner.status,
               });
               if (matchedUnit) {
@@ -421,8 +504,10 @@ export default function MasterKontrakOwnerPage() {
                 });
               }
             } else {
-              const finalName = namaPemilik || `Owner ${rawUnitId}`;
+              const finalName = namaPemilik || `Owner ${ownerCode || rawUnitId || contractId}`;
               const created = addOwnerAdmission({
+                contractId: contractId || undefined,
+                ownerCode: ownerCode || undefined,
                 unitId: rawUnitId || matchedUnit?.unitId || undefined,
                 namaPemilik: finalName,
                 email: "",
@@ -436,7 +521,17 @@ export default function MasterKontrakOwnerPage() {
                 tanggalMulaiPks: (r.tanggalMulaiPks || "").trim(),
                 tanggalSelesaiPks: (r.tanggalSelesaiPks || "").trim(),
                 masaKerjaSama: (r.masaKerjaSama || "12").replace(/[^\d]/g, "") || "12",
-                dealOwner: (r.dealOwner || "0").replace(/[^\d]/g, "") || "0",
+                lamaKontrak: (r.lamaKontrak || "").trim() || undefined,
+                dealOwner: dealVal || "0",
+                referalOwner: (r.referalOwner || "").trim() || undefined,
+                jenisKerjasama: (r.jenisKerjasama || "").trim() || undefined,
+                hargaSewa: (r.hargaSewa || "").replace(/[^\d]/g, "") || undefined,
+                luasUnit: (r.luasUnit || "").trim() || undefined,
+                ipl: (r.ipl || "").replace(/[^\d]/g, "") || undefined,
+                sfp: (r.sfp || "").replace(/[^\d]/g, "") || undefined,
+                persenFee: (r.persenFee || "").trim() || undefined,
+                feeManagement:
+                  (r.feeManagement || "").replace(/[^\d]/g, "") || undefined,
                 namaBank: "",
                 noRekening: "",
                 atasNamaRekening: finalName,
@@ -466,10 +561,16 @@ export default function MasterKontrakOwnerPage() {
 
 const KONTRAK_OWNER_IMPORT_FIELDS: ImportFieldDef[] = [
   {
-    key: "unitId",
-    label: "Owner ID (= Unit ID)",
-    synonyms: ["owner id", "id owner", "unit id", "id unit", "owner_id", "unit_id", "id"],
-    example: "UNT-001",
+    key: "contractId",
+    label: "Contract ID",
+    synonyms: ["contract id", "id kontrak", "no kontrak", "nomor kontrak"],
+    example: "PKS-001",
+  },
+  {
+    key: "ownerCode",
+    label: "Owner ID",
+    synonyms: ["owner id", "id owner", "owner_id"],
+    example: "OWN-001",
   },
   {
     key: "namaPemilik",
@@ -479,51 +580,105 @@ const KONTRAK_OWNER_IMPORT_FIELDS: ImportFieldDef[] = [
     example: "Hendra Kusuma",
   },
   {
-    key: "noUnit",
-    label: "Nomor Unit",
-    synonyms: ["no unit", "unit", "nomor unit", "unit no"],
-    example: "FHL01 - 101",
+    key: "unitId",
+    label: "Unit ID",
+    synonyms: ["unit id", "id unit", "unit_id", "unit"],
+    example: "UNT-001",
+  },
+  {
+    key: "referalOwner",
+    label: "Referal Owner",
+    synonyms: ["referal owner", "referral owner", "referal", "referral"],
+    example: "Agen Properti",
+  },
+  {
+    key: "jenisKerjasama",
+    label: "Jenis Kerjasama",
+    synonyms: ["jenis kerjasama", "kerjasama", "skema", "tipe kerjasama"],
+    example: "Profit Sharing",
+  },
+  {
+    key: "hargaSewa",
+    label: "Harga Sewa",
+    synonyms: ["harga sewa", "sewa", "harga"],
+    example: "5000000",
+  },
+  {
+    key: "luasUnit",
+    label: "Luas Unit",
+    synonyms: ["luas unit", "luas", "luas m2", "sqm"],
+    example: "28",
+  },
+  {
+    key: "ipl",
+    label: "IPL",
+    synonyms: ["ipl", "biaya ipl"],
+    example: "504000",
+  },
+  {
+    key: "sfp",
+    label: "SFP",
+    synonyms: ["sfp", "sinking fund"],
+    example: "150000",
+  },
+  {
+    key: "persenFee",
+    label: "% Fee",
+    synonyms: ["% fee", "persen fee", "fee %", "persentase fee", "fee"],
+    example: "20%",
+  },
+  {
+    key: "feeManagement",
+    label: "Fee Management",
+    synonyms: ["fee management", "management fee", "fee mgmt", "rev fhl"],
+    example: "1000000",
+  },
+  {
+    key: "dealOwner",
+    label: "Nilai DSP",
+    synonyms: ["nilai dsp", "dsp", "deal owner", "deal", "nett owner"],
+    example: "4000000",
   },
   {
     key: "tanggalMulaiPks",
-    label: "Tanggal Mulai PKS",
+    label: "Tanggal Mulai",
     synonyms: ["tanggal mulai", "mulai pks", "mulai kontrak", "tgl mulai", "start date"],
     example: "2026-12-01",
   },
   {
     key: "tanggalSelesaiPks",
-    label: "Tanggal Selesai PKS",
+    label: "Tanggal Selesai",
     synonyms: ["tanggal selesai", "selesai pks", "selesai kontrak", "tgl selesai", "end date"],
     example: "2027-12-01",
   },
   {
     key: "masaKerjaSama",
-    label: "Masa Kerja Sama (Bulan)",
-    synonyms: ["masa kerja sama", "durasi", "lama kontrak", "lama pks", "bulan"],
+    label: "Durasi Kontrak",
+    synonyms: ["durasi kontrak", "masa kerja sama", "durasi", "bulan"],
     example: "12",
   },
   {
-    key: "dealOwner",
-    label: "Deal Owner / Bulan (Rp)",
-    synonyms: ["deal owner", "deal", "harga owner", "nett owner", "sewa owner"],
-    example: "4000000",
+    key: "lamaKontrak",
+    label: "Lama Kontrak",
+    synonyms: ["lama kontrak", "lama pks", "periode"],
+    example: "1 Tahun",
   },
   {
     key: "status",
-    label: "Status PKS",
-    synonyms: ["status", "status pks", "status kontrak"],
+    label: "Status Kontrak",
+    synonyms: ["status kontrak", "status pks", "status"],
     example: "Aktif",
+  },
+  {
+    key: "noUnit",
+    label: "Nomor Unit (Opsional)",
+    synonyms: ["no unit", "nomor unit", "unit no"],
+    example: "FHL01 - 101",
   },
   {
     key: "kodeProperty",
     label: "Kode Property (Opsional)",
     synonyms: ["kode property", "property", "properti"],
     example: "FHL-01",
-  },
-  {
-    key: "noWhatsapp",
-    label: "No. HP / WA (Opsional)",
-    synonyms: ["no hp", "hp", "wa", "whatsapp"],
-    example: "081299887766",
   },
 ];

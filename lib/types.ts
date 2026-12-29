@@ -198,6 +198,8 @@ export type OwnerAdmissionStatus = "Draft" | "Menunggu PKS" | "Aktif" | "Selesai
 
 export interface OwnerAdmission {
   id: string;
+  contractId?: string;
+  ownerCode?: string;
   unitId?: string;
   namaPemilik: string;
   email: string;
@@ -212,7 +214,16 @@ export interface OwnerAdmission {
   tanggalMulaiPks: string;
   tanggalSelesaiPks: string;
   masaKerjaSama: string;
+  lamaKontrak?: string;
   dealOwner: string;
+  referalOwner?: string;
+  jenisKerjasama?: string;
+  hargaSewa?: string;
+  luasUnit?: string;
+  ipl?: string;
+  sfp?: string;
+  persenFee?: string;
+  feeManagement?: string;
   namaBank: string;
   noRekening: string;
   atasNamaRekening: string;
