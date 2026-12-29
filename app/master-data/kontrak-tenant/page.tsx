@@ -34,7 +34,7 @@ const STATUS_BADGE: Record<AdmissionStatus, string> = {
 const parseNum = (v?: string) => Number(String(v || "").replace(/[^\d]/g, "")) || 0;
 
 export default function MasterKontrakTenantPage() {
-  const { admissions, addAdmission, updateAdmission } = useAdmissions();
+  const { admissions, upsertAdmissionsBulk } = useAdmissions();
   const { units, updateUnitStatus } = useMasterData();
 
   const [search, setSearch] = useState("");
@@ -406,6 +406,8 @@ export default function MasterKontrakTenantPage() {
             );
           };
 
+          const creates: Parameters<typeof upsertAdmissionsBulk>[0] = [];
+          const updates: NonNullable<Parameters<typeof upsertAdmissionsBulk>[1]> = [];
           let count = 0;
           rows.forEach((r, idx) => {
             const rawUnitId = (r.unitId || "").trim();
@@ -462,31 +464,34 @@ export default function MasterKontrakTenantPage() {
             const periodeFromSistem = sistemBayarRaw.replace(/[^\d]/g, "");
 
             if (existingTenant) {
-              updateAdmission(existingTenant.id, {
-                tenantId: tenantId || existingTenant.tenantId,
-                unitId: rawUnitId || matchedUnit?.unitId || existingTenant.unitId,
-                contractNumber: contractNumber || existingTenant.contractNumber,
-                kodeProperty,
-                nomorProperty,
-                tanggalMulaiKontrak:
-                  (r.tanggalMulaiKontrak || "").trim() || existingTenant.tanggalMulaiKontrak,
-                tanggalSelesaiKontrak:
-                  (r.tanggalSelesaiKontrak || "").trim() || existingTenant.tanggalSelesaiKontrak,
-                masaSewa:
-                  (r.masaSewa || "").replace(/[^\d]/g, "") || existingTenant.masaSewa,
-                lamaTinggal: (r.lamaTinggal || "").trim() || existingTenant.lamaTinggal,
-                sistemBayar: sistemBayarRaw || existingTenant.sistemBayar,
-                periodePembayaran: periodeFromSistem || existingTenant.periodePembayaran,
-                hargaSewa:
-                  (r.hargaSewa || "").replace(/[^\d]/g, "") || existingTenant.hargaSewa,
-                depositSewa:
-                  (r.depositSewa || "").replace(/[^\d]/g, "") || existingTenant.depositSewa,
-                statusLaporHuniBaru:
-                  (r.statusLaporHuniBaru || "").trim() || existingTenant.statusLaporHuniBaru,
-                status: parsedStatus,
+              updates.push({
+                id: existingTenant.id,
+                data: {
+                  tenantId: tenantId || existingTenant.tenantId,
+                  unitId: rawUnitId || matchedUnit?.unitId || existingTenant.unitId,
+                  contractNumber: contractNumber || existingTenant.contractNumber,
+                  kodeProperty,
+                  nomorProperty,
+                  tanggalMulaiKontrak:
+                    (r.tanggalMulaiKontrak || "").trim() || existingTenant.tanggalMulaiKontrak,
+                  tanggalSelesaiKontrak:
+                    (r.tanggalSelesaiKontrak || "").trim() || existingTenant.tanggalSelesaiKontrak,
+                  masaSewa:
+                    (r.masaSewa || "").replace(/[^\d]/g, "") || existingTenant.masaSewa,
+                  lamaTinggal: (r.lamaTinggal || "").trim() || existingTenant.lamaTinggal,
+                  sistemBayar: sistemBayarRaw || existingTenant.sistemBayar,
+                  periodePembayaran: periodeFromSistem || existingTenant.periodePembayaran,
+                  hargaSewa:
+                    (r.hargaSewa || "").replace(/[^\d]/g, "") || existingTenant.hargaSewa,
+                  depositSewa:
+                    (r.depositSewa || "").replace(/[^\d]/g, "") || existingTenant.depositSewa,
+                  statusLaporHuniBaru:
+                    (r.statusLaporHuniBaru || "").trim() || existingTenant.statusLaporHuniBaru,
+                  status: parsedStatus,
+                },
               });
             } else {
-              addAdmission({
+              creates.push({
                 tenantId: tenantId || undefined,
                 unitId: rawUnitId || matchedUnit?.unitId || undefined,
                 nama,
@@ -535,6 +540,9 @@ export default function MasterKontrakTenantPage() {
             }
             count++;
           });
+          if (creates.length > 0 || updates.length > 0) {
+            upsertAdmissionsBulk(creates, updates);
+          }
           return count;
         }}
       />

@@ -32,7 +32,7 @@ const STATUS_BADGE: Record<AdmissionStatus, string> = {
 };
 
 export default function MasterTenantPage() {
-  const { admissions, addAdmission } = useAdmissions();
+  const { admissions, upsertAdmissionsBulk } = useAdmissions();
   const { units, updateUnitStatus } = useMasterData();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"Semua" | AdmissionStatus>("Semua");
@@ -356,7 +356,7 @@ export default function MasterTenantPage() {
             );
           };
 
-          let count = 0;
+          const creates: Parameters<typeof upsertAdmissionsBulk>[0] = [];
           rows.forEach((r, idx) => {
             const rawUnit = (r.nomorProperty || "").trim();
             const rawKodeProp = (r.kodeProperty || "").trim().toUpperCase();
@@ -393,7 +393,7 @@ export default function MasterTenantPage() {
                     ? "Menunggu TTD"
                     : "Aktif";
 
-            addAdmission({
+            creates.push({
               nama,
               email: (r.email || "").trim(),
               noWhatsapp: (r.noWhatsapp || "").trim(),
@@ -435,9 +435,11 @@ export default function MasterTenantPage() {
                 parsedStatus === "Selesai" ? "Tersedia" : "Terisi"
               );
             }
-            count++;
           });
-          return count;
+          if (creates.length > 0) {
+            upsertAdmissionsBulk(creates);
+          }
+          return creates.length;
         }}
       />
     </div>

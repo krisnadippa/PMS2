@@ -10,15 +10,49 @@ import { AdmissionStatus, TenantAdmission } from "./types";
 
 const STORAGE_KEY = "fhl_tenant_admissions_clean_v2";
 
+const DEPRECATED_KEYS = [
+  "fhl_additional_requests_v2",
+  "fhl_additional_requests_clean_v1",
+  "fhl_tenant_admissions_v3",
+  "fhl_tenant_admissions_clean_v1",
+  "fhl_finance_tracking_v4",
+  "fhl_finance_tracking_clean_v1",
+  "fhl_work_orders_v2",
+  "fhl_work_orders_clean_v1",
+  "fhl_master_data_v2",
+  "fhl_master_data_clean_v1",
+  "fhl_material_module_v2",
+  "fhl_material_module_clean_v1",
+  "fhl_owner_finance_v2",
+  "fhl_owner_finance_clean_v1",
+  "fhl_owner_show_unit_v3",
+  "fhl_owner_show_unit_clean_v1",
+  "fhl_show_unit_requests_v2",
+  "fhl_show_unit_requests_clean_v1",
+];
+
+function purgeDeprecatedKeys() {
+  if (typeof window === "undefined") return;
+  try {
+    DEPRECATED_KEYS.forEach((k) => window.localStorage.removeItem(k));
+  } catch {
+    // Ignore
+  }
+}
+
 const INITIAL_ADMISSIONS: TenantAdmission[] = [];
+
+type NewAdmissionInput = Omit<TenantAdmission, "id" | "status" | "createdAt"> & {
+  status?: AdmissionStatus;
+};
 
 interface AdmissionContextValue {
   admissions: TenantAdmission[];
-  addAdmission: (
-    data: Omit<TenantAdmission, "id" | "status" | "createdAt"> & {
-      status?: AdmissionStatus;
-    }
-  ) => TenantAdmission;
+  addAdmission: (data: NewAdmissionInput) => TenantAdmission;
+  upsertAdmissionsBulk: (
+    creates: NewAdmissionInput[],
+    updates?: { id: string; data: Partial<TenantAdmission> }[]
+  ) => void;
   updateAdmission: (id: string, data: Partial<TenantAdmission>) => void;
   updateAdmissionStatus: (id: string, status: AdmissionStatus) => void;
   deleteAdmission: (id: string) => void;
@@ -107,6 +141,31 @@ export function AdmissionProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
+  const upsertAdmissionsBulk = useCallback(
+    (
+      creates: NewAdmissionInput[],
+      updates: { id: string; data: Partial<TenantAdmission> }[] = []
+    ) => {
+      purgeDeprecatedKeys();
+      const current = getSnapshot();
+      const updateMap = new Map(updates.map((u) => [u.id, u.data]));
+      const updatedExisting = current.map((item) => {
+        const patch = updateMap.get(item.id);
+        return patch ? { ...item, ...patch } : item;
+      });
+      const nowIso = new Date().toISOString();
+      const baseLen = updatedExisting.length;
+      const newRecords: TenantAdmission[] = creates.map((data, idx) => ({
+        ...data,
+        id: `ADM-2026-${String(baseLen + idx + 1).padStart(3, "0")}`,
+        status: data.status ?? (data.signedContractFile ? "Aktif" : "Menunggu TTD"),
+        createdAt: nowIso,
+      }));
+      writeSnapshot([...newRecords.reverse(), ...updatedExisting]);
+    },
+    []
+  );
+
   const updateAdmission = useCallback(
     (id: string, data: Partial<TenantAdmission>) => {
       const current = getSnapshot();
@@ -137,6 +196,7 @@ export function AdmissionProvider({ children }: { children: React.ReactNode }) {
       value={{
         admissions,
         addAdmission,
+        upsertAdmissionsBulk,
         updateAdmission,
         updateAdmissionStatus,
         deleteAdmission,
