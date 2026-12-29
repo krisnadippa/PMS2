@@ -112,7 +112,9 @@ const INITIAL_ADMISSIONS: TenantAdmission[] = [
 interface AdmissionContextValue {
   admissions: TenantAdmission[];
   addAdmission: (
-    data: Omit<TenantAdmission, "id" | "status" | "createdAt">
+    data: Omit<TenantAdmission, "id" | "status" | "createdAt"> & {
+      status?: AdmissionStatus;
+    }
   ) => TenantAdmission;
   updateAdmission: (id: string, data: Partial<TenantAdmission>) => void;
   updateAdmissionStatus: (id: string, status: AdmissionStatus) => void;
@@ -182,14 +184,18 @@ export function AdmissionProvider({ children }: { children: React.ReactNode }) {
   );
 
   const addAdmission = useCallback(
-    (data: Omit<TenantAdmission, "id" | "status" | "createdAt">) => {
+    (
+      data: Omit<TenantAdmission, "id" | "status" | "createdAt"> & {
+        status?: AdmissionStatus;
+      }
+    ) => {
       const current = getSnapshot();
       const nextNum = current.length + 1;
       const padded = String(nextNum).padStart(3, "0");
       const created: TenantAdmission = {
         ...data,
         id: `ADM-2026-${padded}`,
-        status: data.signedContractFile ? "Aktif" : "Menunggu TTD",
+        status: data.status ?? (data.signedContractFile ? "Aktif" : "Menunggu TTD"),
         createdAt: new Date().toISOString(),
       };
       writeSnapshot([created, ...current]);

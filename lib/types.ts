@@ -289,9 +289,12 @@ export interface TenantAdmission {
   nama: string;
   email: string;
   noWhatsapp: string;
+  noDarurat?: string;
   idType: "KTP" | "Passport";
   noId: string;
   alamat: string;
+  noRekening?: string;
+  namaBank?: string;
   tanggalShowUnit: string;
   tanggalCheckIn: string;
   referral: string;

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { ExcelImportModal, ImportFieldDef } from "@/components/excel-import-modal";
 import { useAdmissions } from "@/lib/admission-store";
+import { useMasterData } from "@/lib/master-data-store";
 import {
   AdmissionStatus,
   TenantAdmission,
@@ -31,6 +32,7 @@ const STATUS_BADGE: Record<AdmissionStatus, string> = {
 
 export default function MasterTenantPage() {
   const { admissions, addAdmission } = useAdmissions();
+  const { units, updateUnitStatus } = useMasterData();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"Semua" | AdmissionStatus>("Semua");
   const [selected, setSelected] = useState<TenantAdmission | null>(null);
@@ -163,36 +165,29 @@ export default function MasterTenantPage() {
           <table className="w-full text-left text-xs">
             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
               <tr>
-                <th className="px-4 py-3">Nama Tenant &amp; Identitas</th>
-                <th className="px-4 py-3">Kontak</th>
-                <th className="px-4 py-3">Unit Dihuni</th>
-                <th className="px-4 py-3">Masa Kontrak</th>
-                <th className="px-4 py-3">Harga Sewa / Bln</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Aksi</th>
+                <th className="px-3 py-3">No</th>
+                <th className="px-3 py-3">Unit</th>
+                <th className="px-3 py-3">Nama Tenant &amp; NIK</th>
+                <th className="px-3 py-3">Alamat</th>
+                <th className="px-3 py-3">No HP &amp; Email</th>
+                <th className="px-3 py-3">Rekening &amp; Bank</th>
+                <th className="px-3 py-3">No. Darurat</th>
+                <th className="px-3 py-3">Status</th>
+                <th className="px-3 py-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-sm text-slate-500">
+                  <td colSpan={9} className="px-4 py-12 text-center text-sm text-slate-500">
                     Tidak ada data tenant yang sesuai.
                   </td>
                 </tr>
               ) : (
-                filtered.map((item) => (
+                filtered.map((item, idx) => (
                   <tr key={item.id} className="hover:bg-slate-50/70">
-                    <td className="px-4 py-3.5">
-                      <div className="font-semibold text-slate-900">{item.nama}</div>
-                      <div className="mt-0.5 text-[11px] text-slate-500">
-                        {item.idType}: {item.noId || "-"}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <div className="text-slate-800">{item.noWhatsapp}</div>
-                      <div className="text-[11px] text-slate-500">{item.email || "-"}</div>
-                    </td>
-                    <td className="px-4 py-3.5">
+                    <td className="px-3 py-3.5 font-medium text-slate-500">{idx + 1}</td>
+                    <td className="px-3 py-3.5">
                       <span className="inline-flex rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
                         {item.kodeProperty}
                       </span>
@@ -200,17 +195,29 @@ export default function MasterTenantPage() {
                         {item.nomorProperty}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 text-slate-700">
-                      <div>{formatIndonesianDate(item.tanggalMulaiKontrak)}</div>
-                      <div className="text-[11px] text-slate-400">
-                        s.d. {formatIndonesianDate(item.tanggalSelesaiKontrak)} ({item.masaSewa}{" "}
-                        bln)
+                    <td className="px-3 py-3.5">
+                      <div className="font-semibold text-slate-900">{item.nama}</div>
+                      <div className="mt-0.5 text-[11px] text-slate-500">
+                        {item.idType}: {item.noId || "-"}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 font-semibold text-slate-900">
-                      Rp {Number(String(item.hargaSewa || "0").replace(/\D/g, "")).toLocaleString("id-ID")}
+                    <td className="max-w-[180px] px-3 py-3.5 text-slate-600">
+                      <div className="line-clamp-2">{item.alamat || "-"}</div>
                     </td>
-                    <td className="px-4 py-3.5">
+                    <td className="px-3 py-3.5">
+                      <div className="text-slate-800">{item.noWhatsapp || "-"}</div>
+                      <div className="text-[11px] text-slate-500">{item.email || "-"}</div>
+                    </td>
+                    <td className="px-3 py-3.5">
+                      <div className="font-medium text-slate-800">{item.namaBank || "-"}</div>
+                      <div className="font-mono text-[11px] text-slate-600">
+                        {item.noRekening || "-"}
+                      </div>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.noDarurat || "-"}
+                    </td>
+                    <td className="px-3 py-3.5">
                       <span
                         className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                           STATUS_BADGE[item.status]
@@ -219,7 +226,7 @@ export default function MasterTenantPage() {
                         {item.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 text-right">
+                    <td className="px-3 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
@@ -278,8 +285,18 @@ export default function MasterTenantPage() {
                 <div className="mt-0.5 font-semibold text-slate-900">{selected.noId || "-"}</div>
               </div>
               <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">WhatsApp</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.noWhatsapp}</div>
+                <div className="text-slate-500">No HP / WhatsApp</div>
+                <div className="mt-0.5 font-semibold text-slate-900">{selected.noWhatsapp || "-"}</div>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3">
+                <div className="text-slate-500">No. Darurat</div>
+                <div className="mt-0.5 font-semibold text-slate-900">{selected.noDarurat || "-"}</div>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3">
+                <div className="text-slate-500">Rekening Bank</div>
+                <div className="mt-0.5 font-semibold text-slate-900">
+                  {selected.namaBank || "-"} • {selected.noRekening || "-"}
+                </div>
               </div>
               <div className="col-span-2 rounded-lg bg-slate-50 p-3">
                 <div className="text-slate-500">Alamat</div>
@@ -330,25 +347,51 @@ export default function MasterTenantPage() {
           rows.forEach((r, idx) => {
             const nama = (r.nama || "").trim();
             if (!nama) return;
+
+            const rawUnit = (r.nomorProperty || "").trim();
+            const rawKodeProp = (r.kodeProperty || "").trim().toUpperCase();
+            const matchedUnit = units.find(
+              (u) =>
+                rawUnit &&
+                (u.unitId?.toLowerCase() === rawUnit.toLowerCase() ||
+                  u.id.toLowerCase() === rawUnit.toLowerCase() ||
+                  u.unitNo.toLowerCase() === rawUnit.toLowerCase())
+            );
+
+            const rawStatus = (r.status || "").trim().toLowerCase();
+            const parsedStatus: AdmissionStatus =
+              rawStatus.includes("aktif") || rawStatus.includes("active") || rawStatus.includes("huni")
+                ? "Aktif"
+                : rawStatus.includes("selesai") || rawStatus.includes("keluar") || rawStatus.includes("non")
+                  ? "Selesai"
+                  : rawStatus.includes("draft")
+                    ? "Draft"
+                    : "Menunggu TTD";
+
             addAdmission({
               nama,
               email: (r.email || "").trim(),
               noWhatsapp: (r.noWhatsapp || "").trim(),
+              noDarurat: (r.noDarurat || "").trim() || undefined,
               idType: "KTP",
               noId: (r.noId || "").trim(),
               alamat: (r.alamat || "").trim(),
+              noRekening: (r.noRekening || "").trim() || undefined,
+              namaBank: (r.namaBank || "").trim() || undefined,
               tanggalShowUnit: (r.tanggalCheckIn || "").trim(),
               tanggalCheckIn: (r.tanggalCheckIn || "").trim(),
               referral: "Import Excel",
               namaReferral: "",
               kodePic: (r.kodePic || "MAP").trim(),
-              kodeProperty: (r.kodeProperty || "FHL-01").trim().toUpperCase(),
-              nomorProperty: (r.nomorProperty || "-").trim(),
+              kodeProperty: rawKodeProp || matchedUnit?.kodeProperty || "FHL-01",
+              nomorProperty: matchedUnit?.unitNo || rawUnit || "-",
               tanggalMulaiKontrak: (r.tanggalMulaiKontrak || r.tanggalCheckIn || "").trim(),
               tanggalSelesaiKontrak: (r.tanggalSelesaiKontrak || "").trim(),
               masaSewa: (r.masaSewa || "1").replace(/[^\d]/g, "") || "1",
               periodePembayaran: (r.periodePembayaran || "1").replace(/[^\d]/g, "") || "1",
-              hargaSewa: (r.hargaSewa || "0").replace(/[^\d]/g, "") || "0",
+              hargaSewa:
+                (r.hargaSewa || "").replace(/[^\d]/g, "") ||
+                String(matchedUnit?.hargaSewaStandar || 0),
               depositSewa: (r.depositSewa || "0").replace(/[^\d]/g, "") || "0",
               tanggalDeposit: (r.tanggalCheckIn || "").trim(),
               lunasDiAwal: true,
@@ -358,7 +401,12 @@ export default function MasterTenantPage() {
               ktpPhoto: null,
               unitPhotos: [null, null, null],
               signedContractFile: null,
+              status: parsedStatus,
             });
+
+            if (matchedUnit && parsedStatus === "Aktif") {
+              updateUnitStatus(matchedUnit.id, "Terisi");
+            }
             count++;
           });
           return count;
@@ -370,16 +418,40 @@ export default function MasterTenantPage() {
 
 const TENANT_IMPORT_FIELDS: ImportFieldDef[] = [
   {
+    key: "nomorProperty",
+    label: "Unit (No. Unit / Unit ID)",
+    synonyms: ["unit", "no unit", "nomor unit", "unit id", "id unit", "nomor property", "unit no"],
+    example: "FHL01 - 101",
+  },
+  {
+    key: "status",
+    label: "Status",
+    synonyms: ["status", "status tenant", "status sewa"],
+    example: "Aktif",
+  },
+  {
     key: "nama",
     label: "Nama Tenant",
     required: true,
-    synonyms: ["nama", "nama tenant", "tenant", "penyewa", "nama penyewa"],
+    synonyms: ["nama tenant", "nama", "tenant", "penyewa", "nama penyewa"],
     example: "Clarissa Wijaya",
   },
   {
+    key: "noId",
+    label: "NIK / No. Identitas",
+    synonyms: ["nik / no. identitas", "nik", "no. identitas", "no identitas", "ktp", "no ktp", "no id", "passport"],
+    example: "3171045508950002",
+  },
+  {
+    key: "alamat",
+    label: "Alamat",
+    synonyms: ["alamat", "address", "domisili"],
+    example: "Jl. Imam Bonjol No. 45",
+  },
+  {
     key: "noWhatsapp",
-    label: "No. WhatsApp",
-    synonyms: ["wa", "whatsapp", "no wa", "no whatsapp", "hp", "telp", "no hp"],
+    label: "No HP",
+    synonyms: ["no hp", "no. hp", "hp", "wa", "whatsapp", "no wa", "no whatsapp", "telp"],
     example: "081188210094",
   },
   {
@@ -389,51 +461,51 @@ const TENANT_IMPORT_FIELDS: ImportFieldDef[] = [
     example: "clarissa@email.com",
   },
   {
-    key: "noId",
-    label: "No. KTP / Passport",
-    synonyms: ["ktp", "nik", "no ktp", "no id", "passport", "identitas"],
-    example: "3171045508950002",
+    key: "noRekening",
+    label: "No. Rekening",
+    synonyms: ["no. rekening", "no rekening", "rekening", "no rek", "norek"],
+    example: "1234567890",
+  },
+  {
+    key: "namaBank",
+    label: "Nama Bank",
+    synonyms: ["nama bank", "bank"],
+    example: "BCA",
+  },
+  {
+    key: "noDarurat",
+    label: "No. Darurat",
+    synonyms: ["no. darurat", "no darurat", "darurat", "emergency", "kontak darurat"],
+    example: "081233445566",
   },
   {
     key: "kodeProperty",
-    label: "Kode Property",
+    label: "Kode Property (Opsional)",
     synonyms: ["kode property", "property", "properti", "kode properti"],
     example: "FHL-01",
   },
   {
-    key: "nomorProperty",
-    label: "Nomor Unit",
-    synonyms: ["no unit", "unit", "nomor unit", "nomor property", "unit no"],
-    example: "FHL01 - 101",
-  },
-  {
     key: "hargaSewa",
-    label: "Harga Sewa / Bulan (Rp)",
+    label: "Harga Sewa / Bulan (Opsional)",
     synonyms: ["harga sewa", "sewa", "harga", "tarif sewa"],
     example: "4800000",
   },
   {
     key: "depositSewa",
-    label: "Deposit Sewa (Rp)",
+    label: "Deposit Sewa (Opsional)",
     synonyms: ["deposit", "uang jaminan", "deposit sewa"],
     example: "4800000",
   },
   {
     key: "masaSewa",
-    label: "Masa Sewa (Bulan)",
+    label: "Masa Sewa / Bulan (Opsional)",
     synonyms: ["masa sewa", "durasi", "lama sewa", "bulan"],
     example: "3",
   },
   {
     key: "tanggalCheckIn",
-    label: "Tanggal Check-in (YYYY-MM-DD)",
+    label: "Tanggal Check-in (Opsional)",
     synonyms: ["check in", "checkin", "tgl masuk", "tanggal check in", "mulai kontrak"],
     example: "2026-12-28",
-  },
-  {
-    key: "alamat",
-    label: "Alamat",
-    synonyms: ["alamat", "address"],
-    example: "Jl. Imam Bonjol No. 45",
   },
 ];
