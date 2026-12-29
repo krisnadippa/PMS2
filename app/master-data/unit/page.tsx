@@ -30,7 +30,7 @@ export default function MasterUnitPage() {
   const dialog = useDialog();
   const { properties, units, addUnit, updateUnitStatus, deleteUnit } =
     useMasterData();
-  const { admissions: ownerAdmissions } = useOwnerShowUnits();
+  const { admissions: ownerAdmissions, updateOwnerAdmission } = useOwnerShowUnits();
   const { admissions: tenantAdmissions } = useAdmissions();
 
   const [propertyFilter, setPropertyFilter] = useState("Semua");
@@ -217,7 +217,11 @@ export default function MasterUnitPage() {
                   );
                   const matchedOwner = ownerAdmissions.find(
                     (o) =>
-                      o.kodeProperty === item.kodeProperty && o.noUnit === item.unitNo
+                      (item.ownerAdmissionId && o.id === item.ownerAdmissionId) ||
+                      (item.unitId &&
+                        o.unitId &&
+                        o.unitId.toLowerCase() === item.unitId.toLowerCase()) ||
+                      (o.kodeProperty === item.kodeProperty && o.noUnit === item.unitNo)
                   );
                   const matchedTenant = tenantAdmissions.find(
                     (t) =>
@@ -365,14 +369,21 @@ export default function MasterUnitPage() {
                 : rawStatus.includes("maint") || rawStatus.includes("perbaik") || rawStatus.includes("rusak")
                   ? "Maintenance"
                   : "Tersedia";
+            const rawUnitId = (r.unitId || "").trim();
             const ownerName = (r.ownerName || "").trim();
-            const matchedOwner = ownerName
-              ? ownerAdmissions.find(
-                  (o) => o.namaPemilik.toLowerCase() === ownerName.toLowerCase()
-                )
-              : undefined;
+            const matchedOwner =
+              (rawUnitId
+                ? ownerAdmissions.find(
+                    (o) => o.unitId && o.unitId.toLowerCase() === rawUnitId.toLowerCase()
+                  )
+                : undefined) ||
+              (ownerName
+                ? ownerAdmissions.find(
+                    (o) => o.namaPemilik.toLowerCase() === ownerName.toLowerCase()
+                  )
+                : undefined);
             addUnit({
-              unitId: (r.unitId || "").trim() || undefined,
+              unitId: rawUnitId || undefined,
               kodeProperty: kodeProp,
               apartemen: apartemen || matchedProp?.name || undefined,
               alamat: (r.alamat || "").trim() || matchedProp?.address || undefined,
@@ -388,9 +399,15 @@ export default function MasterUnitPage() {
                 Number((r.hargaSewaStandar || "").replace(/[^\d]/g, "")) || 0,
               status: st,
               catatan: (r.kondisiUnit || r.catatan || "").trim(),
-              ownerName: ownerName || undefined,
+              ownerName: matchedOwner?.namaPemilik || ownerName || undefined,
               ownerAdmissionId: matchedOwner?.id,
             });
+            if (matchedOwner && (matchedOwner.noUnit === "-" || matchedOwner.noUnit === rawUnitId)) {
+              updateOwnerAdmission(matchedOwner.id, {
+                kodeProperty: kodeProp,
+                noUnit: finalUnitNo,
+              });
+            }
             count++;
           });
           return count;

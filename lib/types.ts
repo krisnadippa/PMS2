@@ -198,6 +198,7 @@ export type OwnerAdmissionStatus = "Draft" | "Menunggu PKS" | "Aktif" | "Selesai
 
 export interface OwnerAdmission {
   id: string;
+  unitId?: string;
   namaPemilik: string;
   email: string;
   noWhatsapp: string;

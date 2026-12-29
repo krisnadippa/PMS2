@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { ExcelImportModal, ImportFieldDef } from "@/components/excel-import-modal";
+import { useMasterData } from "@/lib/master-data-store";
 import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
 import {
   OwnerAdmission,
@@ -31,6 +32,7 @@ const STATUS_BADGE: Record<OwnerAdmissionStatus, string> = {
 };
 
 export default function MasterOwnerPage() {
+  const { units, updateUnit } = useMasterData();
   const { admissions, addOwnerAdmission } = useOwnerShowUnits();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"Semua" | OwnerAdmissionStatus>(
@@ -362,14 +364,30 @@ export default function MasterOwnerPage() {
           rows.forEach((r) => {
             const namaPemilik = (r.namaPemilik || "").trim();
             if (!namaPemilik) return;
-            addOwnerAdmission({
+
+            const rawUnitId = (r.unitId || "").trim();
+            const rawNoUnit = (r.noUnit || "").trim();
+            const rawKodeProp = (r.kodeProperty || "").trim().toUpperCase();
+
+            const matchedUnit = units.find(
+              (u) =>
+                (rawUnitId &&
+                  (u.unitId?.toLowerCase() === rawUnitId.toLowerCase() ||
+                    u.id.toLowerCase() === rawUnitId.toLowerCase())) ||
+                (rawNoUnit &&
+                  u.unitNo.toLowerCase() === rawNoUnit.toLowerCase() &&
+                  (!rawKodeProp || u.kodeProperty === rawKodeProp))
+            );
+
+            const created = addOwnerAdmission({
+              unitId: rawUnitId || matchedUnit?.unitId || undefined,
               namaPemilik,
               email: (r.email || "").trim(),
               noWhatsapp: (r.noWhatsapp || "").trim(),
               noKtp: (r.noKtp || "").trim(),
               alamat: (r.alamat || "").trim(),
-              kodeProperty: (r.kodeProperty || "FHL-01").trim().toUpperCase(),
-              noUnit: (r.noUnit || "-").trim(),
+              kodeProperty: rawKodeProp || matchedUnit?.kodeProperty || "FHL-01",
+              noUnit: rawNoUnit || matchedUnit?.unitNo || rawUnitId || "-",
               tanggalSurvey: (r.tanggalMulaiPks || "").trim(),
               picSurvey: (r.picSurvey || "MAP").trim(),
               tanggalMulaiPks: (r.tanggalMulaiPks || "").trim(),
@@ -380,10 +398,19 @@ export default function MasterOwnerPage() {
               noRekening: (r.noRekening || "").trim(),
               atasNamaRekening: (r.atasNamaRekening || namaPemilik).trim(),
               catatanStandardisasi: (r.catatanStandardisasi || "").trim(),
+              tipeUnit: matchedUnit?.type,
+              lantai: matchedUnit?.floor,
               ktpOwnerPhoto: null,
               pksSignedFile: null,
               unitPhotos: [null, null, null],
             });
+
+            if (matchedUnit) {
+              updateUnit(matchedUnit.id, {
+                ownerName: namaPemilik,
+                ownerAdmissionId: created.id,
+              });
+            }
             count++;
           });
           return count;
@@ -394,6 +421,12 @@ export default function MasterOwnerPage() {
 }
 
 const OWNER_IMPORT_FIELDS: ImportFieldDef[] = [
+  {
+    key: "unitId",
+    label: "ID Owner / Unit ID",
+    synonyms: ["id owner", "owner id", "unit id", "id unit", "unit_id", "owner_id", "id"],
+    example: "UNT-001",
+  },
   {
     key: "namaPemilik",
     label: "Nama Owner",
