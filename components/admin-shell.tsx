@@ -1124,6 +1124,46 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   />
                   <span>Data PIC</span>
                 </Link>
+
+                <Link
+                  prefetch={false}
+                  href="/master-data/kontrak-tenant"
+                  onClick={closeMobile}
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                    pathname === "/master-data/kontrak-tenant"
+                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  }`}
+                >
+                  <FileSignature
+                    className={`w-4 h-4 shrink-0 ${
+                      pathname === "/master-data/kontrak-tenant"
+                        ? "text-[#EA580C]"
+                        : "text-slate-400"
+                    }`}
+                  />
+                  <span>Kontrak Tenant</span>
+                </Link>
+
+                <Link
+                  prefetch={false}
+                  href="/master-data/kontrak-owner"
+                  onClick={closeMobile}
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                    pathname === "/master-data/kontrak-owner"
+                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  }`}
+                >
+                  <FileSpreadsheet
+                    className={`w-4 h-4 shrink-0 ${
+                      pathname === "/master-data/kontrak-owner"
+                        ? "text-[#EA580C]"
+                        : "text-slate-400"
+                    }`}
+                  />
+                  <span>Kontrak Owner</span>
+                </Link>
               </div>
             )}
           </div>
