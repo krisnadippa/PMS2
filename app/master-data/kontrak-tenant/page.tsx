@@ -394,13 +394,20 @@ export default function MasterKontrakTenantPage() {
         templateFilename="Template_Master_Kontrak_Tenant.xlsx"
         fields={KONTRAK_TENANT_IMPORT_FIELDS}
         onImport={(rows) => {
+          const isBlank = (v?: string) => {
+            const s = (v || "").trim();
+            return (
+              !s ||
+              s === "-" ||
+              s === "—" ||
+              s.toLowerCase() === "kosong" ||
+              s.toLowerCase() === "vacant" ||
+              s.toLowerCase() === "none"
+            );
+          };
+
           let count = 0;
           rows.forEach((r, idx) => {
-            const nama = (r.nama || "").trim();
-            const contractNumber = (r.contractNumber || "").trim();
-            const tenantId = (r.tenantId || "").trim();
-            if (!nama && !contractNumber && !tenantId) return;
-
             const rawUnitId = (r.unitId || "").trim();
             const rawKodeProp = (r.kodeProperty || "").trim().toUpperCase();
             const matchedUnit = units.find(
@@ -411,15 +418,33 @@ export default function MasterKontrakTenantPage() {
                   u.unitNo.toLowerCase() === rawUnitId.toLowerCase())
             );
 
+            if (isBlank(r.nama)) {
+              if (matchedUnit) {
+                updateUnitStatus(matchedUnit.id, "Tersedia");
+              }
+              return;
+            }
+
+            const nama = (r.nama || "").trim();
+            const contractNumber = (r.contractNumber || "").trim();
+            const tenantId = (r.tenantId || "").trim();
+
             const rawStatus = (r.status || "").trim().toLowerCase();
             const parsedStatus: AdmissionStatus =
-              rawStatus.includes("aktif") || rawStatus.includes("active") || rawStatus.includes("huni")
-                ? "Aktif"
-                : rawStatus.includes("selesai") || rawStatus.includes("keluar") || rawStatus.includes("non")
-                  ? "Selesai"
-                  : rawStatus.includes("draft")
-                    ? "Draft"
-                    : "Menunggu TTD";
+              rawStatus.includes("selesai") ||
+              rawStatus.includes("keluar") ||
+              rawStatus.includes("non") ||
+              rawStatus.includes("expired") ||
+              rawStatus.includes("habis") ||
+              rawStatus.includes("berakhir")
+                ? "Selesai"
+                : rawStatus.includes("draft")
+                  ? "Draft"
+                  : rawStatus.includes("menunggu") ||
+                      rawStatus.includes("ttd") ||
+                      rawStatus.includes("pending")
+                    ? "Menunggu TTD"
+                    : "Aktif";
 
             const existingTenant = admissions.find(
               (t) =>
@@ -458,13 +483,13 @@ export default function MasterKontrakTenantPage() {
                   (r.depositSewa || "").replace(/[^\d]/g, "") || existingTenant.depositSewa,
                 statusLaporHuniBaru:
                   (r.statusLaporHuniBaru || "").trim() || existingTenant.statusLaporHuniBaru,
-                status: r.status ? parsedStatus : existingTenant.status,
+                status: parsedStatus,
               });
             } else {
               addAdmission({
                 tenantId: tenantId || undefined,
                 unitId: rawUnitId || matchedUnit?.unitId || undefined,
-                nama: nama || `Tenant ${contractNumber || tenantId}`,
+                nama,
                 email: "",
                 noWhatsapp: (r.noWhatsapp || "").trim(),
                 idType: "KTP",
@@ -502,8 +527,11 @@ export default function MasterKontrakTenantPage() {
               });
             }
 
-            if (matchedUnit && parsedStatus === "Aktif") {
-              updateUnitStatus(matchedUnit.id, "Terisi");
+            if (matchedUnit) {
+              updateUnitStatus(
+                matchedUnit.id,
+                parsedStatus === "Selesai" ? "Tersedia" : "Terisi"
+              );
             }
             count++;
           });

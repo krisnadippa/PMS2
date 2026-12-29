@@ -344,11 +344,20 @@ export default function MasterTenantPage() {
         templateFilename="Template_Master_Tenant.xlsx"
         fields={TENANT_IMPORT_FIELDS}
         onImport={(rows) => {
+          const isBlank = (v?: string) => {
+            const s = (v || "").trim();
+            return (
+              !s ||
+              s === "-" ||
+              s === "—" ||
+              s.toLowerCase() === "kosong" ||
+              s.toLowerCase() === "vacant" ||
+              s.toLowerCase() === "none"
+            );
+          };
+
           let count = 0;
           rows.forEach((r, idx) => {
-            const nama = (r.nama || "").trim();
-            if (!nama) return;
-
             const rawUnit = (r.nomorProperty || "").trim();
             const rawKodeProp = (r.kodeProperty || "").trim().toUpperCase();
             const matchedUnit = units.find(
@@ -359,15 +368,30 @@ export default function MasterTenantPage() {
                   u.unitNo.toLowerCase() === rawUnit.toLowerCase())
             );
 
+            if (isBlank(r.nama)) {
+              if (matchedUnit) {
+                updateUnitStatus(matchedUnit.id, "Tersedia");
+              }
+              return;
+            }
+
+            const nama = (r.nama || "").trim();
             const rawStatus = (r.status || "").trim().toLowerCase();
             const parsedStatus: AdmissionStatus =
-              rawStatus.includes("aktif") || rawStatus.includes("active") || rawStatus.includes("huni")
-                ? "Aktif"
-                : rawStatus.includes("selesai") || rawStatus.includes("keluar") || rawStatus.includes("non")
-                  ? "Selesai"
-                  : rawStatus.includes("draft")
-                    ? "Draft"
-                    : "Menunggu TTD";
+              rawStatus.includes("selesai") ||
+              rawStatus.includes("keluar") ||
+              rawStatus.includes("non") ||
+              rawStatus.includes("expired") ||
+              rawStatus.includes("habis") ||
+              rawStatus.includes("berakhir")
+                ? "Selesai"
+                : rawStatus.includes("draft")
+                  ? "Draft"
+                  : rawStatus.includes("menunggu") ||
+                      rawStatus.includes("ttd") ||
+                      rawStatus.includes("pending")
+                    ? "Menunggu TTD"
+                    : "Aktif";
 
             addAdmission({
               nama,
@@ -405,8 +429,11 @@ export default function MasterTenantPage() {
               status: parsedStatus,
             });
 
-            if (matchedUnit && parsedStatus === "Aktif") {
-              updateUnitStatus(matchedUnit.id, "Terisi");
+            if (matchedUnit) {
+              updateUnitStatus(
+                matchedUnit.id,
+                parsedStatus === "Selesai" ? "Tersedia" : "Terisi"
+              );
             }
             count++;
           });
