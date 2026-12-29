@@ -143,7 +143,7 @@ export default function MasterUnitPage() {
             <option value="Semua">Semua Property</option>
             {properties.map((p) => (
               <option key={p.id} value={p.code}>
-                {p.code} â€” {p.name}
+                {p.code} — {p.name}
               </option>
             ))}
           </select>
