@@ -28,7 +28,7 @@ const STATUS_STYLE: Record<MasterUnitStatus, string> = {
 
 export default function MasterUnitPage() {
   const dialog = useDialog();
-  const { properties, units, addUnit, updateUnitStatus, deleteUnit } =
+  const { properties, units, addProperty, addUnit, updateUnitStatus, deleteUnit } =
     useMasterData();
   const { admissions: ownerAdmissions, updateOwnerAdmission } = useOwnerShowUnits();
   const { admissions: tenantAdmissions } = useAdmissions();
@@ -345,20 +345,61 @@ export default function MasterUnitPage() {
         fields={UNIT_IMPORT_FIELDS}
         onImport={(rows) => {
           let count = 0;
+          const knownProps = [...properties];
+
+          const generatePropertyCode = (name: string) => {
+            const cleaned = name
+              .replace(/\b(apartemen|apartment|residence|residences|tower|kondominium)\b/gi, "")
+              .trim();
+            const words = (cleaned || name).split(/\s+/).filter(Boolean);
+            let base =
+              words.length >= 2
+                ? words.map((w) => w[0]).join("").toUpperCase().slice(0, 4)
+                : (words[0] || "PROP").replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 4);
+            if (base.length < 2) base = "PRP";
+            let candidate = base;
+            let suffix = 2;
+            while (knownProps.some((p) => p.code.toUpperCase() === candidate)) {
+              candidate = `${base}${suffix}`;
+              suffix++;
+            }
+            return candidate;
+          };
+
           rows.forEach((r) => {
             const uNo = (r.unitNo || "").trim();
             const apartemen = (r.apartemen || "").trim();
             const explicitCode = (r.kodeProperty || "").trim().toUpperCase();
             if (!uNo && !apartemen) return;
 
-            const matchedProp = properties.find(
+            let matchedProp = knownProps.find(
               (p) =>
                 (explicitCode && p.code.toUpperCase() === explicitCode) ||
                 (apartemen &&
-                  (p.name.toLowerCase().includes(apartemen.toLowerCase()) ||
+                  (p.name.toLowerCase() === apartemen.toLowerCase() ||
+                    p.name.toLowerCase().includes(apartemen.toLowerCase()) ||
                     apartemen.toLowerCase().includes(p.name.toLowerCase()) ||
                     p.code.toLowerCase() === apartemen.toLowerCase()))
             );
+
+            const luasNum = Number((r.luasSqm || "").replace(/[^\d.]/g, "")) || 0;
+            const iplNum = Number((r.ipl || "").replace(/[^\d]/g, "")) || 0;
+
+            if (!matchedProp && (apartemen || explicitCode)) {
+              const newCode = explicitCode || generatePropertyCode(apartemen);
+              const createdProp = addProperty({
+                code: newCode,
+                name: apartemen || newCode,
+                location: "Jakarta",
+                address: (r.alamat || "").trim(),
+                iplDefault: luasNum > 0 && iplNum > 0 ? Math.round(iplNum / luasNum) : 0,
+                picManager: "MAP - Muhammad Arif Pratama",
+                status: "Aktif",
+              });
+              knownProps.push(createdProp);
+              matchedProp = createdProp;
+            }
+
             const kodeProp = explicitCode || matchedProp?.code || "FHL-01";
             const finalUnitNo = uNo || (r.unitId || "").trim() || "-";
 
