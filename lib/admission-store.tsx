@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { AdmissionStatus, TenantAdmission } from "./types";
 
-const STORAGE_KEY = "fhl_tenant_admissions_clean_v1";
+const STORAGE_KEY = "fhl_tenant_admissions_clean_v2";
 
 const INITIAL_ADMISSIONS: TenantAdmission[] = [];
 

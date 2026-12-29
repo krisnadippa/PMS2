@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { AdditionalItemStatus, AdditionalRequestItem } from "./types";
 
-const STORAGE_KEY = "fhl_additional_requests_clean_v1";
+const STORAGE_KEY = "fhl_additional_requests_clean_v2";
 
 const INITIAL_ITEMS: AdditionalRequestItem[] = [];
 

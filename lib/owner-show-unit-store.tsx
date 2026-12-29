@@ -13,7 +13,7 @@ import {
   OwnerSurveyStatus,
 } from "./types";
 
-const STORAGE_KEY = "fhl_owner_show_unit_clean_v1";
+const STORAGE_KEY = "fhl_owner_show_unit_clean_v2";
 
 interface OwnerShowUnitState {
   surveys: OwnerShowUnit[];

@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { WorkOrderRequest, WorkOrderStatus } from "./types";
 
-const STORAGE_KEY = "fhl_work_orders_clean_v1";
+const STORAGE_KEY = "fhl_work_orders_clean_v2";
 
 const INITIAL_WORK_ORDERS: WorkOrderRequest[] = [];
 

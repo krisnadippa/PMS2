@@ -13,7 +13,7 @@ import {
   VendorItem,
 } from "./types";
 
-const STORAGE_KEY = "fhl_material_module_clean_v1";
+const STORAGE_KEY = "fhl_material_module_clean_v2";
 
 interface MaterialState {
   vendors: VendorItem[];
