@@ -286,6 +286,8 @@ export interface AdditionalRequestItem {
 
 export interface TenantAdmission {
   id: string;
+  tenantId?: string;
+  unitId?: string;
   nama: string;
   email: string;
   noWhatsapp: string;
@@ -305,7 +307,9 @@ export interface TenantAdmission {
   tanggalMulaiKontrak: string;
   tanggalSelesaiKontrak: string;
   masaSewa: string;
+  lamaTinggal?: string;
   periodePembayaran: string;
+  sistemBayar?: string;
   hargaSewa: string;
   depositSewa: string;
   tanggalDeposit: string;
@@ -313,6 +317,7 @@ export interface TenantAdmission {
   depositTermin2: string;
   tanggalDepositTermin2: string;
   contractNumber: string;
+  statusLaporHuniBaru?: string;
   ktpPhoto: string | null;
   unitPhotos: (string | null)[]; // 3 slots
   signedContractFile: string | null;

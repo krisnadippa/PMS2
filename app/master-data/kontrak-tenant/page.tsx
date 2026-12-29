@@ -49,6 +49,8 @@ export default function MasterKontrakTenantPage() {
     return (
       t.nama.toLowerCase().includes(q) ||
       t.contractNumber.toLowerCase().includes(q) ||
+      (t.tenantId || "").toLowerCase().includes(q) ||
+      (t.unitId || "").toLowerCase().includes(q) ||
       t.kodeProperty.toLowerCase().includes(q) ||
       t.nomorProperty.toLowerCase().includes(q)
     );
@@ -173,20 +175,26 @@ export default function MasterKontrakTenantPage() {
             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-3 py-3">No</th>
-                <th className="px-3 py-3">No. Kontrak</th>
-                <th className="px-3 py-3">Tenant</th>
-                <th className="px-3 py-3">Property &amp; Unit</th>
-                <th className="px-3 py-3">Periode Kontrak</th>
-                <th className="px-3 py-3">Harga Sewa / Bln</th>
+                <th className="px-3 py-3">Contract ID</th>
+                <th className="px-3 py-3">Tenant ID</th>
+                <th className="px-3 py-3">Nama Tenant</th>
+                <th className="px-3 py-3">Unit ID</th>
+                <th className="px-3 py-3">Harga Sewa</th>
                 <th className="px-3 py-3">Deposit</th>
-                <th className="px-3 py-3">Status</th>
+                <th className="px-3 py-3">Sistem Bayar</th>
+                <th className="px-3 py-3">Tanggal Mulai</th>
+                <th className="px-3 py-3">Tanggal Selesai</th>
+                <th className="px-3 py-3">Durasi Kontrak</th>
+                <th className="px-3 py-3">Lama Tinggal</th>
+                <th className="px-3 py-3">Status Kontrak</th>
+                <th className="px-3 py-3">Status Lapor Huni Baru</th>
                 <th className="px-3 py-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="px-4 py-12 text-center text-sm text-slate-500">
+                  <td colSpan={15} className="px-4 py-12 text-center text-sm text-slate-500">
                     Tidak ada data kontrak tenant yang sesuai.
                   </td>
                 </tr>
@@ -197,30 +205,19 @@ export default function MasterKontrakTenantPage() {
                     <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[11px] font-semibold text-slate-800">
                       {item.contractNumber || item.id}
                     </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[11px] text-slate-700">
+                      {item.tenantId || item.id}
+                    </td>
                     <td className="px-3 py-3.5">
                       <div className="font-semibold text-slate-900">{item.nama}</div>
                       <div className="text-[11px] text-slate-500">{item.noWhatsapp || "-"}</div>
                     </td>
-                    <td className="px-3 py-3.5">
-                      <span className="inline-flex rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
-                        {item.kodeProperty}
-                      </span>
-                      <div className="mt-1 font-medium text-slate-800">
-                        {item.nomorProperty}
-                      </div>
-                    </td>
-                    <td className="px-3 py-3.5 text-slate-700">
-                      <div>
-                        {item.tanggalMulaiKontrak
-                          ? formatIndonesianDate(item.tanggalMulaiKontrak)
-                          : "-"}{" "}
-                        –{" "}
-                        {item.tanggalSelesaiKontrak
-                          ? formatIndonesianDate(item.tanggalSelesaiKontrak)
-                          : "-"}
+                    <td className="whitespace-nowrap px-3 py-3.5">
+                      <div className="font-mono text-[11px] font-semibold text-slate-800">
+                        {item.unitId || item.nomorProperty}
                       </div>
                       <div className="text-[11px] text-slate-500">
-                        {item.masaSewa || "-"} Bulan • Bayar per {item.periodePembayaran || "1"} Bln
+                        {item.kodeProperty} • {item.nomorProperty}
                       </div>
                     </td>
                     <td className="whitespace-nowrap px-3 py-3.5 font-semibold text-slate-900">
@@ -228,6 +225,25 @@ export default function MasterKontrakTenantPage() {
                     </td>
                     <td className="whitespace-nowrap px-3 py-3.5 font-medium text-slate-700">
                       Rp {parseNum(item.depositSewa).toLocaleString("id-ID")}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.sistemBayar || `Per ${item.periodePembayaran || "1"} Bulan`}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.tanggalMulaiKontrak
+                        ? formatIndonesianDate(item.tanggalMulaiKontrak)
+                        : "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.tanggalSelesaiKontrak
+                        ? formatIndonesianDate(item.tanggalSelesaiKontrak)
+                        : "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.masaSewa ? `${item.masaSewa} Bulan` : "-"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.lamaTinggal || "-"}
                     </td>
                     <td className="px-3 py-3.5">
                       <span
@@ -237,6 +253,9 @@ export default function MasterKontrakTenantPage() {
                       >
                         {item.status}
                       </span>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.statusLaporHuniBaru || "-"}
                     </td>
                     <td className="px-3 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
@@ -324,14 +343,27 @@ export default function MasterKontrakTenantPage() {
                 </div>
               </div>
               <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Masa Sewa &amp; Periode Bayar</div>
+                <div className="text-slate-500">Sistem Bayar &amp; Durasi</div>
                 <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.masaSewa || "-"} Bulan (Per {selected.periodePembayaran || "1"} Bln)
+                  {selected.sistemBayar || `Per ${selected.periodePembayaran || "1"} Bln`} •{" "}
+                  {selected.masaSewa || "-"} Bulan
+                </div>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3">
+                <div className="text-slate-500">Lama Tinggal</div>
+                <div className="mt-0.5 font-semibold text-slate-900">
+                  {selected.lamaTinggal || "-"}
                 </div>
               </div>
               <div className="rounded-lg bg-slate-50 p-3">
                 <div className="text-slate-500">Status Kontrak</div>
                 <div className="mt-0.5 font-semibold text-slate-900">{selected.status}</div>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3">
+                <div className="text-slate-500">Status Lapor Huni Baru</div>
+                <div className="mt-0.5 font-semibold text-slate-900">
+                  {selected.statusLaporHuniBaru || "-"}
+                </div>
               </div>
             </div>
 
@@ -366,16 +398,17 @@ export default function MasterKontrakTenantPage() {
           rows.forEach((r, idx) => {
             const nama = (r.nama || "").trim();
             const contractNumber = (r.contractNumber || "").trim();
-            if (!nama && !contractNumber) return;
+            const tenantId = (r.tenantId || "").trim();
+            if (!nama && !contractNumber && !tenantId) return;
 
-            const rawUnit = (r.nomorProperty || "").trim();
+            const rawUnitId = (r.unitId || "").trim();
             const rawKodeProp = (r.kodeProperty || "").trim().toUpperCase();
             const matchedUnit = units.find(
               (u) =>
-                rawUnit &&
-                (u.unitId?.toLowerCase() === rawUnit.toLowerCase() ||
-                  u.id.toLowerCase() === rawUnit.toLowerCase() ||
-                  u.unitNo.toLowerCase() === rawUnit.toLowerCase())
+                rawUnitId &&
+                (u.unitId?.toLowerCase() === rawUnitId.toLowerCase() ||
+                  u.id.toLowerCase() === rawUnitId.toLowerCase() ||
+                  u.unitNo.toLowerCase() === rawUnitId.toLowerCase())
             );
 
             const rawStatus = (r.status || "").trim().toLowerCase();
@@ -390,6 +423,7 @@ export default function MasterKontrakTenantPage() {
 
             const existingTenant = admissions.find(
               (t) =>
+                (tenantId && t.tenantId?.toLowerCase() === tenantId.toLowerCase()) ||
                 (nama && t.nama.toLowerCase() === nama.toLowerCase()) ||
                 (contractNumber &&
                   t.contractNumber.toLowerCase() === contractNumber.toLowerCase())
@@ -398,10 +432,14 @@ export default function MasterKontrakTenantPage() {
             const kodeProperty =
               rawKodeProp || matchedUnit?.kodeProperty || existingTenant?.kodeProperty || "FHL-01";
             const nomorProperty =
-              matchedUnit?.unitNo || rawUnit || existingTenant?.nomorProperty || "-";
+              matchedUnit?.unitNo || rawUnitId || existingTenant?.nomorProperty || "-";
+            const sistemBayarRaw = (r.sistemBayar || "").trim();
+            const periodeFromSistem = sistemBayarRaw.replace(/[^\d]/g, "");
 
             if (existingTenant) {
               updateAdmission(existingTenant.id, {
+                tenantId: tenantId || existingTenant.tenantId,
+                unitId: rawUnitId || matchedUnit?.unitId || existingTenant.unitId,
                 contractNumber: contractNumber || existingTenant.contractNumber,
                 kodeProperty,
                 nomorProperty,
@@ -411,18 +449,22 @@ export default function MasterKontrakTenantPage() {
                   (r.tanggalSelesaiKontrak || "").trim() || existingTenant.tanggalSelesaiKontrak,
                 masaSewa:
                   (r.masaSewa || "").replace(/[^\d]/g, "") || existingTenant.masaSewa,
-                periodePembayaran:
-                  (r.periodePembayaran || "").replace(/[^\d]/g, "") ||
-                  existingTenant.periodePembayaran,
+                lamaTinggal: (r.lamaTinggal || "").trim() || existingTenant.lamaTinggal,
+                sistemBayar: sistemBayarRaw || existingTenant.sistemBayar,
+                periodePembayaran: periodeFromSistem || existingTenant.periodePembayaran,
                 hargaSewa:
                   (r.hargaSewa || "").replace(/[^\d]/g, "") || existingTenant.hargaSewa,
                 depositSewa:
                   (r.depositSewa || "").replace(/[^\d]/g, "") || existingTenant.depositSewa,
+                statusLaporHuniBaru:
+                  (r.statusLaporHuniBaru || "").trim() || existingTenant.statusLaporHuniBaru,
                 status: r.status ? parsedStatus : existingTenant.status,
               });
             } else {
               addAdmission({
-                nama: nama || `Tenant ${contractNumber}`,
+                tenantId: tenantId || undefined,
+                unitId: rawUnitId || matchedUnit?.unitId || undefined,
+                nama: nama || `Tenant ${contractNumber || tenantId}`,
                 email: "",
                 noWhatsapp: (r.noWhatsapp || "").trim(),
                 idType: "KTP",
@@ -438,8 +480,9 @@ export default function MasterKontrakTenantPage() {
                 tanggalMulaiKontrak: (r.tanggalMulaiKontrak || "").trim(),
                 tanggalSelesaiKontrak: (r.tanggalSelesaiKontrak || "").trim(),
                 masaSewa: (r.masaSewa || "1").replace(/[^\d]/g, "") || "1",
-                periodePembayaran:
-                  (r.periodePembayaran || "1").replace(/[^\d]/g, "") || "1",
+                lamaTinggal: (r.lamaTinggal || "").trim() || undefined,
+                periodePembayaran: periodeFromSistem || "1",
+                sistemBayar: sistemBayarRaw || undefined,
                 hargaSewa:
                   (r.hargaSewa || "").replace(/[^\d]/g, "") ||
                   String(matchedUnit?.hargaSewaStandar || 0),
@@ -451,6 +494,7 @@ export default function MasterKontrakTenantPage() {
                 contractNumber:
                   contractNumber ||
                   `FHL/KT/${String(admissions.length + idx + 1).padStart(3, "0")}`,
+                statusLaporHuniBaru: (r.statusLaporHuniBaru || "").trim() || undefined,
                 ktpPhoto: null,
                 unitPhotos: [null, null, null],
                 signedContractFile: null,
@@ -473,9 +517,15 @@ export default function MasterKontrakTenantPage() {
 const KONTRAK_TENANT_IMPORT_FIELDS: ImportFieldDef[] = [
   {
     key: "contractNumber",
-    label: "No. Kontrak",
-    synonyms: ["no kontrak", "no. kontrak", "nomor kontrak", "kontrak", "contract number"],
-    example: "001/FHL/XII/2026",
+    label: "Contract ID",
+    synonyms: ["contract id", "id kontrak", "no kontrak", "no. kontrak", "nomor kontrak", "kontrak"],
+    example: "CTR-001",
+  },
+  {
+    key: "tenantId",
+    label: "Tenant ID",
+    synonyms: ["tenant id", "id tenant", "tenant_id", "kode tenant"],
+    example: "TNT-001",
   },
   {
     key: "nama",
@@ -485,52 +535,64 @@ const KONTRAK_TENANT_IMPORT_FIELDS: ImportFieldDef[] = [
     example: "Clarissa Wijaya",
   },
   {
-    key: "nomorProperty",
-    label: "Unit (No. Unit / Unit ID)",
-    synonyms: ["unit", "no unit", "nomor unit", "unit id", "id unit", "nomor property"],
-    example: "FHL01 - 101",
-  },
-  {
-    key: "tanggalMulaiKontrak",
-    label: "Tanggal Mulai Kontrak",
-    synonyms: ["tanggal mulai", "mulai kontrak", "tgl mulai", "start date", "check in"],
-    example: "2026-12-01",
-  },
-  {
-    key: "tanggalSelesaiKontrak",
-    label: "Tanggal Selesai Kontrak",
-    synonyms: ["tanggal selesai", "selesai kontrak", "tgl selesai", "end date", "berakhir"],
-    example: "2027-03-01",
-  },
-  {
-    key: "masaSewa",
-    label: "Masa Sewa (Bulan)",
-    synonyms: ["masa sewa", "durasi", "lama sewa", "bulan"],
-    example: "3",
-  },
-  {
-    key: "periodePembayaran",
-    label: "Periode Bayar (Bulan)",
-    synonyms: ["periode bayar", "periode pembayaran", "termin", "per bulan"],
-    example: "1",
+    key: "unitId",
+    label: "Unit ID",
+    synonyms: ["unit id", "id unit", "unit_id", "unit", "no unit", "nomor unit"],
+    example: "UNT-001",
   },
   {
     key: "hargaSewa",
-    label: "Harga Sewa / Bulan (Rp)",
+    label: "Harga Sewa",
     synonyms: ["harga sewa", "harga", "sewa", "tarif sewa"],
     example: "4800000",
   },
   {
     key: "depositSewa",
-    label: "Deposit Sewa (Rp)",
+    label: "Deposit",
     synonyms: ["deposit", "deposit sewa", "uang jaminan"],
     example: "4800000",
   },
   {
+    key: "sistemBayar",
+    label: "Sistem Bayar",
+    synonyms: ["sistem bayar", "sistem pembayaran", "periode bayar", "cara bayar", "termin"],
+    example: "Per 1 Bulan",
+  },
+  {
+    key: "tanggalMulaiKontrak",
+    label: "Tanggal Mulai",
+    synonyms: ["tanggal mulai", "mulai kontrak", "tgl mulai", "start date", "check in"],
+    example: "2026-12-01",
+  },
+  {
+    key: "tanggalSelesaiKontrak",
+    label: "Tanggal Selesai",
+    synonyms: ["tanggal selesai", "selesai kontrak", "tgl selesai", "end date", "berakhir"],
+    example: "2027-03-01",
+  },
+  {
+    key: "masaSewa",
+    label: "Durasi Kontrak",
+    synonyms: ["durasi kontrak", "masa sewa", "durasi", "lama sewa", "bulan"],
+    example: "3",
+  },
+  {
+    key: "lamaTinggal",
+    label: "Lama Tinggal",
+    synonyms: ["lama tinggal", "durasi tinggal", "stay"],
+    example: "3 Bulan",
+  },
+  {
     key: "status",
     label: "Status Kontrak",
-    synonyms: ["status", "status kontrak"],
+    synonyms: ["status kontrak", "status"],
     example: "Aktif",
+  },
+  {
+    key: "statusLaporHuniBaru",
+    label: "Status Lapor Huni Baru",
+    synonyms: ["status lapor huni baru", "lapor huni baru", "lapor huni", "status lapor"],
+    example: "Sudah Lapor",
   },
   {
     key: "kodeProperty",
