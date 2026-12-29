@@ -21,6 +21,7 @@ import {
   TenantAdmission,
   formatIndonesianDate,
   getPropertyLabel,
+  normalizeBankName,
 } from "@/lib/types";
 
 const STATUS_BADGE: Record<AdmissionStatus, string> = {
@@ -377,7 +378,7 @@ export default function MasterTenantPage() {
               noId: (r.noId || "").trim(),
               alamat: (r.alamat || "").trim(),
               noRekening: (r.noRekening || "").trim() || undefined,
-              namaBank: (r.namaBank || "").trim() || undefined,
+              namaBank: normalizeBankName(r.namaBank) || undefined,
               tanggalShowUnit: (r.tanggalCheckIn || "").trim(),
               tanggalCheckIn: (r.tanggalCheckIn || "").trim(),
               referral: "Import Excel",

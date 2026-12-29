@@ -20,6 +20,7 @@ import {
   formatCurrencyInput,
   formatIndonesianDate,
   getPropertyLabel,
+  normalizeBankName,
 } from "@/lib/types";
 import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
 import { useMasterData } from "@/lib/master-data-store";
@@ -75,7 +76,9 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
     initialRecord?.dealOwner ? formatCurrencyInput(String(initialRecord.dealOwner)) : ""
   );
 
-  const [namaBank, setNamaBank] = useState(initialRecord?.namaBank || "BCA");
+  const [namaBank, setNamaBank] = useState(
+    normalizeBankName(initialRecord?.namaBank) || "BCA"
+  );
   const [noRekening, setNoRekening] = useState(initialRecord?.noRekening || "");
   const [atasNamaRekening, setAtasNamaRekening] = useState(
     initialRecord?.atasNamaRekening || initialRecord?.namaPemilik || sourceSurvey?.namaPemilik || ""
@@ -601,6 +604,9 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
               onChange={(e) => setNamaBank(e.target.value)}
               className={inputCls}
             >
+              {!BANK_OPTIONS.includes(namaBank) && namaBank && (
+                <option value={namaBank}>{namaBank}</option>
+              )}
               {BANK_OPTIONS.map((b) => (
                 <option key={b} value={b}>
                   {b}

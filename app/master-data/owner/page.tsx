@@ -22,6 +22,7 @@ import {
   OwnerAdmissionStatus,
   formatIndonesianDate,
   getPropertyLabel,
+  normalizeBankName,
 } from "@/lib/types";
 
 const STATUS_BADGE: Record<OwnerAdmissionStatus, string> = {
@@ -425,7 +426,7 @@ export default function MasterOwnerPage() {
               tanggalSelesaiPks: (r.tanggalSelesaiPks || "").trim(),
               masaKerjaSama: (r.masaKerjaSama || "12").trim(),
               dealOwner: (r.dealOwner || "0").replace(/[^\d]/g, "") || "0",
-              namaBank: (r.namaBank || "").trim(),
+              namaBank: normalizeBankName(r.namaBank),
               noRekening: (r.noRekening || "").trim(),
               atasNamaRekening: (r.atasNamaRekening || namaPemilik).trim(),
               catatanStandardisasi: (r.catatanStandardisasi || "").trim(),

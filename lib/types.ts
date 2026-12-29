@@ -656,3 +656,17 @@ export function compressImageFile(
     reader.readAsDataURL(file);
   });
 }
+
+export function normalizeBankName(raw?: string): string {
+  const cleaned = (raw || "").replace(/\s+/g, " ").trim();
+  if (!cleaned) return "";
+  const lower = cleaned.toLowerCase();
+  if (lower.includes("bca")) return "BCA";
+  if (lower.includes("mandiri")) return "Mandiri";
+  if (lower.includes("bni")) return "BNI";
+  if (lower.includes("bri")) return "BRI";
+  if (lower.includes("cimb")) return "CIMB Niaga";
+  if (lower.includes("permata")) return "Permata";
+  if (lower.includes("bsi") || lower.includes("syariah indonesia")) return "BSI";
+  return cleaned;
+}
