@@ -28,7 +28,7 @@ const STATUS_STYLE: Record<MasterUnitStatus, string> = {
 
 export default function MasterUnitPage() {
   const dialog = useDialog();
-  const { properties, units, addProperty, addUnit, updateUnitStatus, deleteUnit } =
+  const { properties, units, importUnitsBulk, updateUnitStatus, deleteUnit } =
     useMasterData();
   const { admissions: ownerAdmissions, updateOwnerAdmission } = useOwnerShowUnits();
   const { admissions: tenantAdmissions } = useAdmissions();
@@ -344,7 +344,8 @@ export default function MasterUnitPage() {
         templateFilename="Template_Master_Unit.xlsx"
         fields={UNIT_IMPORT_FIELDS}
         onImport={(rows) => {
-          let count = 0;
+          const newProps: Parameters<typeof importUnitsBulk>[0] = [];
+          const newUnits: Parameters<typeof importUnitsBulk>[1] = [];
           const knownProps = [...properties];
 
           const generatePropertyCode = (name: string) => {
@@ -390,17 +391,19 @@ export default function MasterUnitPage() {
 
             if (!matchedProp && (apartemen || explicitCode)) {
               const newCode = explicitCode || generatePropertyCode(apartemen);
-              const createdProp = addProperty({
+              const propInput = {
                 code: newCode,
                 name: apartemen || newCode,
                 location: "Jakarta",
                 address: (r.alamat || "").trim(),
                 iplDefault: luasNum > 0 && iplNum > 0 ? Math.round(iplNum / luasNum) : 0,
                 picManager: "MAP - Muhammad Arif Pratama",
-                status: "Aktif",
-              });
-              knownProps.push(createdProp);
-              matchedProp = createdProp;
+                status: "Aktif" as const,
+              };
+              newProps.push(propInput);
+              const tempProp = { ...propInput, id: newCode, createdAt: "" };
+              knownProps.push(tempProp);
+              matchedProp = tempProp;
             }
 
             const kodeProp = explicitCode || matchedProp?.code || "FHL-01";
@@ -426,7 +429,7 @@ export default function MasterUnitPage() {
                     (o) => o.namaPemilik.toLowerCase() === ownerName.toLowerCase()
                   )
                 : undefined);
-            addUnit({
+            newUnits.push({
               unitId: rawUnitId || undefined,
               kodeProperty: kodeProp,
               apartemen: apartemen || matchedProp?.name || undefined,
@@ -436,8 +439,8 @@ export default function MasterUnitPage() {
               unitNo: finalUnitNo,
               type: (r.type || "Studio").trim(),
               floor: (r.floor || "-").trim(),
-              luasSqm: Number((r.luasSqm || "").replace(/[^\d.]/g, "")) || 0,
-              ipl: Number((r.ipl || "").replace(/[^\d]/g, "")) || 0,
+              luasSqm: luasNum,
+              ipl: iplNum,
               kondisiUnit: (r.kondisiUnit || "").trim() || undefined,
               hargaSewaStandar:
                 Number((r.hargaSewaStandar || "").replace(/[^\d]/g, "")) || 0,
@@ -452,9 +455,11 @@ export default function MasterUnitPage() {
                 noUnit: finalUnitNo,
               });
             }
-            count++;
           });
-          return count;
+          if (newUnits.length > 0 || newProps.length > 0) {
+            importUnitsBulk(newProps, newUnits);
+          }
+          return newUnits.length;
         }}
       />
     </div>

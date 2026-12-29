@@ -670,3 +670,34 @@ export function normalizeBankName(raw?: string): string {
   if (lower.includes("bsi") || lower.includes("syariah indonesia")) return "BSI";
   return cleaned;
 }
+
+const ACTIVE_FHL_STORAGE_KEYS = new Set([
+  "fhl_additional_requests_clean_v3",
+  "fhl_tenant_admissions_clean_v3",
+  "fhl_finance_tracking_clean_v3",
+  "fhl_work_orders_clean_v3",
+  "fhl_master_data_clean_v3",
+  "fhl_material_module_clean_v3",
+  "fhl_owner_finance_clean_v3",
+  "fhl_owner_show_unit_clean_v3",
+  "fhl_show_unit_requests_clean_v3",
+]);
+
+let legacyPurged = false;
+
+export function purgeLegacyFhlStorage() {
+  if (typeof window === "undefined" || legacyPurged) return;
+  legacyPurged = true;
+  try {
+    const toRemove: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (k && k.startsWith("fhl_") && !ACTIVE_FHL_STORAGE_KEYS.has(k)) {
+        toRemove.push(k);
+      }
+    }
+    toRemove.forEach((k) => window.localStorage.removeItem(k));
+  } catch {
+    // Ignore storage access errors
+  }
+}

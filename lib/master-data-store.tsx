@@ -11,6 +11,7 @@ import {
   MasterProperty,
   MasterUnit,
   MasterUnitStatus,
+  purgeLegacyFhlStorage,
 } from "./types";
 
 const STORAGE_KEY = "fhl_master_data_clean_v3";
@@ -32,10 +33,15 @@ let cachedSnapshot: MasterDataState = INITIAL_STATE;
 
 function readStorage(): MasterDataState {
   if (typeof window === "undefined") return INITIAL_STATE;
+  purgeLegacyFhlStorage();
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_STATE));
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_STATE));
+      } catch {
+        // Ignore quota error on empty init
+      }
       cachedRaw = null;
       cachedSnapshot = INITIAL_STATE;
       return INITIAL_STATE;
@@ -56,15 +62,20 @@ function readStorage(): MasterDataState {
 
 function writeStorage(next: MasterDataState) {
   if (typeof window === "undefined") return;
+  const serialized = JSON.stringify(next);
+  cachedRaw = serialized;
+  cachedSnapshot = next;
   try {
-    const serialized = JSON.stringify(next);
-    cachedRaw = serialized;
-    cachedSnapshot = next;
     window.localStorage.setItem(STORAGE_KEY, serialized);
-    window.dispatchEvent(new Event("fhl_master_data_change"));
   } catch {
-    // ignore storage quota errors
+    purgeLegacyFhlStorage();
+    try {
+      window.localStorage.setItem(STORAGE_KEY, serialized);
+    } catch {
+      // ignore storage quota errors
+    }
   }
+  window.dispatchEvent(new Event("fhl_master_data_change"));
 }
 
 function subscribe(callback: () => void) {
@@ -104,6 +115,10 @@ interface MasterDataContextValue {
   updateProperty: (id: string, data: Partial<MasterProperty>) => void;
   deleteProperty: (id: string) => void;
   addUnit: (data: Omit<MasterUnit, "id" | "createdAt">) => MasterUnit;
+  importUnitsBulk: (
+    newProperties: Omit<MasterProperty, "id" | "createdAt">[],
+    newUnits: Omit<MasterUnit, "id" | "createdAt">[]
+  ) => void;
   updateUnit: (id: string, data: Partial<MasterUnit>) => void;
   updateUnitStatus: (id: string, status: MasterUnitStatus) => void;
   deleteUnit: (id: string) => void;
@@ -155,6 +170,37 @@ export function MasterDataProvider({ children }: { children: React.ReactNode }) 
     writeStorage({ ...current, units: [item, ...current.units] });
     return item;
   }, []);
+
+  const importUnitsBulk = useCallback(
+    (
+      newProperties: Omit<MasterProperty, "id" | "createdAt">[],
+      newUnits: Omit<MasterUnit, "id" | "createdAt">[]
+    ) => {
+      const current = readStorage();
+      const nowIso = new Date().toISOString();
+      const stamp = Date.now().toString().slice(-4);
+      const createdProps: MasterProperty[] = newProperties.map((p, idx) => ({
+        ...p,
+        id: `MPROP-${String(current.properties.length + idx + 1).padStart(3, "0")}-${stamp}${idx}`,
+        createdAt: nowIso,
+      }));
+      const createdUnits: MasterUnit[] = newUnits.map((u, idx) => {
+        const padded = String(current.units.length + idx + 1).padStart(3, "0");
+        return {
+          ...u,
+          unitId: u.unitId?.trim() || `UNT-${padded}`,
+          id: `MUNIT-${padded}-${stamp}${idx}`,
+          createdAt: nowIso,
+        };
+      });
+      writeStorage({
+        ...current,
+        properties: [...createdProps.reverse(), ...current.properties],
+        units: [...createdUnits.reverse(), ...current.units],
+      });
+    },
+    []
+  );
 
   const updateUnit = useCallback((id: string, data: Partial<MasterUnit>) => {
     const current = readStorage();
@@ -269,6 +315,7 @@ export function MasterDataProvider({ children }: { children: React.ReactNode }) 
         updateProperty,
         deleteProperty,
         addUnit,
+        importUnitsBulk,
         updateUnit,
         updateUnitStatus,
         deleteUnit,
