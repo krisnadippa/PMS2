@@ -3,7 +3,8 @@
 import { useDialog } from "@/components/confirm-dialog";
 
 import React, { useState } from "react";
-import { Edit3, Plus, Search, Trash2, UserCog, UserCheck, UserX, X } from "lucide-react";
+import { Edit3, FileSpreadsheet, Plus, Search, Trash2, UserCog, UserCheck, UserX, X } from "lucide-react";
+import { ExcelImportModal, ImportFieldDef } from "@/components/excel-import-modal";
 import { useMasterData } from "@/lib/master-data-store";
 import { MasterPic } from "@/lib/types";
 
@@ -14,6 +15,7 @@ export default function MasterPicPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"Semua" | "Aktif" | "Non-Aktif">("Semua");
   const [modalOpen, setModalOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const [editing, setEditing] = useState<MasterPic | null>(null);
 
   const [code, setCode] = useState("");
@@ -109,14 +111,24 @@ export default function MasterPicPage() {
             Daftar PIC / karyawan yang dipakai di dropdown PIC Survey, Owner Admission, dan PIC pengelola property.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
-        >
-          <Plus className="h-4 w-4" />
-          Tambah PIC
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setImportOpen(true)}
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+          >
+            <FileSpreadsheet className="h-4 w-4 text-emerald-600" />
+            Import Excel
+          </button>
+          <button
+            type="button"
+            onClick={openCreate}
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
+          >
+            <Plus className="h-4 w-4" />
+            Tambah PIC
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -368,6 +380,68 @@ export default function MasterPicPage() {
           </div>
         </div>
       )}
+
+      <ExcelImportModal
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        title="Import Excel — Data PIC"
+        templateFilename="Template_Master_PIC.xlsx"
+        fields={PIC_IMPORT_FIELDS}
+        onImport={(rows) => {
+          let count = 0;
+          rows.forEach((r) => {
+            const picCode = (r.code || "").trim().toUpperCase();
+            const picName = (r.name || "").trim();
+            if (!picCode || !picName) return;
+            const st =
+              (r.status || "").toLowerCase().includes("non") ? "Non-Aktif" : "Aktif";
+            addPic({
+              code: picCode,
+              name: picName,
+              role: (r.role || "Staff Operasional").trim(),
+              noWhatsapp: (r.noWhatsapp || "").trim(),
+              status: st,
+            });
+            count++;
+          });
+          return count;
+        }}
+      />
     </div>
   );
 }
+
+const PIC_IMPORT_FIELDS: ImportFieldDef[] = [
+  {
+    key: "code",
+    label: "Kode PIC",
+    required: true,
+    synonyms: ["kode", "code", "kode pic", "inisial"],
+    example: "KDP",
+  },
+  {
+    key: "name",
+    label: "Nama PIC",
+    required: true,
+    synonyms: ["nama", "name", "nama pic", "nama lengkap"],
+    example: "Karina Dwi Putri",
+  },
+  {
+    key: "role",
+    label: "Jabatan / Role",
+    synonyms: ["jabatan", "role", "posisi", "divisi"],
+    example: "Field Supervisor",
+  },
+  {
+    key: "noWhatsapp",
+    label: "No. WhatsApp",
+    synonyms: ["wa", "whatsapp", "no wa", "no whatsapp", "hp", "telp", "no hp"],
+    example: "081234567890",
+  },
+  {
+    key: "status",
+    label: "Status (Aktif / Non-Aktif)",
+    synonyms: ["status", "aktif"],
+    example: "Aktif",
+  },
+];

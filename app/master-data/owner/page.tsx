@@ -8,11 +8,13 @@ import {
   Edit3,
   Eye,
   FileCheck2,
+  FileSpreadsheet,
   Plus,
   Search,
   UserCheck,
   X,
 } from "lucide-react";
+import { ExcelImportModal, ImportFieldDef } from "@/components/excel-import-modal";
 import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
 import {
   OwnerAdmission,
@@ -29,13 +31,14 @@ const STATUS_BADGE: Record<OwnerAdmissionStatus, string> = {
 };
 
 export default function MasterOwnerPage() {
-  const { admissions } = useOwnerShowUnits();
+  const { admissions, addOwnerAdmission } = useOwnerShowUnits();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"Semua" | OwnerAdmissionStatus>(
     "Semua"
   );
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [selected, setSelected] = useState<OwnerAdmission | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
 
   const q = search.trim().toLowerCase();
   const filtered = admissions.filter((o) => {
@@ -72,13 +75,23 @@ export default function MasterOwnerPage() {
           </p>
         </div>
 
-        <Link
-          href="/owner-admission/create"
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
-        >
-          <Plus className="h-4 w-4" />
-          Tambah Owner Baru
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setImportOpen(true)}
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+          >
+            <FileSpreadsheet className="h-4 w-4 text-emerald-600" />
+            Import Excel
+          </button>
+          <Link
+            href="/owner-admission/create"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
+          >
+            <Plus className="h-4 w-4" />
+            Tambah Owner Baru
+          </Link>
+        </div>
       </div>
 
       {/* Summary */}
@@ -337,6 +350,115 @@ export default function MasterOwnerPage() {
           </div>
         </div>
       )}
+
+      <ExcelImportModal
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        title="Import Excel — Data Owner"
+        templateFilename="Template_Master_Owner.xlsx"
+        fields={OWNER_IMPORT_FIELDS}
+        onImport={(rows) => {
+          let count = 0;
+          rows.forEach((r) => {
+            const namaPemilik = (r.namaPemilik || "").trim();
+            if (!namaPemilik) return;
+            addOwnerAdmission({
+              namaPemilik,
+              email: (r.email || "").trim(),
+              noWhatsapp: (r.noWhatsapp || "").trim(),
+              noKtp: (r.noKtp || "").trim(),
+              alamat: (r.alamat || "").trim(),
+              kodeProperty: (r.kodeProperty || "FHL-01").trim().toUpperCase(),
+              noUnit: (r.noUnit || "-").trim(),
+              tanggalSurvey: (r.tanggalMulaiPks || "").trim(),
+              picSurvey: (r.picSurvey || "MAP").trim(),
+              tanggalMulaiPks: (r.tanggalMulaiPks || "").trim(),
+              tanggalSelesaiPks: (r.tanggalSelesaiPks || "").trim(),
+              masaKerjaSama: (r.masaKerjaSama || "12").trim(),
+              dealOwner: (r.dealOwner || "0").replace(/[^\d]/g, "") || "0",
+              namaBank: (r.namaBank || "").trim(),
+              noRekening: (r.noRekening || "").trim(),
+              atasNamaRekening: (r.atasNamaRekening || namaPemilik).trim(),
+              catatanStandardisasi: (r.catatanStandardisasi || "").trim(),
+              ktpOwnerPhoto: null,
+              pksSignedFile: null,
+              unitPhotos: [null, null, null],
+            });
+            count++;
+          });
+          return count;
+        }}
+      />
     </div>
   );
 }
+
+const OWNER_IMPORT_FIELDS: ImportFieldDef[] = [
+  {
+    key: "namaPemilik",
+    label: "Nama Owner",
+    required: true,
+    synonyms: ["nama", "nama owner", "owner", "nama pemilik", "pemilik"],
+    example: "Hendra Kusuma",
+  },
+  {
+    key: "noWhatsapp",
+    label: "No. WhatsApp",
+    synonyms: ["wa", "whatsapp", "no wa", "no whatsapp", "hp", "telp", "no hp"],
+    example: "081299887766",
+  },
+  {
+    key: "email",
+    label: "Email",
+    synonyms: ["email", "e-mail", "surel"],
+    example: "hendra@email.com",
+  },
+  {
+    key: "noKtp",
+    label: "No. KTP / NIK",
+    synonyms: ["ktp", "nik", "no ktp", "no identitas"],
+    example: "3171012345670001",
+  },
+  {
+    key: "kodeProperty",
+    label: "Kode Property",
+    synonyms: ["kode property", "property", "properti", "kode properti"],
+    example: "FHL-01",
+  },
+  {
+    key: "noUnit",
+    label: "Nomor Unit",
+    synonyms: ["no unit", "unit", "nomor unit", "unit no"],
+    example: "FHL01 - 205",
+  },
+  {
+    key: "dealOwner",
+    label: "Deal Owner / Bulan (Rp)",
+    synonyms: ["deal owner", "deal", "harga owner", "nett owner", "sewa owner"],
+    example: "4000000",
+  },
+  {
+    key: "namaBank",
+    label: "Nama Bank",
+    synonyms: ["bank", "nama bank"],
+    example: "BCA",
+  },
+  {
+    key: "noRekening",
+    label: "No. Rekening",
+    synonyms: ["rekening", "no rekening", "no rek", "norek"],
+    example: "1234567890",
+  },
+  {
+    key: "atasNamaRekening",
+    label: "Atas Nama Rekening",
+    synonyms: ["atas nama", "nama rekening", "pemilik rekening"],
+    example: "Hendra Kusuma",
+  },
+  {
+    key: "alamat",
+    label: "Alamat",
+    synonyms: ["alamat", "address"],
+    example: "Jakarta Selatan",
+  },
+];

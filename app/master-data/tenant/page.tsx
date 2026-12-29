@@ -7,11 +7,13 @@ import {
   Edit3,
   Eye,
   FileCheck2,
+  FileSpreadsheet,
   Plus,
   Search,
   Users,
   X,
 } from "lucide-react";
+import { ExcelImportModal, ImportFieldDef } from "@/components/excel-import-modal";
 import { useAdmissions } from "@/lib/admission-store";
 import {
   AdmissionStatus,
@@ -28,10 +30,11 @@ const STATUS_BADGE: Record<AdmissionStatus, string> = {
 };
 
 export default function MasterTenantPage() {
-  const { admissions } = useAdmissions();
+  const { admissions, addAdmission } = useAdmissions();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"Semua" | AdmissionStatus>("Semua");
   const [selected, setSelected] = useState<TenantAdmission | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
 
   const q = search.trim().toLowerCase();
   const filtered = admissions.filter((t) => {
@@ -61,13 +64,23 @@ export default function MasterTenantPage() {
           </p>
         </div>
 
-        <Link
-          href="/admission/create"
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
-        >
-          <Plus className="h-4 w-4" />
-          Tambah Tenant Baru
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setImportOpen(true)}
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+          >
+            <FileSpreadsheet className="h-4 w-4 text-emerald-600" />
+            Import Excel
+          </button>
+          <Link
+            href="/admission/create"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
+          >
+            <Plus className="h-4 w-4" />
+            Tambah Tenant Baru
+          </Link>
+        </div>
       </div>
 
       {/* Summary */}
@@ -305,6 +318,122 @@ export default function MasterTenantPage() {
           </div>
         </div>
       )}
+
+      <ExcelImportModal
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        title="Import Excel — Data Tenant"
+        templateFilename="Template_Master_Tenant.xlsx"
+        fields={TENANT_IMPORT_FIELDS}
+        onImport={(rows) => {
+          let count = 0;
+          rows.forEach((r, idx) => {
+            const nama = (r.nama || "").trim();
+            if (!nama) return;
+            addAdmission({
+              nama,
+              email: (r.email || "").trim(),
+              noWhatsapp: (r.noWhatsapp || "").trim(),
+              idType: "KTP",
+              noId: (r.noId || "").trim(),
+              alamat: (r.alamat || "").trim(),
+              tanggalShowUnit: (r.tanggalCheckIn || "").trim(),
+              tanggalCheckIn: (r.tanggalCheckIn || "").trim(),
+              referral: "Import Excel",
+              namaReferral: "",
+              kodePic: (r.kodePic || "MAP").trim(),
+              kodeProperty: (r.kodeProperty || "FHL-01").trim().toUpperCase(),
+              nomorProperty: (r.nomorProperty || "-").trim(),
+              tanggalMulaiKontrak: (r.tanggalMulaiKontrak || r.tanggalCheckIn || "").trim(),
+              tanggalSelesaiKontrak: (r.tanggalSelesaiKontrak || "").trim(),
+              masaSewa: (r.masaSewa || "1").replace(/[^\d]/g, "") || "1",
+              periodePembayaran: (r.periodePembayaran || "1").replace(/[^\d]/g, "") || "1",
+              hargaSewa: (r.hargaSewa || "0").replace(/[^\d]/g, "") || "0",
+              depositSewa: (r.depositSewa || "0").replace(/[^\d]/g, "") || "0",
+              tanggalDeposit: (r.tanggalCheckIn || "").trim(),
+              lunasDiAwal: true,
+              depositTermin2: "0",
+              tanggalDepositTermin2: "",
+              contractNumber: `FHL/IMP/${String(admissions.length + idx + 1).padStart(3, "0")}`,
+              ktpPhoto: null,
+              unitPhotos: [null, null, null],
+              signedContractFile: null,
+            });
+            count++;
+          });
+          return count;
+        }}
+      />
     </div>
   );
 }
+
+const TENANT_IMPORT_FIELDS: ImportFieldDef[] = [
+  {
+    key: "nama",
+    label: "Nama Tenant",
+    required: true,
+    synonyms: ["nama", "nama tenant", "tenant", "penyewa", "nama penyewa"],
+    example: "Clarissa Wijaya",
+  },
+  {
+    key: "noWhatsapp",
+    label: "No. WhatsApp",
+    synonyms: ["wa", "whatsapp", "no wa", "no whatsapp", "hp", "telp", "no hp"],
+    example: "081188210094",
+  },
+  {
+    key: "email",
+    label: "Email",
+    synonyms: ["email", "e-mail", "surel"],
+    example: "clarissa@email.com",
+  },
+  {
+    key: "noId",
+    label: "No. KTP / Passport",
+    synonyms: ["ktp", "nik", "no ktp", "no id", "passport", "identitas"],
+    example: "3171045508950002",
+  },
+  {
+    key: "kodeProperty",
+    label: "Kode Property",
+    synonyms: ["kode property", "property", "properti", "kode properti"],
+    example: "FHL-01",
+  },
+  {
+    key: "nomorProperty",
+    label: "Nomor Unit",
+    synonyms: ["no unit", "unit", "nomor unit", "nomor property", "unit no"],
+    example: "FHL01 - 101",
+  },
+  {
+    key: "hargaSewa",
+    label: "Harga Sewa / Bulan (Rp)",
+    synonyms: ["harga sewa", "sewa", "harga", "tarif sewa"],
+    example: "4800000",
+  },
+  {
+    key: "depositSewa",
+    label: "Deposit Sewa (Rp)",
+    synonyms: ["deposit", "uang jaminan", "deposit sewa"],
+    example: "4800000",
+  },
+  {
+    key: "masaSewa",
+    label: "Masa Sewa (Bulan)",
+    synonyms: ["masa sewa", "durasi", "lama sewa", "bulan"],
+    example: "3",
+  },
+  {
+    key: "tanggalCheckIn",
+    label: "Tanggal Check-in (YYYY-MM-DD)",
+    synonyms: ["check in", "checkin", "tgl masuk", "tanggal check in", "mulai kontrak"],
+    example: "2026-12-28",
+  },
+  {
+    key: "alamat",
+    label: "Alamat",
+    synonyms: ["alamat", "address"],
+    example: "Jl. Imam Bonjol No. 45",
+  },
+];

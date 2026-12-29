@@ -7,12 +7,14 @@ import {
   Building2,
   CheckCircle2,
   Edit3,
+  FileSpreadsheet,
   MapPin,
   Plus,
   Search,
   Trash2,
   X,
 } from "lucide-react";
+import { ExcelImportModal, ImportFieldDef } from "@/components/excel-import-modal";
 import { useMasterData } from "@/lib/master-data-store";
 import {
   MasterProperty,
@@ -29,6 +31,7 @@ export default function MasterPropertyPage() {
     "Semua"
   );
   const [modalOpen, setModalOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const [editing, setEditing] = useState<MasterProperty | null>(null);
 
   const [code, setCode] = useState("");
@@ -131,14 +134,24 @@ export default function MasterPropertyPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
-        >
-          <Plus className="h-4 w-4" />
-          Tambah Property
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setImportOpen(true)}
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+          >
+            <FileSpreadsheet className="h-4 w-4 text-emerald-600" />
+            Import Excel
+          </button>
+          <button
+            type="button"
+            onClick={openCreate}
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
+          >
+            <Plus className="h-4 w-4" />
+            Tambah Property
+          </button>
+        </div>
       </div>
 
       {/* Summary Cards */}
@@ -470,6 +483,83 @@ export default function MasterPropertyPage() {
           </div>
         </div>
       )}
+
+      <ExcelImportModal
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        title="Import Excel — Data Property"
+        templateFilename="Template_Master_Property.xlsx"
+        fields={PROPERTY_IMPORT_FIELDS}
+        onImport={(rows) => {
+          let count = 0;
+          rows.forEach((r) => {
+            const propCode = (r.code || "").trim().toUpperCase();
+            const propName = (r.name || "").trim();
+            if (!propCode || !propName) return;
+            const iplNum = Number((r.iplDefault || "").replace(/[^\d]/g, "")) || 0;
+            const st =
+              (r.status || "").toLowerCase().includes("non") ? "Non-Aktif" : "Aktif";
+            addProperty({
+              code: propCode,
+              name: propName,
+              location: (r.location || "Jakarta").trim(),
+              address: (r.address || "").trim(),
+              iplDefault: iplNum,
+              picManager: (r.picManager || "MAP - Muhammad Arif Pratama").trim(),
+              status: st,
+            });
+            count++;
+          });
+          return count;
+        }}
+      />
     </div>
   );
 }
+
+const PROPERTY_IMPORT_FIELDS: ImportFieldDef[] = [
+  {
+    key: "code",
+    label: "Kode Property",
+    required: true,
+    synonyms: ["kode", "code", "kode property", "kode properti", "property code"],
+    example: "FHL-05",
+  },
+  {
+    key: "name",
+    label: "Nama Property",
+    required: true,
+    synonyms: ["nama", "name", "nama property", "nama properti", "apartemen", "gedung"],
+    example: "FamilHaus Sudirman",
+  },
+  {
+    key: "location",
+    label: "Wilayah / Kota",
+    synonyms: ["wilayah", "kota", "location", "city", "area"],
+    example: "Jakarta Selatan",
+  },
+  {
+    key: "address",
+    label: "Alamat Lengkap",
+    synonyms: ["alamat", "address", "alamat lengkap", "lokasi"],
+    example: "Jl. Jend. Sudirman Kav. 10",
+  },
+  {
+    key: "iplDefault",
+    label: "IPL Default / m2 (Rp)",
+    synonyms: ["ipl", "ipl default", "tarif ipl", "ipl m2", "ipl/m2"],
+    example: "18000",
+  },
+  {
+    key: "picManager",
+    label: "PIC Pengelola",
+    synonyms: ["pic", "pic pengelola", "manager", "penanggung jawab"],
+    example: "MAP - Muhammad Arif Pratama",
+  },
+  {
+    key: "status",
+    label: "Status (Aktif / Non-Aktif)",
+    synonyms: ["status", "aktif"],
+    example: "Aktif",
+  },
+];
