@@ -176,28 +176,35 @@ export default function MasterOwnerPage() {
           <table className="w-full text-left text-xs">
             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
               <tr>
-                <th className="px-4 py-3">Nama Owner &amp; NIK</th>
-                <th className="px-4 py-3">Kontak</th>
-                <th className="px-4 py-3">Unit Dimiliki</th>
-                <th className="px-4 py-3">Deal Owner</th>
-                <th className="px-4 py-3">Rekening Transfer DSP</th>
-                <th className="px-4 py-3">Status PKS</th>
-                <th className="px-4 py-3 text-right">Aksi</th>
+                <th className="px-3 py-3">No</th>
+                <th className="px-3 py-3">Owner ID</th>
+                <th className="px-3 py-3">Nama Owner &amp; NIK</th>
+                <th className="px-3 py-3">Alamat</th>
+                <th className="px-3 py-3">No HP &amp; Email</th>
+                <th className="px-3 py-3">No. Darurat</th>
+                <th className="px-3 py-3">Unit Dimiliki</th>
+                <th className="px-3 py-3">Rekening Bank</th>
+                <th className="px-3 py-3">Status</th>
+                <th className="px-3 py-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-sm text-slate-500">
+                  <td colSpan={10} className="px-4 py-12 text-center text-sm text-slate-500">
                     Tidak ada data owner yang sesuai.
                   </td>
                 </tr>
               ) : (
-                filtered.map((item) => (
+                filtered.map((item, idx) => (
                   <tr key={item.id} className="hover:bg-slate-50/70">
-                    <td className="px-4 py-3.5">
+                    <td className="px-3 py-3.5 font-medium text-slate-500">{idx + 1}</td>
+                    <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[11px] font-semibold text-slate-800">
+                      {item.unitId || item.id}
+                    </td>
+                    <td className="px-3 py-3.5">
                       <div className="font-semibold text-slate-900">{item.namaPemilik}</div>
-                      {(!item.noKtp || !item.noRekening || !item.tanggalMulaiPks) && (
+                      {(!item.noKtp || !item.noRekening) && (
                         <Link
                           href={`/owner-admission/edit?id=${item.id}`}
                           className="mt-1 inline-flex rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700 hover:bg-amber-100"
@@ -209,22 +216,25 @@ export default function MasterOwnerPage() {
                         NIK: {item.noKtp || "-"}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5">
-                      <div className="text-slate-800">{item.noWhatsapp}</div>
+                    <td className="max-w-[180px] px-3 py-3.5 text-slate-600">
+                      <div className="line-clamp-2">{item.alamat || "-"}</div>
+                    </td>
+                    <td className="px-3 py-3.5">
+                      <div className="text-slate-800">{item.noWhatsapp || "-"}</div>
                       <div className="text-[11px] text-slate-500">{item.email || "-"}</div>
                     </td>
-                    <td className="px-4 py-3.5">
+                    <td className="whitespace-nowrap px-3 py-3.5 text-slate-700">
+                      {item.noDarurat || "-"}
+                    </td>
+                    <td className="px-3 py-3.5">
                       <span className="inline-flex rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
                         {item.kodeProperty}
                       </span>
                       <div className="mt-1 font-medium text-slate-800">{item.noUnit}</div>
                     </td>
-                    <td className="px-4 py-3.5 font-semibold text-slate-900">
-                      Rp {Number(String(item.dealOwner || "0").replace(/\D/g, "")).toLocaleString("id-ID")}
-                    </td>
-                    <td className="px-4 py-3.5">
+                    <td className="px-3 py-3.5">
                       <div className="font-medium text-slate-800">
-                        {item.namaBank} • {item.atasNamaRekening || item.namaPemilik}
+                        {item.namaBank || "-"} • {item.atasNamaRekening || item.namaPemilik}
                       </div>
                       {item.noRekening ? (
                         <button
@@ -243,7 +253,7 @@ export default function MasterOwnerPage() {
                         <span className="text-[11px] text-slate-400">Belum diisi</span>
                       )}
                     </td>
-                    <td className="px-4 py-3.5">
+                    <td className="px-3 py-3.5">
                       <span
                         className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                           STATUS_BADGE[item.status]
@@ -252,7 +262,7 @@ export default function MasterOwnerPage() {
                         {item.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 text-right">
+                    <td className="px-3 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
@@ -307,12 +317,22 @@ export default function MasterOwnerPage() {
 
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">No. KTP</div>
+                <div className="text-slate-500">No. KTP / Identitas</div>
                 <div className="mt-0.5 font-semibold text-slate-900">{selected.noKtp || "-"}</div>
               </div>
               <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">WhatsApp</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.noWhatsapp}</div>
+                <div className="text-slate-500">No HP / WhatsApp</div>
+                <div className="mt-0.5 font-semibold text-slate-900">{selected.noWhatsapp || "-"}</div>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3">
+                <div className="text-slate-500">No. Darurat</div>
+                <div className="mt-0.5 font-semibold text-slate-900">{selected.noDarurat || "-"}</div>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3">
+                <div className="text-slate-500">Owner ID / Unit ID</div>
+                <div className="mt-0.5 font-mono font-semibold text-slate-900">
+                  {selected.unitId || selected.id}
+                </div>
               </div>
               <div className="col-span-2 rounded-lg bg-slate-50 p-3">
                 <div className="text-slate-500">Alamat Domisili</div>
@@ -379,11 +399,22 @@ export default function MasterOwnerPage() {
                   (!rawKodeProp || u.kodeProperty === rawKodeProp))
             );
 
+            const rawStatus = (r.status || "").trim().toLowerCase();
+            const parsedStatus: OwnerAdmissionStatus =
+              rawStatus.includes("aktif") || rawStatus.includes("active")
+                ? "Aktif"
+                : rawStatus.includes("selesai") || rawStatus.includes("non") || rawStatus.includes("done")
+                  ? "Selesai"
+                  : rawStatus.includes("draft")
+                    ? "Draft"
+                    : "Menunggu PKS";
+
             const created = addOwnerAdmission({
               unitId: rawUnitId || matchedUnit?.unitId || undefined,
               namaPemilik,
               email: (r.email || "").trim(),
               noWhatsapp: (r.noWhatsapp || "").trim(),
+              noDarurat: (r.noDarurat || "").trim() || undefined,
               noKtp: (r.noKtp || "").trim(),
               alamat: (r.alamat || "").trim(),
               kodeProperty: rawKodeProp || matchedUnit?.kodeProperty || "FHL-01",
@@ -403,6 +434,7 @@ export default function MasterOwnerPage() {
               ktpOwnerPhoto: null,
               pksSignedFile: null,
               unitPhotos: [null, null, null],
+              status: parsedStatus,
             });
 
             if (matchedUnit) {
@@ -423,21 +455,39 @@ export default function MasterOwnerPage() {
 const OWNER_IMPORT_FIELDS: ImportFieldDef[] = [
   {
     key: "unitId",
-    label: "ID Owner / Unit ID",
-    synonyms: ["id owner", "owner id", "unit id", "id unit", "unit_id", "owner_id", "id"],
+    label: "Owner ID (= Unit ID)",
+    synonyms: ["owner id", "id owner", "unit id", "id unit", "owner_id", "unit_id", "id"],
     example: "UNT-001",
+  },
+  {
+    key: "status",
+    label: "Status",
+    synonyms: ["status", "status pks", "status owner"],
+    example: "Aktif",
   },
   {
     key: "namaPemilik",
     label: "Nama Owner",
     required: true,
-    synonyms: ["nama", "nama owner", "owner", "nama pemilik", "pemilik"],
+    synonyms: ["nama owner", "nama", "owner", "nama pemilik", "pemilik"],
     example: "Hendra Kusuma",
   },
   {
+    key: "noKtp",
+    label: "NIK / No. Identitas",
+    synonyms: ["nik / no. identitas", "nik", "no. identitas", "no identitas", "ktp", "no ktp"],
+    example: "3171012345670001",
+  },
+  {
+    key: "alamat",
+    label: "Alamat",
+    synonyms: ["alamat", "address", "domisili"],
+    example: "Jakarta Selatan",
+  },
+  {
     key: "noWhatsapp",
-    label: "No. WhatsApp",
-    synonyms: ["wa", "whatsapp", "no wa", "no whatsapp", "hp", "telp", "no hp"],
+    label: "No HP",
+    synonyms: ["no hp", "no. hp", "hp", "wa", "whatsapp", "no wa", "no whatsapp", "telp"],
     example: "081299887766",
   },
   {
@@ -447,51 +497,45 @@ const OWNER_IMPORT_FIELDS: ImportFieldDef[] = [
     example: "hendra@email.com",
   },
   {
-    key: "noKtp",
-    label: "No. KTP / NIK",
-    synonyms: ["ktp", "nik", "no ktp", "no identitas"],
-    example: "3171012345670001",
-  },
-  {
-    key: "kodeProperty",
-    label: "Kode Property",
-    synonyms: ["kode property", "property", "properti", "kode properti"],
-    example: "FHL-01",
-  },
-  {
-    key: "noUnit",
-    label: "Nomor Unit",
-    synonyms: ["no unit", "unit", "nomor unit", "unit no"],
-    example: "FHL01 - 205",
-  },
-  {
-    key: "dealOwner",
-    label: "Deal Owner / Bulan (Rp)",
-    synonyms: ["deal owner", "deal", "harga owner", "nett owner", "sewa owner"],
-    example: "4000000",
-  },
-  {
     key: "namaBank",
     label: "Nama Bank",
-    synonyms: ["bank", "nama bank"],
+    synonyms: ["nama bank", "bank"],
     example: "BCA",
   },
   {
     key: "noRekening",
     label: "No. Rekening",
-    synonyms: ["rekening", "no rekening", "no rek", "norek"],
+    synonyms: ["no. rekening", "no rekening", "rekening", "no rek", "norek"],
     example: "1234567890",
   },
   {
     key: "atasNamaRekening",
-    label: "Atas Nama Rekening",
+    label: "Atas Nama",
     synonyms: ["atas nama", "nama rekening", "pemilik rekening"],
     example: "Hendra Kusuma",
   },
   {
-    key: "alamat",
-    label: "Alamat",
-    synonyms: ["alamat", "address"],
-    example: "Jakarta Selatan",
+    key: "noDarurat",
+    label: "No. Darurat",
+    synonyms: ["no. darurat", "no darurat", "darurat", "emergency", "kontak darurat"],
+    example: "081233445566",
+  },
+  {
+    key: "kodeProperty",
+    label: "Kode Property (Opsional)",
+    synonyms: ["kode property", "property", "properti", "kode properti"],
+    example: "FHL-01",
+  },
+  {
+    key: "noUnit",
+    label: "Nomor Unit (Opsional)",
+    synonyms: ["no unit", "unit", "nomor unit", "unit no"],
+    example: "FHL01 - 205",
+  },
+  {
+    key: "dealOwner",
+    label: "Deal Owner / Bulan (Opsional)",
+    synonyms: ["deal owner", "deal", "harga owner", "nett owner", "sewa owner"],
+    example: "4000000",
   },
 ];

@@ -202,6 +202,7 @@ export interface OwnerAdmission {
   namaPemilik: string;
   email: string;
   noWhatsapp: string;
+  noDarurat?: string;
   noKtp: string;
   alamat: string;
   kodeProperty: string;

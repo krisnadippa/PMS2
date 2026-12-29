@@ -157,7 +157,9 @@ interface OwnerShowUnitContextValue {
   updateSurveyStatus: (id: string, status: OwnerSurveyStatus) => void;
   deleteSurvey: (id: string) => void;
   addOwnerAdmission: (
-    data: Omit<OwnerAdmission, "id" | "status" | "createdAt">
+    data: Omit<OwnerAdmission, "id" | "status" | "createdAt"> & {
+      status?: OwnerAdmissionStatus;
+    }
   ) => OwnerAdmission;
   updateOwnerAdmission: (id: string, data: Partial<OwnerAdmission>) => void;
   updateOwnerAdmissionStatus: (id: string, status: OwnerAdmissionStatus) => void;
@@ -283,13 +285,17 @@ export function OwnerShowUnitProvider({
   }, []);
 
   const addOwnerAdmission = useCallback(
-    (data: Omit<OwnerAdmission, "id" | "status" | "createdAt">) => {
+    (
+      data: Omit<OwnerAdmission, "id" | "status" | "createdAt"> & {
+        status?: OwnerAdmissionStatus;
+      }
+    ) => {
       const current = getSnapshot();
       const num = String(current.admissions.length + 1).padStart(3, "0");
       const created: OwnerAdmission = {
         ...data,
         id: `OADM-2026-${num}`,
-        status: data.pksSignedFile ? "Aktif" : "Menunggu PKS",
+        status: data.status ?? (data.pksSignedFile ? "Aktif" : "Menunggu PKS"),
         createdAt: new Date().toISOString(),
       };
       writeSnapshot({
