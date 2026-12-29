@@ -21,6 +21,7 @@ import {
   formatIndonesianDate,
   getPropertyLabel,
   normalizeBankName,
+  normalizeExcelDateToIso,
 } from "@/lib/types";
 import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
 import { useMasterData } from "@/lib/master-data-store";
@@ -59,15 +60,19 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
   const [kodeProperty, setKodeProperty] = useState(defaultProperty);
   const [noUnit, setNoUnit] = useState(defaultNoUnit);
   const [tanggalSurvey, setTanggalSurvey] = useState(
-    initialRecord?.tanggalSurvey || sourceSurvey?.tanggalSurvey || ""
+    normalizeExcelDateToIso(initialRecord?.tanggalSurvey) ||
+      normalizeExcelDateToIso(sourceSurvey?.tanggalSurvey) ||
+      ""
   );
   const [picSurvey, setPicSurvey] = useState(
     initialRecord?.picSurvey || sourceSurvey?.picSurvey || "MAP"
   );
 
-  const [tanggalMulaiPks, setTanggalMulaiPks] = useState(initialRecord?.tanggalMulaiPks || "");
+  const [tanggalMulaiPks, setTanggalMulaiPks] = useState(
+    normalizeExcelDateToIso(initialRecord?.tanggalMulaiPks) || ""
+  );
   const [tanggalSelesaiPks, setTanggalSelesaiPks] = useState(
-    initialRecord?.tanggalSelesaiPks || ""
+    normalizeExcelDateToIso(initialRecord?.tanggalSelesaiPks) || ""
   );
   const [masaKerjaSama, setMasaKerjaSama] = useState<string>(
     String(initialRecord?.masaKerjaSama ?? 12)

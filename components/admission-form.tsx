@@ -26,6 +26,7 @@ import {
   formatCurrencyInput,
   formatIndonesianDate,
   getPropertyLabel,
+  normalizeExcelDateToIso,
 } from "@/lib/types";
 
 interface AdmissionFormProps {
@@ -59,10 +60,14 @@ export function AdmissionForm({
   const [noId, setNoId] = useState(initialRecord?.noId ?? "");
   const [alamat, setAlamat] = useState(initialRecord?.alamat ?? "");
   const [tanggalShowUnit, setTanggalShowUnit] = useState(
-    initialRecord?.tanggalShowUnit ?? sourceShowUnit?.tanggalShowUnit ?? ""
+    normalizeExcelDateToIso(initialRecord?.tanggalShowUnit) ||
+      normalizeExcelDateToIso(sourceShowUnit?.tanggalShowUnit) ||
+      ""
   );
   const [tanggalCheckIn, setTanggalCheckIn] = useState(
-    initialRecord?.tanggalCheckIn ?? sourceShowUnit?.rencanaCheckIn ?? ""
+    normalizeExcelDateToIso(initialRecord?.tanggalCheckIn) ||
+      normalizeExcelDateToIso(sourceShowUnit?.rencanaCheckIn) ||
+      ""
   );
   const [referral, setReferral] = useState(
     initialRecord?.referral ?? sourceShowUnit?.referral ?? "Agen"
@@ -82,32 +87,34 @@ export function AdmissionForm({
       ""
   );
   const [tanggalMulaiKontrak, setTanggalMulaiKontrak] = useState(
-    initialRecord?.tanggalMulaiKontrak ?? sourceShowUnit?.rencanaCheckIn ?? ""
+    normalizeExcelDateToIso(initialRecord?.tanggalMulaiKontrak) ||
+      normalizeExcelDateToIso(sourceShowUnit?.rencanaCheckIn) ||
+      ""
   );
   const [tanggalSelesaiKontrak, setTanggalSelesaiKontrak] = useState(
-    initialRecord?.tanggalSelesaiKontrak ?? ""
+    normalizeExcelDateToIso(initialRecord?.tanggalSelesaiKontrak) || ""
   );
   const [masaSewa, setMasaSewa] = useState(initialRecord?.masaSewa ?? "3");
   const [periodePembayaran, setPeriodePembayaran] = useState(
     initialRecord?.periodePembayaran ?? "1"
   );
   const [hargaSewa, setHargaSewa] = useState(
-    initialRecord?.hargaSewa ?? sourceShowUnit?.rangeBudget ?? ""
+    formatCurrencyInput(initialRecord?.hargaSewa ?? sourceShowUnit?.rangeBudget ?? "")
   );
   const [depositSewa, setDepositSewa] = useState(
-    initialRecord?.depositSewa ?? ""
+    formatCurrencyInput(initialRecord?.depositSewa ?? "")
   );
   const [tanggalDeposit, setTanggalDeposit] = useState(
-    initialRecord?.tanggalDeposit ?? ""
+    normalizeExcelDateToIso(initialRecord?.tanggalDeposit) || ""
   );
   const [lunasDiAwal, setLunasDiAwal] = useState(
     initialRecord?.lunasDiAwal ?? false
   );
   const [depositTermin2, setDepositTermin2] = useState(
-    initialRecord?.depositTermin2 ?? ""
+    formatCurrencyInput(initialRecord?.depositTermin2 ?? "")
   );
   const [tanggalDepositTermin2, setTanggalDepositTermin2] = useState(
-    initialRecord?.tanggalDepositTermin2 ?? ""
+    normalizeExcelDateToIso(initialRecord?.tanggalDepositTermin2) || ""
   );
 
   // Document Panel States

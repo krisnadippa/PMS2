@@ -671,6 +671,57 @@ export function normalizeBankName(raw?: string): string {
   return cleaned;
 }
 
+const MONTH_MAP: Record<string, string> = {
+  jan: "01", januari: "01", january: "01",
+  feb: "02", februari: "02", february: "02",
+  mar: "03", maret: "03", march: "03",
+  apr: "04", april: "04",
+  mei: "05", may: "05",
+  jun: "06", juni: "06", june: "06",
+  jul: "07", juli: "07", july: "07",
+  agu: "08", ags: "08", agustus: "08", aug: "08", august: "08",
+  sep: "09", sept: "09", september: "09",
+  okt: "10", oktober: "10", oct: "10", october: "10",
+  nov: "11", november: "11", nop: "11",
+  des: "12", desember: "12", dec: "12", december: "12",
+};
+
+export function normalizeExcelDateToIso(raw?: string): string {
+  const s = (raw || "").replace(/\s+/g, " ").trim();
+  if (!s || s === "-" || s === "—") return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+
+  // DD/MM/YYYY or DD-MM-YYYY
+  const dmyNum = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+  if (dmyNum) {
+    const dd = dmyNum[1].padStart(2, "0");
+    const mm = dmyNum[2].padStart(2, "0");
+    const yyyy = dmyNum[3].length === 2 ? `20${dmyNum[3]}` : dmyNum[3];
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  // "25 Jan 2025" or "2 Oct 2026"
+  const dmyText = s.match(/^(\d{1,2})[\s\-\/]+([a-zA-Z]+)[\s\-\/,]+(\d{2,4})$/);
+  if (dmyText) {
+    const dd = dmyText[1].padStart(2, "0");
+    const mm = MONTH_MAP[dmyText[2].toLowerCase()];
+    const yyyy = dmyText[3].length === 2 ? `20${dmyText[3]}` : dmyText[3];
+    if (mm) return `${yyyy}-${mm}-${dd}`;
+  }
+
+  // Excel serial number (e.g. 45682)
+  if (/^\d{5}$/.test(s)) {
+    const serial = Number(s);
+    const utcDays = serial - 25569;
+    const d = new Date(utcDays * 86400 * 1000);
+    if (!Number.isNaN(d.getTime())) {
+      return d.toISOString().slice(0, 10);
+    }
+  }
+
+  return "";
+}
+
 const ACTIVE_FHL_STORAGE_KEYS = new Set([
   "fhl_additional_requests_clean_v3",
   "fhl_tenant_admissions_clean_v3",
