@@ -187,25 +187,34 @@ export default function MasterUnitPage() {
           <table className="w-full text-left text-xs">
             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
               <tr>
-                <th className="px-4 py-3">Unit &amp; Property</th>
-                <th className="px-4 py-3">Tipe &amp; Luas</th>
-                <th className="px-4 py-3">Lantai</th>
-                <th className="px-4 py-3">Harga Sewa / Bln</th>
-                <th className="px-4 py-3">Owner Unit</th>
-                <th className="px-4 py-3">Tenant Aktif</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Aksi</th>
+                <th className="px-3 py-3">No.</th>
+                <th className="px-3 py-3">Unit ID</th>
+                <th className="px-3 py-3">Apartemen</th>
+                <th className="px-3 py-3">Alamat</th>
+                <th className="px-3 py-3">Tower</th>
+                <th className="px-3 py-3">Blok</th>
+                <th className="px-3 py-3">Lantai</th>
+                <th className="px-3 py-3">Nomor</th>
+                <th className="px-3 py-3">Tipe</th>
+                <th className="px-3 py-3">Luas (m²)</th>
+                <th className="px-3 py-3">IPL</th>
+                <th className="px-3 py-3">Kondisi Unit</th>
+                <th className="px-3 py-3">Status Unit</th>
+                <th className="px-3 py-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-sm text-slate-500">
+                  <td colSpan={14} className="px-4 py-12 text-center text-sm text-slate-500">
                     Tidak ada data unit yang sesuai.
                   </td>
                 </tr>
               ) : (
-                filtered.map((item) => {
+                filtered.map((item, idx) => {
+                  const matchedProp = properties.find(
+                    (p) => p.code === item.kodeProperty
+                  );
                   const matchedOwner = ownerAdmissions.find(
                     (o) =>
                       o.kodeProperty === item.kodeProperty && o.noUnit === item.unitNo
@@ -217,53 +226,60 @@ export default function MasterUnitPage() {
                       t.status !== "Selesai"
                   );
 
+                  const apartemenLabel = item.apartemen || matchedProp?.name || item.kodeProperty;
+                  const alamatLabel = item.alamat || matchedProp?.address || "-";
+                  const iplNominal =
+                    item.ipl && item.ipl > 0
+                      ? item.ipl
+                      : matchedProp?.iplDefault && item.luasSqm > 0
+                        ? matchedProp.iplDefault * item.luasSqm
+                        : 0;
                   const ownerLabel = matchedOwner?.namaPemilik || item.ownerName;
 
                   return (
                     <tr key={item.id} className="hover:bg-slate-50/70">
-                      <td className="px-4 py-3.5">
-                        <span className="inline-flex rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
+                      <td className="px-3 py-3 font-medium text-slate-500">{idx + 1}</td>
+                      <td className="whitespace-nowrap px-3 py-3 font-mono text-[11px] font-semibold text-slate-800">
+                        {item.unitId || item.id}
+                      </td>
+                      <td className="px-3 py-3">
+                        <div className="font-semibold text-slate-900">{apartemenLabel}</div>
+                        <div className="text-[11px] text-slate-500">
                           {item.kodeProperty}
-                        </span>
-                        <div className="mt-1 font-semibold text-slate-900">{item.unitNo}</div>
+                          {ownerLabel ? ` • Owner: ${ownerLabel}` : ""}
+                          {matchedTenant ? ` • Tenant: ${matchedTenant.nama}` : ""}
+                        </div>
                       </td>
-                      <td className="px-4 py-3.5">
-                        <div className="font-medium text-slate-800">{item.type}</div>
-                        <div className="text-[11px] text-slate-500">{item.luasSqm} mÂ²</div>
+                      <td className="max-w-[200px] px-3 py-3 text-slate-600">
+                        <div className="line-clamp-2">{alamatLabel}</div>
                       </td>
-                      <td className="px-4 py-3.5 text-slate-700">{item.floor}</td>
-                      <td className="px-4 py-3.5 font-semibold text-slate-900">
-                        Rp {item.hargaSewaStandar.toLocaleString("id-ID")}
+                      <td className="whitespace-nowrap px-3 py-3 text-slate-700">
+                        {item.tower || "-"}
                       </td>
-                      <td className="px-4 py-3.5">
-                        {ownerLabel ? (
-                          <div>
-                            <div className="font-medium text-slate-800">
-                              {ownerLabel}
-                            </div>
-                            <div className="text-[11px] text-slate-500">
-                              {matchedOwner?.status || "Terhubung"}
-                            </div>
-                          </div>
-                        ) : (
-                          <span className="text-[11px] text-amber-600 font-medium">Belum terhubung</span>
-                        )}
+                      <td className="whitespace-nowrap px-3 py-3 text-slate-700">
+                        {item.blok || "-"}
                       </td>
-                      <td className="px-4 py-3.5">
-                        {matchedTenant ? (
-                          <div>
-                            <div className="font-medium text-slate-800">
-                              {matchedTenant.nama}
-                            </div>
-                            <div className="text-[11px] text-slate-500">
-                              {matchedTenant.status}
-                            </div>
-                          </div>
-                        ) : (
-                          <span className="text-[11px] text-slate-400">Kosong</span>
-                        )}
+                      <td className="whitespace-nowrap px-3 py-3 text-slate-700">
+                        {item.floor || "-"}
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td className="whitespace-nowrap px-3 py-3 font-semibold text-slate-900">
+                        {item.unitNo}
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-3 font-medium text-slate-800">
+                        {item.type}
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-3 text-slate-700">
+                        {item.luasSqm} m²
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-3 font-semibold text-slate-900">
+                        Rp {iplNominal.toLocaleString("id-ID")}
+                      </td>
+                      <td className="max-w-[160px] px-3 py-3 text-slate-700">
+                        <div className="line-clamp-2">
+                          {item.kondisiUnit || item.catatan || "-"}
+                        </div>
+                      </td>
+                      <td className="px-3 py-3">
                         <select
                           value={item.status}
                           onChange={(e) =>
@@ -278,7 +294,7 @@ export default function MasterUnitPage() {
                           <option value="Maintenance">Maintenance</option>
                         </select>
                       </td>
-                      <td className="px-4 py-3.5 text-right">
+                      <td className="px-3 py-3 text-right">
                         <div className="inline-flex items-center gap-1.5">
                           <Link
                             href={`/master-data/unit/edit?id=${item.id}`}
@@ -326,15 +342,29 @@ export default function MasterUnitPage() {
         onImport={(rows) => {
           let count = 0;
           rows.forEach((r) => {
-            const kodeProp = (r.kodeProperty || "").trim().toUpperCase();
             const uNo = (r.unitNo || "").trim();
-            if (!kodeProp || !uNo) return;
+            const apartemen = (r.apartemen || "").trim();
+            const explicitCode = (r.kodeProperty || "").trim().toUpperCase();
+            if (!uNo && !apartemen) return;
+
+            const matchedProp = properties.find(
+              (p) =>
+                (explicitCode && p.code.toUpperCase() === explicitCode) ||
+                (apartemen &&
+                  (p.name.toLowerCase().includes(apartemen.toLowerCase()) ||
+                    apartemen.toLowerCase().includes(p.name.toLowerCase()) ||
+                    p.code.toLowerCase() === apartemen.toLowerCase()))
+            );
+            const kodeProp = explicitCode || matchedProp?.code || "FHL-01";
+            const finalUnitNo = uNo || (r.unitId || "").trim() || "-";
+
             const rawStatus = (r.status || "").toLowerCase();
-            const st: MasterUnitStatus = rawStatus.includes("isi") || rawStatus.includes("sewa")
-              ? "Terisi"
-              : rawStatus.includes("maint") || rawStatus.includes("perbaik")
-                ? "Maintenance"
-                : "Tersedia";
+            const st: MasterUnitStatus =
+              rawStatus.includes("isi") || rawStatus.includes("sewa") || rawStatus.includes("occupied")
+                ? "Terisi"
+                : rawStatus.includes("maint") || rawStatus.includes("perbaik") || rawStatus.includes("rusak")
+                  ? "Maintenance"
+                  : "Tersedia";
             const ownerName = (r.ownerName || "").trim();
             const matchedOwner = ownerName
               ? ownerAdmissions.find(
@@ -342,15 +372,22 @@ export default function MasterUnitPage() {
                 )
               : undefined;
             addUnit({
+              unitId: (r.unitId || "").trim() || undefined,
               kodeProperty: kodeProp,
-              unitNo: uNo,
+              apartemen: apartemen || matchedProp?.name || undefined,
+              alamat: (r.alamat || "").trim() || matchedProp?.address || undefined,
+              tower: (r.tower || "").trim() || undefined,
+              blok: (r.blok || "").trim() || undefined,
+              unitNo: finalUnitNo,
               type: (r.type || "Studio").trim(),
               floor: (r.floor || "-").trim(),
-              luasSqm: Number((r.luasSqm || "").replace(/[^\d.]/g, "")) || 24,
+              luasSqm: Number((r.luasSqm || "").replace(/[^\d.]/g, "")) || 0,
+              ipl: Number((r.ipl || "").replace(/[^\d]/g, "")) || 0,
+              kondisiUnit: (r.kondisiUnit || "").trim() || undefined,
               hargaSewaStandar:
                 Number((r.hargaSewaStandar || "").replace(/[^\d]/g, "")) || 0,
               status: st,
-              catatan: (r.catatan || "").trim(),
+              catatan: (r.kondisiUnit || r.catatan || "").trim(),
               ownerName: ownerName || undefined,
               ownerAdmissionId: matchedOwner?.id,
             });
@@ -365,24 +402,35 @@ export default function MasterUnitPage() {
 
 const UNIT_IMPORT_FIELDS: ImportFieldDef[] = [
   {
-    key: "kodeProperty",
-    label: "Kode Property",
-    required: true,
-    synonyms: ["kode property", "kode properti", "property", "properti", "kode"],
-    example: "FHL-01",
+    key: "unitId",
+    label: "Unit ID",
+    synonyms: ["unit id", "id unit", "unit_id", "kode unit", "id"],
+    example: "UNT-001",
   },
   {
-    key: "unitNo",
-    label: "Nomor Unit",
+    key: "apartemen",
+    label: "Apartemen",
     required: true,
-    synonyms: ["no unit", "nomor unit", "unit", "unit no", "nomor property", "kode unit"],
-    example: "FHL01 - 105",
+    synonyms: ["apartemen", "apartment", "nama apartemen", "nama property", "properti", "property"],
+    example: "FamilHaus Sudirman",
   },
   {
-    key: "type",
-    label: "Tipe Unit",
-    synonyms: ["tipe", "type", "tipe unit", "jenis unit"],
-    example: "1 BR",
+    key: "alamat",
+    label: "Alamat",
+    synonyms: ["alamat", "address", "lokasi", "alamat lengkap"],
+    example: "Jl. Jend. Sudirman Kav. 45",
+  },
+  {
+    key: "tower",
+    label: "Tower",
+    synonyms: ["tower", "gedung", "wing"],
+    example: "Tower A",
+  },
+  {
+    key: "blok",
+    label: "Blok",
+    synonyms: ["blok", "block", "cluster"],
+    example: "Blok A",
   },
   {
     key: "floor",
@@ -391,33 +439,58 @@ const UNIT_IMPORT_FIELDS: ImportFieldDef[] = [
     example: "10",
   },
   {
+    key: "unitNo",
+    label: "Nomor",
+    required: true,
+    synonyms: ["nomor", "no", "no unit", "nomor unit", "unit no", "nomor property"],
+    example: "FHL01 - 105",
+  },
+  {
+    key: "type",
+    label: "Tipe",
+    synonyms: ["tipe", "type", "tipe unit", "jenis unit"],
+    example: "1 BR",
+  },
+  {
     key: "luasSqm",
     label: "Luas (m2)",
-    synonyms: ["luas", "luas m2", "sqm", "ukuran", "luas unit"],
+    synonyms: ["luas (m2)", "luas", "luas m2", "sqm", "ukuran", "luas unit"],
     example: "32",
   },
   {
-    key: "hargaSewaStandar",
-    label: "Harga Sewa Standar (Rp)",
-    synonyms: ["harga", "harga sewa", "sewa", "tarif", "harga standar"],
-    example: "4500000",
+    key: "ipl",
+    label: "IPL (Rp)",
+    synonyms: ["ipl", "biaya ipl", "iuran", "service charge"],
+    example: "576000",
   },
   {
-    key: "ownerName",
-    label: "Nama Owner",
-    synonyms: ["owner", "nama owner", "pemilik", "nama pemilik"],
-    example: "Budi Santoso",
+    key: "kondisiUnit",
+    label: "Kondisi Unit",
+    synonyms: ["kondisi unit", "kondisi", "furnish", "kelengkapan", "catatan"],
+    example: "Fully Furnished (Baik)",
   },
   {
     key: "status",
-    label: "Status (Tersedia / Terisi / Maintenance)",
-    synonyms: ["status", "kondisi"],
+    label: "Status Unit",
+    synonyms: ["status unit", "status", "ketersediaan"],
     example: "Tersedia",
   },
   {
-    key: "catatan",
-    label: "Catatan",
-    synonyms: ["catatan", "note", "notes", "keterangan"],
-    example: "Full furnished",
+    key: "kodeProperty",
+    label: "Kode Property (Opsional)",
+    synonyms: ["kode property", "kode properti", "kode"],
+    example: "FHL-01",
+  },
+  {
+    key: "hargaSewaStandar",
+    label: "Harga Sewa / Bln (Opsional)",
+    synonyms: ["harga", "harga sewa", "sewa", "tarif"],
+    example: "4800000",
+  },
+  {
+    key: "ownerName",
+    label: "Nama Owner (Opsional)",
+    synonyms: ["owner", "nama owner", "pemilik", "nama pemilik"],
+    example: "Hendra Kusuma",
   },
 ];

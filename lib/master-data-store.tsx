@@ -62,11 +62,18 @@ function buildInitialState(): MasterDataState {
   const units: MasterUnit[] = [
     {
       id: "MUNIT-001",
+      unitId: "UNT-001",
       kodeProperty: "FHL-01",
+      apartemen: "FamilHaus Sudirman",
+      alamat: "Jl. Jend. Sudirman Kav. 45, Jakarta Selatan",
+      tower: "Tower A",
+      blok: "Blok A",
       unitNo: "FHL01 - 101",
       type: "Studio",
       floor: "Lt. 1",
       luasSqm: 28,
+      ipl: 504000,
+      kondisiUnit: "Fully Furnished (Baik)",
       hargaSewaStandar: 4800000,
       status: "Terisi",
       catatan: "Fully Furnished, AC, Water Heater, Kitchen Set",
@@ -76,11 +83,18 @@ function buildInitialState(): MasterDataState {
     },
     {
       id: "MUNIT-002",
+      unitId: "UNT-002",
       kodeProperty: "FHL-02",
+      apartemen: "FamilHaus Kemang",
+      alamat: "Jl. Kemang Raya No. 18, Jakarta Selatan",
+      tower: "Tower B",
+      blok: "Blok A",
       unitNo: "FHL02 - A01",
       type: "1 BR",
       floor: "Lt. 1",
       luasSqm: 38,
+      ipl: 684000,
+      kondisiUnit: "Fully Furnished (Baik)",
       hargaSewaStandar: 5800000,
       status: "Terisi",
       catatan: "Fully Furnished, Balkon, Smart TV",
@@ -90,11 +104,18 @@ function buildInitialState(): MasterDataState {
     },
     {
       id: "MUNIT-003",
+      unitId: "UNT-003",
       kodeProperty: "FHL-03",
+      apartemen: "FamilHaus Menteng",
+      alamat: "Jl. HOS. Cokroaminoto No. 88, Jakarta Pusat",
+      tower: "Tower North",
+      blok: "Blok B",
       unitNo: "FHL03 - 02B",
       type: "2 BR",
       floor: "Lt. 2",
       luasSqm: 56,
+      ipl: 1008000,
+      kondisiUnit: "Fully Furnished (Siap Huni)",
       hargaSewaStandar: 8500000,
       status: "Tersedia",
       catatan: "Fully Furnished, 2 Kamar Mandi, Kitchen Set",
@@ -249,9 +270,11 @@ export function MasterDataProvider({ children }: { children: React.ReactNode }) 
   const addUnit = useCallback((data: Omit<MasterUnit, "id" | "createdAt">) => {
     const current = readStorage();
     const nextNum = current.units.length + 1;
+    const padded = String(nextNum).padStart(3, "0");
     const item: MasterUnit = {
       ...data,
-      id: `MUNIT-${String(nextNum).padStart(3, "0")}-${Date.now().toString().slice(-3)}`,
+      unitId: data.unitId?.trim() || `UNT-${padded}`,
+      id: `MUNIT-${padded}-${Date.now().toString().slice(-3)}`,
       createdAt: new Date().toISOString(),
     };
     writeStorage({ ...current, units: [item, ...current.units] });

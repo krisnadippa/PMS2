@@ -381,11 +381,18 @@ export interface MasterPic {
 
 export interface MasterUnit {
   id: string;
+  unitId?: string;
   kodeProperty: string;
+  apartemen?: string;
+  alamat?: string;
+  tower?: string;
+  blok?: string;
   unitNo: string;
   type: string;
   floor: string;
   luasSqm: number;
+  ipl?: number;
+  kondisiUnit?: string;
   hargaSewaStandar: number;
   status: MasterUnitStatus;
   catatan: string;

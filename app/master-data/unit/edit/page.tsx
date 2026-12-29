@@ -22,10 +22,19 @@ function EditUnitForm({ unit }: { unit: MasterUnit }) {
   const { updateUnit } = useMasterData();
   const { admissions, addOwnerAdmission } = useOwnerShowUnits();
 
+  const [unitId, setUnitId] = useState(unit.unitId || "");
+  const [apartemen, setApartemen] = useState(unit.apartemen || "");
+  const [alamat, setAlamat] = useState(unit.alamat || "");
+  const [tower, setTower] = useState(unit.tower || "");
+  const [blok, setBlok] = useState(unit.blok || "");
   const [unitNo, setUnitNo] = useState(unit.unitNo);
   const [type, setType] = useState(unit.type);
   const [floor, setFloor] = useState(unit.floor);
   const [luasSqm, setLuasSqm] = useState(String(unit.luasSqm || ""));
+  const [ipl, setIpl] = useState(
+    unit.ipl ? formatCurrencyInput(String(unit.ipl)) : ""
+  );
+  const [kondisiUnit, setKondisiUnit] = useState(unit.kondisiUnit || "");
   const [harga, setHarga] = useState(
     unit.hargaSewaStandar ? formatCurrencyInput(String(unit.hargaSewaStandar)) : ""
   );
@@ -34,7 +43,6 @@ function EditUnitForm({ unit }: { unit: MasterUnit }) {
 
   const [ownerAdmissionId, setOwnerAdmissionId] = useState(unit.ownerAdmissionId || "");
   const [ownerName, setOwnerName] = useState(unit.ownerName || "");
-  const [error, setError] = useState("");
 
   const selectedOwner = admissions.find((a) => a.id === ownerAdmissionId);
 
@@ -96,10 +104,17 @@ function EditUnitForm({ unit }: { unit: MasterUnit }) {
       if (!okSave) return;
     }
     updateUnit(unit.id, {
+      unitId: unitId.trim() || undefined,
+      apartemen: apartemen.trim() || undefined,
+      alamat: alamat.trim() || undefined,
+      tower: tower.trim() || undefined,
+      blok: blok.trim() || undefined,
       unitNo: unitNo.trim(),
       type,
       floor: floor.trim() || "-",
       luasSqm: Number(luasSqm) || 0,
+      ipl: Number(ipl.replace(/\D/g, "")) || 0,
+      kondisiUnit: kondisiUnit.trim() || undefined,
       hargaSewaStandar: Number(harga.replace(/\D/g, "")) || 0,
       status,
       catatan: catatan.trim(),
@@ -139,12 +154,6 @@ function EditUnitForm({ unit }: { unit: MasterUnit }) {
         </button>
       </div>
 
-      {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
-          {error}
-        </div>
-      )}
-
       {/* Data Unit */}
       <div className="rounded-xl border border-slate-200 bg-white p-6">
         <h2 className="mb-5 border-b border-slate-100 pb-3 text-base font-bold text-slate-900">
@@ -152,12 +161,72 @@ function EditUnitForm({ unit }: { unit: MasterUnit }) {
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           <div>
-            <label className={labelCls}>Property</label>
+            <label className={labelCls}>Unit ID</label>
+            <input
+              type="text"
+              value={unitId}
+              onChange={(e) => setUnitId(e.target.value)}
+              placeholder="UNT-001"
+              className={inputCls}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Kode Property</label>
             <input
               type="text"
               value={getPropertyLabel(unit.kodeProperty)}
               disabled
               className={`${inputCls} bg-slate-50 text-slate-500`}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Apartemen</label>
+            <input
+              type="text"
+              value={apartemen}
+              onChange={(e) => setApartemen(e.target.value)}
+              placeholder="Nama Apartemen"
+              className={inputCls}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Alamat</label>
+            <input
+              type="text"
+              value={alamat}
+              onChange={(e) => setAlamat(e.target.value)}
+              placeholder="Alamat apartemen"
+              className={inputCls}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Tower</label>
+            <input
+              type="text"
+              value={tower}
+              onChange={(e) => setTower(e.target.value)}
+              placeholder="Tower A"
+              className={inputCls}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Blok</label>
+            <input
+              type="text"
+              value={blok}
+              onChange={(e) => setBlok(e.target.value)}
+              placeholder="Blok A"
+              className={inputCls}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>Lantai</label>
+            <input
+              type="text"
+              value={floor}
+              onChange={(e) => setFloor(e.target.value)}
+              placeholder="Lt. 5"
+              className={inputCls}
             />
           </div>
           <div>
@@ -183,21 +252,36 @@ function EditUnitForm({ unit }: { unit: MasterUnit }) {
             </select>
           </div>
           <div>
-            <label className={labelCls}>Lantai</label>
-            <input
-              type="text"
-              value={floor}
-              onChange={(e) => setFloor(e.target.value)}
-              placeholder="Lt. 5"
-              className={inputCls}
-            />
-          </div>
-          <div>
             <label className={labelCls}>Luas (m²)</label>
             <input
               type="number"
               value={luasSqm}
               onChange={(e) => setLuasSqm(e.target.value)}
+              className={inputCls}
+            />
+          </div>
+          <div>
+            <label className={labelCls}>IPL (Rp)</label>
+            <div className="flex h-10 overflow-hidden rounded-lg border border-slate-200">
+              <span className="flex items-center border-r border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-600">
+                Rp
+              </span>
+              <input
+                type="text"
+                value={ipl}
+                onChange={(e) => setIpl(formatCurrencyInput(e.target.value))}
+                placeholder="0"
+                className="w-full px-3 text-sm text-slate-800 outline-none"
+              />
+            </div>
+          </div>
+          <div>
+            <label className={labelCls}>Kondisi Unit</label>
+            <input
+              type="text"
+              value={kondisiUnit}
+              onChange={(e) => setKondisiUnit(e.target.value)}
+              placeholder="Fully Furnished (Baik)"
               className={inputCls}
             />
           </div>
