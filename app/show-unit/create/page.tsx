@@ -8,7 +8,6 @@ import { useShowUnits } from "@/lib/show-unit-store";
 import { useMasterData } from "@/lib/master-data-store";
 import { Time24hInput } from "@/components/time-24h-input";
 import {
-  PIC_OPTIONS,
   REFERRAL_OPTIONS,
   UNIT_TYPE_OPTIONS,
   formatCurrencyInput,
@@ -29,8 +28,9 @@ interface FormErrors {
 export default function CreateShowUnitPage() {
   const router = useRouter();
   const { addRequest } = useShowUnits();
-  const { properties } = useMasterData();
+  const { properties, pics } = useMasterData();
   const activeProperties = properties.filter((p) => p.status === "Aktif");
+  const activePics = pics.filter((p) => p.status === "Aktif");
 
   const [nama, setNama] = useState("");
   const [noWhatsapp, setNoWhatsapp] = useState("");
@@ -382,8 +382,8 @@ export default function CreateShowUnitPage() {
                   className={`${inputBase} ${errors.kodePic ? inputError : ""}`}
                 >
                   <option value="">Pilih Nama PIC FHL</option>
-                  {PIC_OPTIONS.map((pic) => (
-                    <option key={pic.code} value={pic.code}>
+                  {activePics.map((pic) => (
+                    <option key={pic.id} value={pic.code}>
                       {pic.code} — {pic.name}
                     </option>
                   ))}

@@ -17,7 +17,6 @@ import { useMasterData } from "@/lib/master-data-store";
 import { Time24hInput } from "@/components/time-24h-input";
 import {
   DoneShowUnitEntry,
-  PIC_OPTIONS,
   REFERRAL_OPTIONS,
   ShowUnitRequest,
   UNIT_TYPE_OPTIONS,
@@ -44,8 +43,9 @@ function formatWaHref(phone: string): string {
 function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
   const router = useRouter();
   const { updateRequest } = useShowUnits();
-  const { properties, units } = useMasterData();
+  const { properties, units, pics } = useMasterData();
   const activeProperties = properties.filter((p) => p.status === "Aktif");
+  const activePics = pics.filter((p) => p.status === "Aktif");
 
   // Left form states (initialized from record)
   const [nama, setNama] = useState(record.nama);
@@ -417,8 +417,8 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
               className={inputBase}
             >
               <option value="">Pilih Nama PIC FHL</option>
-              {PIC_OPTIONS.map((pic) => (
-                <option key={pic.code} value={pic.code}>
+              {activePics.map((pic) => (
+                <option key={pic.id} value={pic.code}>
                   {pic.code} — {pic.name}
                 </option>
               ))}
