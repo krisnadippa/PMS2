@@ -12,16 +12,15 @@ import {
   Plus,
   Search,
   Wallet,
-  X,
 } from "lucide-react";
 import { ExcelImportModal, ImportFieldDef } from "@/components/excel-import-modal";
+import { SyncMasterButton } from "@/components/sync-master-button";
+import { extractCanonicalUnitKey, syncAllMasterStores } from "@/lib/master-sync";
 import { useMasterData } from "@/lib/master-data-store";
 import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
 import {
-  OwnerAdmission,
   OwnerAdmissionStatus,
   formatIndonesianDate,
-  getPropertyLabel,
 } from "@/lib/types";
 
 const STATUS_BADGE: Record<OwnerAdmissionStatus, string> = {
@@ -39,7 +38,6 @@ export default function MasterKontrakOwnerPage() {
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"Semua" | OwnerAdmissionStatus>("Semua");
-  const [selected, setSelected] = useState<OwnerAdmission | null>(null);
   const [importOpen, setImportOpen] = useState(false);
 
   const q = search.trim().toLowerCase();
@@ -72,6 +70,7 @@ export default function MasterKontrakOwnerPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <SyncMasterButton />
           <button
             type="button"
             onClick={() => setImportOpen(true)}
@@ -284,14 +283,13 @@ export default function MasterKontrakOwnerPage() {
                     </td>
                     <td className="px-3 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setSelected(item)}
+                        <Link
+                          href={`/master-data/owner/detail?id=${item.id}`}
                           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
                         >
                           <Eye className="h-3 w-3" />
                           Detail
-                        </button>
+                        </Link>
                         <Link
                           href={`/owner-admission/edit?id=${item.id}`}
                           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
@@ -309,110 +307,6 @@ export default function MasterKontrakOwnerPage() {
         </div>
       </div>
 
-      {/* Detail Modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
-          onClick={() => setSelected(null)}
-        >
-          <div
-            className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <h2 className="text-base font-bold text-slate-900">{selected.namaPemilik}</h2>
-                <p className="text-xs text-slate-500">
-                  {selected.unitId || selected.id} • {getPropertyLabel(selected.kodeProperty)} •{" "}
-                  {selected.noUnit}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Mulai PKS</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.tanggalMulaiPks
-                    ? formatIndonesianDate(selected.tanggalMulaiPks)
-                    : "-"}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Selesai PKS</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.tanggalSelesaiPks
-                    ? formatIndonesianDate(selected.tanggalSelesaiPks)
-                    : "-"}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Contract ID &amp; Kerjasama</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.contractId || selected.id} • {selected.jenisKerjasama || "-"}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Fee Management (% Fee)</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.feeManagement
-                    ? `Rp ${parseNum(selected.feeManagement).toLocaleString("id-ID")}`
-                    : "-"}{" "}
-                  ({selected.persenFee || "-"})
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Nilai DSP</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  Rp {parseNum(selected.dealOwner).toLocaleString("id-ID")}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">IPL &amp; SFP</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  IPL Rp {parseNum(selected.ipl).toLocaleString("id-ID")} • SFP Rp{" "}
-                  {parseNum(selected.sfp).toLocaleString("id-ID")}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Durasi &amp; Lama Kontrak</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.masaKerjaSama || "-"} Bulan ({selected.lamaKontrak || "-"})
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Status Kontrak</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.status}</div>
-              </div>
-            </div>
-
-            <div className="mt-5 flex justify-end gap-2 border-t border-slate-100 pt-4">
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="h-9 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-              >
-                Tutup
-              </button>
-              <Link
-                href={`/owner-admission/edit?id=${selected.id}`}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#EA580C] px-4 text-xs font-semibold text-white hover:bg-[#C2410C]"
-              >
-                <Edit3 className="h-3.5 w-3.5" />
-                Kelola di Owner Admission
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
       <ExcelImportModal
         open={importOpen}
         onClose={() => setImportOpen(false)}
@@ -425,6 +319,8 @@ export default function MasterKontrakOwnerPage() {
             const contractId = (r.contractId || "").trim();
             const ownerCode = (r.ownerCode || "").trim();
             const rawUnitId = (r.unitId || "").trim();
+            const unitKey =
+              extractCanonicalUnitKey(rawUnitId) || extractCanonicalUnitKey(ownerCode);
             const namaPemilik = (r.namaPemilik || "").trim();
             if (!contractId && !ownerCode && !rawUnitId && !namaPemilik) return;
 
@@ -433,12 +329,10 @@ export default function MasterKontrakOwnerPage() {
 
             const matchedUnit = units.find(
               (u) =>
-                (rawUnitId &&
-                  (u.unitId?.toLowerCase() === rawUnitId.toLowerCase() ||
-                    u.id.toLowerCase() === rawUnitId.toLowerCase())) ||
-                (ownerCode &&
-                  (u.unitId?.toLowerCase() === ownerCode.toLowerCase() ||
-                    u.id.toLowerCase() === ownerCode.toLowerCase())) ||
+                (unitKey &&
+                  (extractCanonicalUnitKey(u.unitId) === unitKey ||
+                    extractCanonicalUnitKey(u.id) === unitKey ||
+                    extractCanonicalUnitKey(u.unitNo) === unitKey)) ||
                 (rawNoUnit &&
                   u.unitNo.toLowerCase() === rawNoUnit.toLowerCase() &&
                   (!rawKodeProp || u.kodeProperty === rawKodeProp))
@@ -446,16 +340,23 @@ export default function MasterKontrakOwnerPage() {
 
             const rawStatus = (r.status || "").trim().toLowerCase();
             const parsedStatus: OwnerAdmissionStatus =
-              rawStatus.includes("aktif") || rawStatus.includes("active")
+              rawStatus.includes("aktif") ||
+              rawStatus.includes("active") ||
+              rawStatus.includes("tersewa")
                 ? "Aktif"
                 : rawStatus.includes("selesai") || rawStatus.includes("non") || rawStatus.includes("done")
                   ? "Selesai"
-                  : rawStatus.includes("draft")
-                    ? "Draft"
-                    : "Menunggu PKS";
+                  : rawStatus.includes("tidak ada kontrak")
+                    ? "Menunggu PKS"
+                    : rawStatus.includes("draft")
+                      ? "Draft"
+                      : "Menunggu PKS";
 
             const existingOwner = admissions.find(
               (o) =>
+                (unitKey &&
+                  (extractCanonicalUnitKey(o.unitId) === unitKey ||
+                    extractCanonicalUnitKey(o.ownerCode) === unitKey)) ||
                 (contractId && o.contractId?.toLowerCase() === contractId.toLowerCase()) ||
                 (ownerCode &&
                   (o.ownerCode?.toLowerCase() === ownerCode.toLowerCase() ||
@@ -552,6 +453,9 @@ export default function MasterKontrakOwnerPage() {
             }
             count++;
           });
+          if (count > 0) {
+            syncAllMasterStores();
+          }
           return count;
         }}
       />

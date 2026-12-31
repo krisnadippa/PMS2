@@ -723,15 +723,15 @@ export function normalizeExcelDateToIso(raw?: string): string {
 }
 
 const ACTIVE_FHL_STORAGE_KEYS = new Set([
-  "fhl_additional_requests_clean_v3",
-  "fhl_tenant_admissions_clean_v3",
-  "fhl_finance_tracking_clean_v3",
-  "fhl_work_orders_clean_v3",
-  "fhl_master_data_clean_v3",
-  "fhl_material_module_clean_v3",
-  "fhl_owner_finance_clean_v3",
-  "fhl_owner_show_unit_clean_v3",
-  "fhl_show_unit_requests_clean_v3",
+  "fhl_additional_requests_clean_v5",
+  "fhl_tenant_admissions_clean_v5",
+  "fhl_finance_tracking_clean_v5",
+  "fhl_work_orders_clean_v5",
+  "fhl_master_data_clean_v5",
+  "fhl_material_module_clean_v5",
+  "fhl_owner_finance_clean_v5",
+  "fhl_owner_show_unit_clean_v5",
+  "fhl_show_unit_requests_clean_v5",
 ]);
 
 let legacyPurged = false;

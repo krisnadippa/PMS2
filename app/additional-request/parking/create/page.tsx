@@ -5,11 +5,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Car, Save } from "lucide-react";
 import { useAdditionalRequests } from "@/lib/additional-store";
+import { useMasterData } from "@/lib/master-data-store";
 import { formatCurrencyInput } from "@/lib/types";
 
 export default function CreateParkingMemberPage() {
   const router = useRouter();
   const { addItem } = useAdditionalRequests();
+  const { units } = useMasterData();
 
   const [noUnit, setNoUnit] = useState("");
   const [platNomor, setPlatNomor] = useState("");
@@ -91,13 +93,19 @@ export default function CreateParkingMemberPage() {
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 No. Unit <span className="text-rose-500">*</span>
               </label>
-              <input
-                type="text"
+              <select
                 value={noUnit}
                 onChange={(e) => setNoUnit(e.target.value)}
-                placeholder="2/C12/16"
                 className={inputBase}
-              />
+              >
+                <option value="">Pilih Unit (Master Data)</option>
+                {units.map((u) => (
+                  <option key={u.id} value={u.unitId || u.unitNo}>
+                    {u.kodeProperty} • {u.unitId ? `${u.unitId} — ` : ""}
+                    {u.unitNo} ({u.type})
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>

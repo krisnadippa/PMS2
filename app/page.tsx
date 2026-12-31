@@ -69,11 +69,11 @@ export default function DashboardPage() {
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
         <Link
           href="/show-unit"
-          className="rounded-xl border border-slate-200 bg-white p-4 hover:border-[#EA580C]/50 transition-colors"
+          className="rounded-xl border border-slate-200 bg-white p-4 hover:border-[#F5B417]/70 transition-colors"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-slate-500">Show Unit Tenant</span>
-            <CalendarCheck className="w-4 h-4 text-[#EA580C]" />
+            <CalendarCheck className="w-4 h-4 text-[#D49700]" />
           </div>
           <div className="mt-2 text-2xl font-bold text-slate-900">
             {upcomingTenantShow.length}
@@ -158,14 +158,14 @@ export default function DashboardPage() {
         <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
           <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
             <div className="flex items-center gap-2">
-              <CalendarCheck className="w-4 h-4 text-[#EA580C]" />
+              <CalendarCheck className="w-4 h-4 text-[#D49700]" />
               <h2 className="text-sm font-bold text-slate-900">
                 Req Show Unit Tenant Akan Datang
               </h2>
             </div>
             <Link
               href="/show-unit"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#D49700] hover:underline"
             >
               Lihat Semua <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -192,7 +192,7 @@ export default function DashboardPage() {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="text-xs font-semibold text-[#EA580C]">
+                    <div className="text-xs font-semibold text-[#D49700]">
                       {formatIndonesianDate(item.tanggalShowUnit)}
                     </div>
                     <div className="text-[11px] text-slate-400">
@@ -216,7 +216,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/finance/invoices"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#D49700] hover:underline"
             >
               Lihat Semua <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -270,7 +270,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/owner-show-unit"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#D49700] hover:underline"
             >
               Lihat Semua <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -320,7 +320,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/maintenance"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#D49700] hover:underline"
             >
               Lihat Semua <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -370,7 +370,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/additional-request"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#D49700] hover:underline"
             >
               Lihat Semua <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -420,7 +420,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/material/stock"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#D49700] hover:underline"
             >
               Cek Gudang <ArrowRight className="w-3.5 h-3.5" />
             </Link>

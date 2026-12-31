@@ -6,10 +6,17 @@ import React, {
   useCallback,
   useSyncExternalStore,
 } from "react";
-import { FinanceInvoice, InvoiceStatus, JtpsItem, TenantAdmission } from "./types";
+import {
+  FinanceInvoice,
+  InvoiceStatus,
+  JtpsItem,
+  TenantAdmission,
+  getWibTodayIso,
+  normalizeExcelDateToIso,
+} from "./types";
 
-const STORAGE_KEY = "fhl_finance_tracking_clean_v3";
-const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_clean_v3";
+const STORAGE_KEY = "fhl_finance_tracking_clean_v5";
+const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_clean_v5";
 
 function addMonthsIso(isoDate: string, months: number): string {
   if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate;
@@ -80,19 +87,28 @@ interface FinanceContextValue {
 
 const FinanceContext = createContext<FinanceContextValue | null>(null);
 
-let cachedRaw: string | null = null;
+let cachedComboKey = "__UNINITIALIZED__";
 let cachedParsed: FinanceState = INITIAL_STATE;
 const listeners = new Set<() => void>();
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) listener();
+    if (e.key === STORAGE_KEY || e.key === ADMISSION_STORAGE_KEY) {
+      cachedComboKey = "__UNINITIALIZED__";
+      listener();
+    }
+  };
+  const onAdmissionUpdated = () => {
+    cachedComboKey = "__UNINITIALIZED__";
+    listener();
   };
   window.addEventListener("storage", onStorage);
+  window.addEventListener("fhl_admission_updated", onAdmissionUpdated);
   return () => {
     listeners.delete(listener);
     window.removeEventListener("storage", onStorage);
+    window.removeEventListener("fhl_admission_updated", onAdmissionUpdated);
   };
 }
 
@@ -175,24 +191,104 @@ function syncJtpsWithInvoices(
   return [...missingJtps, ...existing];
 }
 
+function mergeAdmissionsIntoFinance(base: FinanceState): FinanceState {
+  if (typeof window === "undefined") return base;
+  try {
+    const rawAdm = window.localStorage.getItem(ADMISSION_STORAGE_KEY);
+    if (!rawAdm) return base;
+    const admList = JSON.parse(rawAdm) as TenantAdmission[];
+    if (!Array.isArray(admList) || admList.length === 0) return base;
+
+    const today = getWibTodayIso();
+    const existingKeys = new Set(
+      base.invoices.map(
+        (inv) =>
+          `${inv.kodeProperty.toLowerCase()}__${inv.nomorProperty.toLowerCase()}__${inv.namaPenyewa.trim().toLowerCase()}`
+      )
+    );
+
+    const extraInvoices: FinanceInvoice[] = [];
+    const waMap = new Map<string, string>();
+    const periodeMap = new Map<string, string>();
+
+    admList.forEach((adm, idx) => {
+      if (adm.status !== "Aktif") return;
+      const aptKey = `${adm.kodeProperty} • ${adm.nomorProperty}`;
+      if (adm.noWhatsapp) waMap.set(aptKey, adm.noWhatsapp);
+      periodeMap.set(
+        aptKey,
+        adm.sistemBayar || `Per ${adm.periodePembayaran || "1"} Bulan`
+      );
+
+      const dedupKey = `${adm.kodeProperty.toLowerCase()}__${adm.nomorProperty.toLowerCase()}__${adm.nama.trim().toLowerCase()}`;
+      if (existingKeys.has(dedupKey)) return;
+      existingKeys.add(dedupKey);
+
+      const harga = Number(String(adm.hargaSewa || "0").replace(/[^\d]/g, "")) || 0;
+      const jtRaw =
+        normalizeExcelDateToIso(adm.tanggalSelesaiKontrak) ||
+        normalizeExcelDateToIso(adm.tanggalMulaiKontrak) ||
+        normalizeExcelDateToIso(adm.tanggalCheckIn) ||
+        today;
+
+      const diffDays = Math.round(
+        (new Date(`${jtRaw}T00:00:00`).getTime() -
+          new Date(`${today}T00:00:00`).getTime()) /
+          86400000
+      );
+
+      const invStatus: InvoiceStatus =
+        diffDays > 7 ? "Paid" : diffDays >= 0 ? "Unpaid" : "Overdue";
+
+      extraInvoices.push({
+        id: `INV-ADM-${adm.id}`,
+        nomorInvoice: `INV/FHL/${String(base.invoices.length + idx + 1).padStart(3, "0")}`,
+        kodeProperty: adm.kodeProperty,
+        nomorProperty: adm.nomorProperty,
+        namaPenyewa: adm.nama,
+        status: invStatus,
+        jatuhTempo: jtRaw,
+        jumlahTagihan: harga,
+        terbayar: invStatus === "Paid" ? harga : 0,
+        biayaSewa: harga,
+        jumlahPeriode: Number(adm.periodePembayaran) || 1,
+        extendedLease: invStatus === "Paid",
+        createdAt: adm.createdAt || new Date().toISOString(),
+      });
+    });
+
+    const allInvoices = [...base.invoices, ...extraInvoices];
+    const syncedJtps = syncJtpsWithInvoices(base.jtpsList, allInvoices).map((j) => ({
+      ...j,
+      noWhatsapp: waMap.get(j.aptUnit) || j.noWhatsapp,
+      periodeBayar: periodeMap.get(j.aptUnit) || j.periodeBayar,
+    }));
+
+    return { invoices: allInvoices, jtpsList: syncedJtps };
+  } catch {
+    return base;
+  }
+}
+
 function getSnapshot(): FinanceState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === cachedRaw) return cachedParsed;
-    cachedRaw = raw;
+    const rawAdm = window.localStorage.getItem(ADMISSION_STORAGE_KEY);
+    const comboKey = `${raw ?? ""}__ADM__${rawAdm ?? ""}`;
+    if (comboKey === cachedComboKey) return cachedParsed;
+    cachedComboKey = comboKey;
     if (raw) {
       const parsed = JSON.parse(raw) as FinanceState;
       if (parsed && Array.isArray(parsed.invoices)) {
-        cachedParsed = {
+        cachedParsed = mergeAdmissionsIntoFinance({
           invoices: parsed.invoices,
-          jtpsList: syncJtpsWithInvoices(
-            parsed.jtpsList ?? INITIAL_STATE.jtpsList,
-            parsed.invoices
-          ),
-        };
+          jtpsList: parsed.jtpsList ?? INITIAL_STATE.jtpsList,
+        });
         return cachedParsed;
       }
     }
+    cachedParsed = mergeAdmissionsIntoFinance(INITIAL_STATE);
+    return cachedParsed;
   } catch {
     // Ignore storage errors
   }
@@ -205,13 +301,15 @@ function getServerSnapshot(): FinanceState {
 
 function writeSnapshot(next: FinanceState) {
   const serialized = JSON.stringify(next);
-  cachedRaw = serialized;
-  cachedParsed = next;
+  let rawAdm = "";
   try {
+    rawAdm = window.localStorage.getItem(ADMISSION_STORAGE_KEY) ?? "";
     window.localStorage.setItem(STORAGE_KEY, serialized);
   } catch {
     // Ignore storage errors
   }
+  cachedComboKey = `${serialized}__ADM__${rawAdm}`;
+  cachedParsed = next;
   listeners.forEach((l) => l());
 }
 

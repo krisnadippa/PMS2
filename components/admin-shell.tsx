@@ -123,29 +123,29 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-white border-r border-slate-200 transition-all duration-200 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#2E2E2E] text-zinc-100 border-r border-[#3E3E3E] transition-all duration-200 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 ${
           mobileMenuOpen
             ? "translate-x-0"
             : "-translate-x-full lg:translate-x-0"
         } ${sidebarCollapsed ? "lg:w-[76px]" : "w-[250px]"}`}
       >
         {/* Brand */}
-        <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-[#3E3E3E]">
           <Link
             prefetch={false}
             href="/"
             onClick={closeMobile}
             className="flex items-center gap-3 overflow-hidden"
           >
-            <div className="w-9 h-9 shrink-0 rounded-lg bg-[#EA580C] flex items-center justify-center text-white">
+            <div className="w-9 h-9 shrink-0 rounded-lg bg-[#F5B417] flex items-center justify-center text-[#18181B]">
               <Building2 className="w-5 h-5" />
             </div>
             {!sidebarCollapsed && (
               <div className="leading-tight truncate">
-                <div className="font-bold text-[15px] text-slate-900 tracking-tight">
+                <div className="font-bold text-[15px] text-white tracking-tight">
                   FamilHaus
                 </div>
-                <div className="text-[11px] text-slate-500">Admin Panel</div>
+                <div className="text-[11px] text-zinc-400">Admin Panel</div>
               </div>
             )}
           </Link>
@@ -153,7 +153,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={closeMobile}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 lg:hidden"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 lg:hidden"
             aria-label="Tutup menu"
           >
             <X className="w-5 h-5" />
@@ -163,7 +163,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {/* Navigation */}
         <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
           {!sidebarCollapsed && (
-            <div className="px-3 pb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+            <div className="px-3 pb-2 text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
               Menu
             </div>
           )}
@@ -173,15 +173,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
             href="/"
             onClick={closeMobile}
-            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors ${
+            className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors ${
               pathname === "/"
-                ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                : "text-zinc-200 hover:bg-white/10 hover:text-white"
             }`}
           >
             <LayoutDashboard
               className={`w-[18px] h-[18px] shrink-0 ${
-                pathname === "/" ? "text-[#EA580C]" : "text-slate-400"
+                pathname === "/" ? "text-[#18181B]" : "text-zinc-300"
               }`}
             />
             {!sidebarCollapsed && <span>Dashboard</span>}
@@ -199,16 +199,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   setShowUnitOpen((prev) => !prev);
                 }
               }}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors cursor-pointer ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors cursor-pointer ${
                 isShowUnitActive
-                  ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-white/10 text-[#F5B417] font-semibold"
+                  : "text-zinc-200 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <CalendarCheck
                   className={`w-[18px] h-[18px] shrink-0 ${
-                    isShowUnitActive ? "text-[#EA580C]" : "text-slate-400"
+                    isShowUnitActive ? "text-[#F5B417]" : "text-zinc-300"
                   }`}
                 />
                 {!sidebarCollapsed && (
@@ -219,30 +219,30 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                     showUnitOpen
-                      ? "rotate-180 text-[#EA580C]"
-                      : "text-slate-400"
+                      ? "rotate-180 text-[#F5B417]"
+                      : "text-zinc-400"
                   }`}
                 />
               )}
             </button>
 
             {!sidebarCollapsed && showUnitOpen && (
-              <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
+              <div className="mt-1 ml-4 pl-3 border-l border-white/15 space-y-1">
                 <Link
             prefetch={false}
                   href="/show-unit/create"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/show-unit/create"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <PlusCircle
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/show-unit/create"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Create Show Unit</span>
@@ -252,17 +252,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/show-unit"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/show-unit"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <List
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/show-unit"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>List Show Unit</span>
@@ -272,17 +272,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/admission"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname.startsWith("/admission")
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <FileSignature
                     className={`w-4 h-4 shrink-0 ${
                       pathname.startsWith("/admission")
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Tenant Admission</span>
@@ -292,17 +292,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/show-unit/riwayat"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/show-unit/riwayat"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Clock
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/show-unit/riwayat"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Riwayat Show Unit</span>
@@ -323,16 +323,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   setOwnerShowUnitOpen((prev) => !prev);
                 }
               }}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors cursor-pointer ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors cursor-pointer ${
                 isOwnerShowUnitActive
-                  ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-white/10 text-[#F5B417] font-semibold"
+                  : "text-zinc-200 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <UserCheck
                   className={`w-[18px] h-[18px] shrink-0 ${
-                    isOwnerShowUnitActive ? "text-[#EA580C]" : "text-slate-400"
+                    isOwnerShowUnitActive ? "text-[#F5B417]" : "text-zinc-300"
                   }`}
                 />
                 {!sidebarCollapsed && (
@@ -343,30 +343,30 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                     ownerShowUnitOpen
-                      ? "rotate-180 text-[#EA580C]"
-                      : "text-slate-400"
+                      ? "rotate-180 text-[#F5B417]"
+                      : "text-zinc-400"
                   }`}
                 />
               )}
             </button>
 
             {!sidebarCollapsed && ownerShowUnitOpen && (
-              <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
+              <div className="mt-1 ml-4 pl-3 border-l border-white/15 space-y-1">
                 <Link
             prefetch={false}
                   href="/owner-show-unit/create"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/owner-show-unit/create"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <PlusCircle
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/owner-show-unit/create"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Create Show Unit</span>
@@ -376,19 +376,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/owner-show-unit"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/owner-show-unit" ||
                     pathname === "/owner-show-unit/edit"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <List
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/owner-show-unit" ||
                       pathname === "/owner-show-unit/edit"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>List Show Unit</span>
@@ -398,17 +398,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/owner-admission"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname.startsWith("/owner-admission")
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <FileSignature
                     className={`w-4 h-4 shrink-0 ${
                       pathname.startsWith("/owner-admission")
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Owner Admission</span>
@@ -418,17 +418,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/owner-show-unit/riwayat"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/owner-show-unit/riwayat"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Clock
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/owner-show-unit/riwayat"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Riwayat Show Unit</span>
@@ -449,16 +449,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   setAdditionalOpen((prev) => !prev);
                 }
               }}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors cursor-pointer ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors cursor-pointer ${
                 isAdditionalActive
-                  ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-white/10 text-[#F5B417] font-semibold"
+                  : "text-zinc-200 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <ClipboardPlus
                   className={`w-[18px] h-[18px] shrink-0 ${
-                    isAdditionalActive ? "text-[#EA580C]" : "text-slate-400"
+                    isAdditionalActive ? "text-[#F5B417]" : "text-zinc-300"
                   }`}
                 />
                 {!sidebarCollapsed && (
@@ -469,30 +469,30 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                     additionalOpen
-                      ? "rotate-180 text-[#EA580C]"
-                      : "text-slate-400"
+                      ? "rotate-180 text-[#F5B417]"
+                      : "text-zinc-400"
                   }`}
                 />
               )}
             </button>
 
             {!sidebarCollapsed && additionalOpen && (
-              <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
+              <div className="mt-1 ml-4 pl-3 border-l border-white/15 space-y-1">
                 <Link
             prefetch={false}
                   href="/additional-request/create"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/additional-request/create"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <PlusCircle
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/additional-request/create"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Create Request</span>
@@ -502,17 +502,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/additional-request/parking/create"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/additional-request/parking/create"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Car
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/additional-request/parking/create"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Member Parkir</span>
@@ -522,17 +522,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/additional-request"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/additional-request"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <List
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/additional-request"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>List Request</span>
@@ -553,16 +553,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   setMaintenanceOpen((prev) => !prev);
                 }
               }}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors cursor-pointer ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors cursor-pointer ${
                 isMaintenanceActive
-                  ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-white/10 text-[#F5B417] font-semibold"
+                  : "text-zinc-200 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <Wrench
                   className={`w-[18px] h-[18px] shrink-0 ${
-                    isMaintenanceActive ? "text-[#EA580C]" : "text-slate-400"
+                    isMaintenanceActive ? "text-[#F5B417]" : "text-zinc-300"
                   }`}
                 />
                 {!sidebarCollapsed && (
@@ -573,30 +573,30 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                     maintenanceOpen
-                      ? "rotate-180 text-[#EA580C]"
-                      : "text-slate-400"
+                      ? "rotate-180 text-[#F5B417]"
+                      : "text-zinc-400"
                   }`}
                 />
               )}
             </button>
 
             {!sidebarCollapsed && maintenanceOpen && (
-              <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
+              <div className="mt-1 ml-4 pl-3 border-l border-white/15 space-y-1">
                 <Link
             prefetch={false}
                   href="/maintenance/create"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/maintenance/create"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <PlusCircle
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/maintenance/create"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Create Work Order</span>
@@ -606,17 +606,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/maintenance"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/maintenance"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <List
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/maintenance"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>List Work Order</span>
@@ -637,16 +637,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   setMaterialOpen((prev) => !prev);
                 }
               }}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors cursor-pointer ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors cursor-pointer ${
                 isMaterialActive
-                  ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-white/10 text-[#F5B417] font-semibold"
+                  : "text-zinc-200 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <Package
                   className={`w-[18px] h-[18px] shrink-0 ${
-                    isMaterialActive ? "text-[#EA580C]" : "text-slate-400"
+                    isMaterialActive ? "text-[#F5B417]" : "text-zinc-300"
                   }`}
                 />
                 {!sidebarCollapsed && <span className="truncate">Material</span>}
@@ -655,30 +655,30 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                     materialOpen
-                      ? "rotate-180 text-[#EA580C]"
-                      : "text-slate-400"
+                      ? "rotate-180 text-[#F5B417]"
+                      : "text-zinc-400"
                   }`}
                 />
               )}
             </button>
 
             {!sidebarCollapsed && materialOpen && (
-              <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
+              <div className="mt-1 ml-4 pl-3 border-l border-white/15 space-y-1">
                 <Link
             prefetch={false}
                   href="/material/create"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/material/create"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <PlusCircle
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/material/create"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Create Transaksi</span>
@@ -688,17 +688,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/material"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/material"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <List
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/material"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>List Transaksi</span>
@@ -708,17 +708,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/material/stock"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/material/stock"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Boxes
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/material/stock"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Stok Material</span>
@@ -728,17 +728,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/material/vendor-payment"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/material/vendor-payment"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <CreditCard
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/material/vendor-payment"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Pembayaran Vendor</span>
@@ -748,17 +748,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/material/vendors"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname.startsWith("/material/vendors")
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Store
                     className={`w-4 h-4 shrink-0 ${
                       pathname.startsWith("/material/vendors")
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>List Vendor</span>
@@ -779,16 +779,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   setFinanceOpen((prev) => !prev);
                 }
               }}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors cursor-pointer ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors cursor-pointer ${
                 isFinanceActive
-                  ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-white/10 text-[#F5B417] font-semibold"
+                  : "text-zinc-200 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <Wallet
                   className={`w-[18px] h-[18px] shrink-0 ${
-                    isFinanceActive ? "text-[#EA580C]" : "text-slate-400"
+                    isFinanceActive ? "text-[#F5B417]" : "text-zinc-300"
                   }`}
                 />
                 {!sidebarCollapsed && (
@@ -799,30 +799,30 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                     financeOpen
-                      ? "rotate-180 text-[#EA580C]"
-                      : "text-slate-400"
+                      ? "rotate-180 text-[#F5B417]"
+                      : "text-zinc-400"
                   }`}
                 />
               )}
             </button>
 
             {!sidebarCollapsed && financeOpen && (
-              <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
+              <div className="mt-1 ml-4 pl-3 border-l border-white/15 space-y-1">
                 <Link
             prefetch={false}
                   href="/finance/invoices/create"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/finance/invoices/create"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <PlusCircle
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/finance/invoices/create"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Create Penagihan</span>
@@ -832,19 +832,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/finance/invoices"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/finance/invoices" ||
                     pathname === "/finance/invoices/edit"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Receipt
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/finance/invoices" ||
                       pathname === "/finance/invoices/edit"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>List Invoice</span>
@@ -854,17 +854,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/finance/jtps"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/finance/jtps"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <CalendarClock
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/finance/jtps"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>JTPS Tracking</span>
@@ -885,16 +885,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   setOwnerFinanceOpen((prev) => !prev);
                 }
               }}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors cursor-pointer ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors cursor-pointer ${
                 isOwnerFinanceActive
-                  ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-white/10 text-[#F5B417] font-semibold"
+                  : "text-zinc-200 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <Landmark
                   className={`w-[18px] h-[18px] shrink-0 ${
-                    isOwnerFinanceActive ? "text-[#EA580C]" : "text-slate-400"
+                    isOwnerFinanceActive ? "text-[#F5B417]" : "text-zinc-300"
                   }`}
                 />
                 {!sidebarCollapsed && <span className="truncate">Finance</span>}
@@ -903,30 +903,30 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                     ownerFinanceOpen
-                      ? "rotate-180 text-[#EA580C]"
-                      : "text-slate-400"
+                      ? "rotate-180 text-[#F5B417]"
+                      : "text-zinc-400"
                   }`}
                 />
               )}
             </button>
 
             {!sidebarCollapsed && ownerFinanceOpen && (
-              <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
+              <div className="mt-1 ml-4 pl-3 border-l border-white/15 space-y-1">
                 <Link
             prefetch={false}
                   href="/finance-owner/dsp"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/finance-owner/dsp"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Landmark
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/finance-owner/dsp"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>DSP</span>
@@ -936,17 +936,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/finance-owner/transfer"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/finance-owner/transfer"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Send
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/finance-owner/transfer"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Transfer Owner</span>
@@ -956,17 +956,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/finance-owner/transfer-list"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/finance-owner/transfer-list"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <List
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/finance-owner/transfer-list"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>List Transfer Owner</span>
@@ -976,17 +976,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/finance-owner/deposit"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/finance-owner/deposit"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <ShieldCheck
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/finance-owner/deposit"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Deposit</span>
@@ -1000,16 +1000,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setMasterDataOpen((prev) => !prev)}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors ${
                 isMasterDataActive
-                  ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-white/10 text-[#F5B417] font-semibold"
+                  : "text-zinc-200 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <Database
                   className={`w-[18px] h-[18px] shrink-0 ${
-                    isMasterDataActive ? "text-[#EA580C]" : "text-slate-400"
+                    isMasterDataActive ? "text-[#F5B417]" : "text-zinc-300"
                   }`}
                 />
                 {!sidebarCollapsed && <span className="truncate">Master Data</span>}
@@ -1017,29 +1017,29 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               {!sidebarCollapsed && (
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
-                    masterDataOpen ? "rotate-180 text-[#EA580C]" : "text-slate-400"
+                    masterDataOpen ? "rotate-180 text-[#F5B417]" : "text-zinc-400"
                   }`}
                 />
               )}
             </button>
 
             {!sidebarCollapsed && masterDataOpen && (
-              <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
+              <div className="mt-1 ml-4 pl-3 border-l border-white/15 space-y-1">
                 <Link
             prefetch={false}
                   href="/master-data/property"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/master-data/property"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Building2
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/master-data/property"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Data Property</span>
@@ -1049,17 +1049,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/master-data/unit"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/master-data/unit"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <DoorOpen
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/master-data/unit"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Data Unit</span>
@@ -1069,17 +1069,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/master-data/owner"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/master-data/owner"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <UserCheck
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/master-data/owner"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Data Owner</span>
@@ -1089,17 +1089,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/master-data/tenant"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/master-data/tenant"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Users
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/master-data/tenant"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Data Tenant</span>
@@ -1109,17 +1109,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/master-data/pic"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/master-data/pic"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <UserCog
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/master-data/pic"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Data PIC</span>
@@ -1129,17 +1129,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   prefetch={false}
                   href="/master-data/kontrak-tenant"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/master-data/kontrak-tenant"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <FileSignature
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/master-data/kontrak-tenant"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Kontrak Tenant</span>
@@ -1149,17 +1149,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   prefetch={false}
                   href="/master-data/kontrak-owner"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/master-data/kontrak-owner"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <FileSpreadsheet
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/master-data/kontrak-owner"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Kontrak Owner</span>
@@ -1173,16 +1173,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setReportOpen((prev) => !prev)}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium transition-colors ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors ${
                 isReportActive
-                  ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-white/10 text-[#F5B417] font-semibold"
+                  : "text-zinc-200 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <BarChart3
                   className={`w-[18px] h-[18px] shrink-0 ${
-                    isReportActive ? "text-[#EA580C]" : "text-slate-400"
+                    isReportActive ? "text-[#F5B417]" : "text-zinc-300"
                   }`}
                 />
                 {!sidebarCollapsed && <span className="truncate">Report</span>}
@@ -1190,29 +1190,29 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               {!sidebarCollapsed && (
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
-                    reportOpen ? "rotate-180 text-[#EA580C]" : "text-slate-400"
+                    reportOpen ? "rotate-180 text-[#F5B417]" : "text-zinc-400"
                   }`}
                 />
               )}
             </button>
 
             {!sidebarCollapsed && reportOpen && (
-              <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-1">
+              <div className="mt-1 ml-4 pl-3 border-l border-white/15 space-y-1">
                 <Link
             prefetch={false}
                   href="/report/revenue"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/report/revenue"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <TrendingUp
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/report/revenue"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Revenue</span>
@@ -1222,17 +1222,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/report/tiering"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/report/tiering"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Layers
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/report/tiering"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Ringkasan &amp; Tiering</span>
@@ -1242,17 +1242,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                   href="/report/cs-tr"
                   onClick={closeMobile}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
                     pathname === "/report/cs-tr"
-                      ? "bg-[#FFF7ED] text-[#EA580C] font-semibold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-[#F5B417] text-[#18181B] font-semibold"
+                      : "text-zinc-200 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <FileSpreadsheet
                     className={`w-4 h-4 shrink-0 ${
                       pathname === "/report/cs-tr"
-                        ? "text-[#EA580C]"
-                        : "text-slate-400"
+                        ? "text-[#18181B]"
+                        : "text-zinc-300"
                     }`}
                   />
                   <span>Laporan Bulanan CS TR</span>
@@ -1264,14 +1264,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         {/* Sign Out */}
-        <div className="p-3 border-t border-slate-100">
+        <div className="p-3 border-t border-[#3E3E3E]">
           <button
             type="button"
             onClick={() => {
               setSignOutNotice(true);
               setTimeout(() => setSignOutNotice(false), 3000);
             }}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium text-rose-400 hover:bg-rose-500/15 hover:text-rose-300 transition-colors cursor-pointer"
           >
             <LogOut className="w-[18px] h-[18px] shrink-0" />
             {!sidebarCollapsed && <span>Sign Out</span>}
@@ -1352,7 +1352,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                                 href="/maintenance"
                                 onClick={() => setNotifOpen(false)}
-                                className="text-[11px] font-semibold text-[#EA580C] hover:underline"
+                                className="text-[11px] font-semibold text-[#D49700] hover:underline"
                               >
                                 Lihat Semua
                               </Link>
@@ -1403,7 +1403,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                                 href="/show-unit"
                                 onClick={() => setNotifOpen(false)}
-                                className="text-[11px] font-semibold text-[#EA580C] hover:underline"
+                                className="text-[11px] font-semibold text-[#D49700] hover:underline"
                               >
                                 Lihat Semua
                               </Link>
@@ -1454,7 +1454,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                                 href="/owner-show-unit"
                                 onClick={() => setNotifOpen(false)}
-                                className="text-[11px] font-semibold text-[#EA580C] hover:underline"
+                                className="text-[11px] font-semibold text-[#D49700] hover:underline"
                               >
                                 Lihat Semua
                               </Link>
@@ -1505,7 +1505,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                                 href="/additional-request"
                                 onClick={() => setNotifOpen(false)}
-                                className="text-[11px] font-semibold text-[#EA580C] hover:underline"
+                                className="text-[11px] font-semibold text-[#D49700] hover:underline"
                               >
                                 Lihat Semua
                               </Link>
@@ -1546,7 +1546,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             prefetch={false}
                                 href="/finance/invoices"
                                 onClick={() => setNotifOpen(false)}
-                                className="text-[11px] font-semibold text-[#EA580C] hover:underline"
+                                className="text-[11px] font-semibold text-[#D49700] hover:underline"
                               >
                                 Lihat Semua
                               </Link>

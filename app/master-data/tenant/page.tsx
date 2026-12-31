@@ -11,16 +11,18 @@ import {
   Plus,
   Search,
   Users,
-  X,
 } from "lucide-react";
 import { ExcelImportModal, ImportFieldDef } from "@/components/excel-import-modal";
+import { SyncMasterButton } from "@/components/sync-master-button";
+import {
+  extractCanonicalUnitKey,
+  isBlankCell,
+  syncAllMasterStores,
+} from "@/lib/master-sync";
 import { useAdmissions } from "@/lib/admission-store";
 import { useMasterData } from "@/lib/master-data-store";
 import {
   AdmissionStatus,
-  TenantAdmission,
-  formatIndonesianDate,
-  getPropertyLabel,
   normalizeBankName,
 } from "@/lib/types";
 
@@ -36,7 +38,6 @@ export default function MasterTenantPage() {
   const { units, updateUnitStatus } = useMasterData();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"Semua" | AdmissionStatus>("Semua");
-  const [selected, setSelected] = useState<TenantAdmission | null>(null);
   const [importOpen, setImportOpen] = useState(false);
 
   const q = search.trim().toLowerCase();
@@ -68,6 +69,7 @@ export default function MasterTenantPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <SyncMasterButton />
           <button
             type="button"
             onClick={() => setImportOpen(true)}
@@ -229,14 +231,13 @@ export default function MasterTenantPage() {
                     </td>
                     <td className="px-3 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setSelected(item)}
+                        <Link
+                          href={`/master-data/tenant/detail?id=${item.id}`}
                           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
                         >
                           <Eye className="h-3 w-3" />
                           Detail
-                        </button>
+                        </Link>
                         <Link
                           href={`/admission/edit?id=${item.id}`}
                           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
@@ -254,89 +255,6 @@ export default function MasterTenantPage() {
         </div>
       </div>
 
-      {/* Detail Modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
-          onClick={() => setSelected(null)}
-        >
-          <div
-            className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <h2 className="text-base font-bold text-slate-900">{selected.nama}</h2>
-                <p className="text-xs text-slate-500">
-                  {getPropertyLabel(selected.kodeProperty)} • {selected.nomorProperty}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">{selected.idType}</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.noId || "-"}</div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">No HP / WhatsApp</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.noWhatsapp || "-"}</div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">No. Darurat</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.noDarurat || "-"}</div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Rekening Bank</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.namaBank || "-"} • {selected.noRekening || "-"}
-                </div>
-              </div>
-              <div className="col-span-2 rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Alamat</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.alamat || "-"}</div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">No. Kontrak</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.contractNumber || "-"}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Deposit Sewa</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  Rp {Number(String(selected.depositSewa || "0").replace(/\D/g, "")).toLocaleString("id-ID")}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-5 flex justify-end gap-2 border-t border-slate-100 pt-4">
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="h-9 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-              >
-                Tutup
-              </button>
-              <Link
-                href={`/admission/edit?id=${selected.id}`}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#EA580C] px-4 text-xs font-semibold text-white hover:bg-[#C2410C]"
-              >
-                <Edit3 className="h-3.5 w-3.5" />
-                Kelola di Tenant Admission
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
       <ExcelImportModal
         open={importOpen}
         onClose={() => setImportOpen(false)}
@@ -344,31 +262,22 @@ export default function MasterTenantPage() {
         templateFilename="Template_Master_Tenant.xlsx"
         fields={TENANT_IMPORT_FIELDS}
         onImport={(rows) => {
-          const isBlank = (v?: string) => {
-            const s = (v || "").trim();
-            return (
-              !s ||
-              s === "-" ||
-              s === "—" ||
-              s.toLowerCase() === "kosong" ||
-              s.toLowerCase() === "vacant" ||
-              s.toLowerCase() === "none"
-            );
-          };
-
           const creates: Parameters<typeof upsertAdmissionsBulk>[0] = [];
+          const updates: NonNullable<Parameters<typeof upsertAdmissionsBulk>[1]> = [];
+          let count = 0;
           rows.forEach((r, idx) => {
             const rawUnit = (r.nomorProperty || "").trim();
+            const unitKey = extractCanonicalUnitKey(rawUnit);
             const rawKodeProp = (r.kodeProperty || "").trim().toUpperCase();
             const matchedUnit = units.find(
               (u) =>
-                rawUnit &&
-                (u.unitId?.toLowerCase() === rawUnit.toLowerCase() ||
-                  u.id.toLowerCase() === rawUnit.toLowerCase() ||
-                  u.unitNo.toLowerCase() === rawUnit.toLowerCase())
+                unitKey &&
+                (extractCanonicalUnitKey(u.unitId) === unitKey ||
+                  extractCanonicalUnitKey(u.id) === unitKey ||
+                  extractCanonicalUnitKey(u.unitNo) === unitKey)
             );
 
-            if (isBlank(r.nama)) {
+            if (isBlankCell(r.nama)) {
               if (matchedUnit) {
                 updateUnitStatus(matchedUnit.id, "Tersedia");
               }
@@ -377,13 +286,14 @@ export default function MasterTenantPage() {
 
             const nama = (r.nama || "").trim();
             const rawStatus = (r.status || "").trim().toLowerCase();
-            const parsedStatus: AdmissionStatus =
-              rawStatus.includes("selesai") ||
-              rawStatus.includes("keluar") ||
-              rawStatus.includes("non") ||
-              rawStatus.includes("expired") ||
-              rawStatus.includes("habis") ||
-              rawStatus.includes("berakhir")
+            const isOccupied =
+              rawStatus.includes("tersewa") ||
+              rawStatus.includes("aktif") ||
+              rawStatus.includes("active") ||
+              rawStatus.includes("tidak ada kontrak");
+            const parsedStatus: AdmissionStatus = isOccupied
+              ? "Aktif"
+              : rawStatus.includes("selesai") || rawStatus.includes("keluar")
                 ? "Selesai"
                 : rawStatus.includes("draft")
                   ? "Draft"
@@ -393,41 +303,77 @@ export default function MasterTenantPage() {
                     ? "Menunggu TTD"
                     : "Aktif";
 
-            creates.push({
-              nama,
-              email: (r.email || "").trim(),
-              noWhatsapp: (r.noWhatsapp || "").trim(),
-              noDarurat: (r.noDarurat || "").trim() || undefined,
-              idType: "KTP",
-              noId: (r.noId || "").trim(),
-              alamat: (r.alamat || "").trim(),
-              noRekening: (r.noRekening || "").trim() || undefined,
-              namaBank: normalizeBankName(r.namaBank) || undefined,
-              tanggalShowUnit: (r.tanggalCheckIn || "").trim(),
-              tanggalCheckIn: (r.tanggalCheckIn || "").trim(),
-              referral: "Import Excel",
-              namaReferral: "",
-              kodePic: (r.kodePic || "MAP").trim(),
-              kodeProperty: rawKodeProp || matchedUnit?.kodeProperty || "FHL-01",
-              nomorProperty: matchedUnit?.unitNo || rawUnit || "-",
-              tanggalMulaiKontrak: (r.tanggalMulaiKontrak || r.tanggalCheckIn || "").trim(),
-              tanggalSelesaiKontrak: (r.tanggalSelesaiKontrak || "").trim(),
-              masaSewa: (r.masaSewa || "1").replace(/[^\d]/g, "") || "1",
-              periodePembayaran: (r.periodePembayaran || "1").replace(/[^\d]/g, "") || "1",
-              hargaSewa:
-                (r.hargaSewa || "").replace(/[^\d]/g, "") ||
-                String(matchedUnit?.hargaSewaStandar || 0),
-              depositSewa: (r.depositSewa || "0").replace(/[^\d]/g, "") || "0",
-              tanggalDeposit: (r.tanggalCheckIn || "").trim(),
-              lunasDiAwal: true,
-              depositTermin2: "0",
-              tanggalDepositTermin2: "",
-              contractNumber: `FHL/IMP/${String(admissions.length + idx + 1).padStart(3, "0")}`,
-              ktpPhoto: null,
-              unitPhotos: [null, null, null],
-              signedContractFile: null,
-              status: parsedStatus,
-            });
+            const existingTenant = admissions.find(
+              (t) =>
+                (unitKey &&
+                  (extractCanonicalUnitKey(t.unitId) === unitKey ||
+                    extractCanonicalUnitKey(t.tenantId) === unitKey ||
+                    extractCanonicalUnitKey(t.nomorProperty) === unitKey)) ||
+                t.nama.toLowerCase() === nama.toLowerCase()
+            );
+
+            if (existingTenant) {
+              updates.push({
+                id: existingTenant.id,
+                data: {
+                  unitId:
+                    matchedUnit?.unitId ||
+                    (rawUnit ? rawUnit.replace(/^(t|o)[\-_]+/i, "") : undefined) ||
+                    existingTenant.unitId,
+                  tenantId: rawUnit || existingTenant.tenantId,
+                  email: (r.email || "").trim() || existingTenant.email,
+                  noWhatsapp: (r.noWhatsapp || "").trim() || existingTenant.noWhatsapp,
+                  noDarurat: (r.noDarurat || "").trim() || existingTenant.noDarurat,
+                  noId: (r.noId || "").trim() || existingTenant.noId,
+                  alamat: (r.alamat || "").trim() || existingTenant.alamat,
+                  noRekening: (r.noRekening || "").trim() || existingTenant.noRekening,
+                  namaBank: normalizeBankName(r.namaBank) || existingTenant.namaBank,
+                  kodeProperty: rawKodeProp || matchedUnit?.kodeProperty || existingTenant.kodeProperty,
+                  nomorProperty: matchedUnit?.unitNo || rawUnit || existingTenant.nomorProperty,
+                  status: r.status ? parsedStatus : existingTenant.status,
+                },
+              });
+            } else {
+              creates.push({
+                unitId:
+                  matchedUnit?.unitId ||
+                  (rawUnit ? rawUnit.replace(/^(t|o)[\-_]+/i, "") : undefined),
+                tenantId: rawUnit || undefined,
+                nama,
+                email: (r.email || "").trim(),
+                noWhatsapp: (r.noWhatsapp || "").trim(),
+                noDarurat: (r.noDarurat || "").trim() || undefined,
+                idType: "KTP",
+                noId: (r.noId || "").trim(),
+                alamat: (r.alamat || "").trim(),
+                noRekening: (r.noRekening || "").trim() || undefined,
+                namaBank: normalizeBankName(r.namaBank) || undefined,
+                tanggalShowUnit: (r.tanggalCheckIn || "").trim(),
+                tanggalCheckIn: (r.tanggalCheckIn || "").trim(),
+                referral: "Import Excel",
+                namaReferral: "",
+                kodePic: (r.kodePic || "MAP").trim(),
+                kodeProperty: rawKodeProp || matchedUnit?.kodeProperty || "FHL-01",
+                nomorProperty: matchedUnit?.unitNo || rawUnit || "-",
+                tanggalMulaiKontrak: (r.tanggalMulaiKontrak || r.tanggalCheckIn || "").trim(),
+                tanggalSelesaiKontrak: (r.tanggalSelesaiKontrak || "").trim(),
+                masaSewa: (r.masaSewa || "1").replace(/[^\d]/g, "") || "1",
+                periodePembayaran: (r.periodePembayaran || "1").replace(/[^\d]/g, "") || "1",
+                hargaSewa:
+                  (r.hargaSewa || "").replace(/[^\d]/g, "") ||
+                  String(matchedUnit?.hargaSewaStandar || 0),
+                depositSewa: (r.depositSewa || "0").replace(/[^\d]/g, "") || "0",
+                tanggalDeposit: (r.tanggalCheckIn || "").trim(),
+                lunasDiAwal: true,
+                depositTermin2: "0",
+                tanggalDepositTermin2: "",
+                contractNumber: `FHL/IMP/${String(admissions.length + idx + 1).padStart(3, "0")}`,
+                ktpPhoto: null,
+                unitPhotos: [null, null, null],
+                signedContractFile: null,
+                status: parsedStatus,
+              });
+            }
 
             if (matchedUnit) {
               updateUnitStatus(
@@ -435,11 +381,13 @@ export default function MasterTenantPage() {
                 parsedStatus === "Selesai" ? "Tersedia" : "Terisi"
               );
             }
+            count++;
           });
-          if (creates.length > 0) {
-            upsertAdmissionsBulk(creates);
+          if (creates.length > 0 || updates.length > 0) {
+            upsertAdmissionsBulk(creates, updates);
           }
-          return creates.length;
+          syncAllMasterStores();
+          return count;
         }}
       />
     </div>

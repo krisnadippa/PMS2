@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { ShowUnitRequest, ShowUnitStatus } from "./types";
 
-const STORAGE_KEY = "fhl_show_unit_requests_clean_v3";
+const STORAGE_KEY = "fhl_show_unit_requests_clean_v5";
 
 const INITIAL_SHOW_UNITS: ShowUnitRequest[] = [];
 

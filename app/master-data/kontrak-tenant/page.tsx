@@ -12,16 +12,19 @@ import {
   Plus,
   Search,
   Wallet,
-  X,
 } from "lucide-react";
 import { ExcelImportModal, ImportFieldDef } from "@/components/excel-import-modal";
+import { SyncMasterButton } from "@/components/sync-master-button";
+import {
+  extractCanonicalUnitKey,
+  isBlankCell,
+  syncAllMasterStores,
+} from "@/lib/master-sync";
 import { useAdmissions } from "@/lib/admission-store";
 import { useMasterData } from "@/lib/master-data-store";
 import {
   AdmissionStatus,
-  TenantAdmission,
   formatIndonesianDate,
-  getPropertyLabel,
 } from "@/lib/types";
 
 const STATUS_BADGE: Record<AdmissionStatus, string> = {
@@ -39,7 +42,6 @@ export default function MasterKontrakTenantPage() {
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"Semua" | AdmissionStatus>("Semua");
-  const [selected, setSelected] = useState<TenantAdmission | null>(null);
   const [importOpen, setImportOpen] = useState(false);
 
   const q = search.trim().toLowerCase();
@@ -71,6 +73,7 @@ export default function MasterKontrakTenantPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <SyncMasterButton />
           <button
             type="button"
             onClick={() => setImportOpen(true)}
@@ -259,14 +262,13 @@ export default function MasterKontrakTenantPage() {
                     </td>
                     <td className="px-3 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setSelected(item)}
+                        <Link
+                          href={`/master-data/tenant/detail?id=${item.id}`}
                           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
                         >
                           <Eye className="h-3 w-3" />
                           Detail
-                        </button>
+                        </Link>
                         <Link
                           href={`/admission/edit?id=${item.id}`}
                           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
@@ -284,109 +286,6 @@ export default function MasterKontrakTenantPage() {
         </div>
       </div>
 
-      {/* Detail Modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
-          onClick={() => setSelected(null)}
-        >
-          <div
-            className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <h2 className="text-base font-bold text-slate-900">
-                  {selected.contractNumber || selected.id}
-                </h2>
-                <p className="text-xs text-slate-500">
-                  {selected.nama} • {getPropertyLabel(selected.kodeProperty)} •{" "}
-                  {selected.nomorProperty}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Mulai Kontrak</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.tanggalMulaiKontrak
-                    ? formatIndonesianDate(selected.tanggalMulaiKontrak)
-                    : "-"}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Selesai Kontrak</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.tanggalSelesaiKontrak
-                    ? formatIndonesianDate(selected.tanggalSelesaiKontrak)
-                    : "-"}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Harga Sewa / Bulan</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  Rp {parseNum(selected.hargaSewa).toLocaleString("id-ID")}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Deposit Sewa</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  Rp {parseNum(selected.depositSewa).toLocaleString("id-ID")}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Sistem Bayar &amp; Durasi</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.sistemBayar || `Per ${selected.periodePembayaran || "1"} Bln`} •{" "}
-                  {selected.masaSewa || "-"} Bulan
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Lama Tinggal</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.lamaTinggal || "-"}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Status Kontrak</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.status}</div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Status Lapor Huni Baru</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.statusLaporHuniBaru || "-"}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-5 flex justify-end gap-2 border-t border-slate-100 pt-4">
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="h-9 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-              >
-                Tutup
-              </button>
-              <Link
-                href={`/admission/edit?id=${selected.id}`}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#EA580C] px-4 text-xs font-semibold text-white hover:bg-[#C2410C]"
-              >
-                <Edit3 className="h-3.5 w-3.5" />
-                Kelola di Tenant Admission
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
       <ExcelImportModal
         open={importOpen}
         onClose={() => setImportOpen(false)}
@@ -394,33 +293,22 @@ export default function MasterKontrakTenantPage() {
         templateFilename="Template_Master_Kontrak_Tenant.xlsx"
         fields={KONTRAK_TENANT_IMPORT_FIELDS}
         onImport={(rows) => {
-          const isBlank = (v?: string) => {
-            const s = (v || "").trim();
-            return (
-              !s ||
-              s === "-" ||
-              s === "—" ||
-              s.toLowerCase() === "kosong" ||
-              s.toLowerCase() === "vacant" ||
-              s.toLowerCase() === "none"
-            );
-          };
-
           const creates: Parameters<typeof upsertAdmissionsBulk>[0] = [];
           const updates: NonNullable<Parameters<typeof upsertAdmissionsBulk>[1]> = [];
           let count = 0;
           rows.forEach((r, idx) => {
             const rawUnitId = (r.unitId || "").trim();
+            const unitKey = extractCanonicalUnitKey(rawUnitId) || extractCanonicalUnitKey(r.tenantId);
             const rawKodeProp = (r.kodeProperty || "").trim().toUpperCase();
             const matchedUnit = units.find(
               (u) =>
-                rawUnitId &&
-                (u.unitId?.toLowerCase() === rawUnitId.toLowerCase() ||
-                  u.id.toLowerCase() === rawUnitId.toLowerCase() ||
-                  u.unitNo.toLowerCase() === rawUnitId.toLowerCase())
+                unitKey &&
+                (extractCanonicalUnitKey(u.unitId) === unitKey ||
+                  extractCanonicalUnitKey(u.id) === unitKey ||
+                  extractCanonicalUnitKey(u.unitNo) === unitKey)
             );
 
-            if (isBlank(r.nama)) {
+            if (isBlankCell(r.nama)) {
               if (matchedUnit) {
                 updateUnitStatus(matchedUnit.id, "Tersedia");
               }
@@ -432,13 +320,14 @@ export default function MasterKontrakTenantPage() {
             const tenantId = (r.tenantId || "").trim();
 
             const rawStatus = (r.status || "").trim().toLowerCase();
-            const parsedStatus: AdmissionStatus =
-              rawStatus.includes("selesai") ||
-              rawStatus.includes("keluar") ||
-              rawStatus.includes("non") ||
-              rawStatus.includes("expired") ||
-              rawStatus.includes("habis") ||
-              rawStatus.includes("berakhir")
+            const isOccupied =
+              rawStatus.includes("tersewa") ||
+              rawStatus.includes("aktif") ||
+              rawStatus.includes("active") ||
+              rawStatus.includes("tidak ada kontrak");
+            const parsedStatus: AdmissionStatus = isOccupied
+              ? "Aktif"
+              : rawStatus.includes("selesai") || rawStatus.includes("keluar")
                 ? "Selesai"
                 : rawStatus.includes("draft")
                   ? "Draft"
@@ -450,6 +339,10 @@ export default function MasterKontrakTenantPage() {
 
             const existingTenant = admissions.find(
               (t) =>
+                (unitKey &&
+                  (extractCanonicalUnitKey(t.unitId) === unitKey ||
+                    extractCanonicalUnitKey(t.tenantId) === unitKey ||
+                    extractCanonicalUnitKey(t.nomorProperty) === unitKey)) ||
                 (tenantId && t.tenantId?.toLowerCase() === tenantId.toLowerCase()) ||
                 (nama && t.nama.toLowerCase() === nama.toLowerCase()) ||
                 (contractNumber &&
@@ -543,6 +436,7 @@ export default function MasterKontrakTenantPage() {
           if (creates.length > 0 || updates.length > 0) {
             upsertAdmissionsBulk(creates, updates);
           }
+          syncAllMasterStores();
           return count;
         }}
       />

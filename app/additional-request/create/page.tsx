@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Save } from "lucide-react";
@@ -19,7 +19,10 @@ export default function CreateAdditionalRequestPage() {
   const { properties, units } = useMasterData();
   const activeProperties = properties.filter((p) => p.status === "Aktif");
 
-  const [kodeProperty, setKodeProperty] = useState("FHL-01");
+  const [kodeProperty, setKodeProperty] = useState("");
+  const effectiveKodeProperty = activeProperties.some((p) => p.code === kodeProperty)
+    ? kodeProperty
+    : activeProperties[0]?.code || "";
   const [noUnit, setNoUnit] = useState("");
   const [nama, setNama] = useState("");
   const [jenisRequest, setJenisRequest] =
@@ -31,9 +34,8 @@ export default function CreateAdditionalRequestPage() {
   const [keterangan, setKeterangan] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const availableUnits = useMemo(
-    () => units.filter((u) => u.kodeProperty === kodeProperty),
-    [units, kodeProperty]
+  const availableUnits = units.filter(
+    (u) => u.kodeProperty === effectiveKodeProperty
   );
 
   const handlePropertyChange = (nextProp: string) => {
@@ -53,7 +55,7 @@ export default function CreateAdditionalRequestPage() {
     setError(null);
     const created = addItem({
       category: "request",
-      kodeProperty,
+      kodeProperty: effectiveKodeProperty,
       noUnit: noUnit || "-",
       nama: nama.trim(),
       jenisRequest,
@@ -115,7 +117,7 @@ export default function CreateAdditionalRequestPage() {
                 Kode Property
               </label>
               <select
-                value={kodeProperty}
+                value={effectiveKodeProperty}
                 onChange={(e) => handlePropertyChange(e.target.value)}
                 className={inputBase}
               >
@@ -138,7 +140,8 @@ export default function CreateAdditionalRequestPage() {
               >
                 <option value="">Pilih Unit</option>
                 {availableUnits.map((u) => (
-                  <option key={u.unitNo} value={u.unitNo}>
+                  <option key={u.id} value={u.unitNo}>
+                    {u.unitId ? `${u.unitId} — ` : ""}
                     {u.unitNo} ({u.type})
                   </option>
                 ))}

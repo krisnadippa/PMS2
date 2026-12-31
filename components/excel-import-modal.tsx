@@ -95,11 +95,25 @@ export function ExcelImportModal({
       raw: false,
       defval: "",
     });
+    const rawTypedRows = XLSX.utils.sheet_to_json<Record<string, unknown>>(ws, {
+      raw: true,
+      defval: "",
+    });
     const cleanRows = rows
-      .map((r) => {
+      .map((r, rowIdx) => {
         const obj: Record<string, string> = {};
+        const rawTyped = rawTypedRows[rowIdx] || {};
         Object.entries(r).forEach(([k, v]) => {
-          obj[String(k)] = String(v ?? "").trim();
+          let str = String(v ?? "").trim();
+          const rawVal = rawTyped[k];
+          if (
+            typeof rawVal === "number" &&
+            Number.isFinite(rawVal) &&
+            /[eE]\+/.test(str)
+          ) {
+            str = rawVal.toLocaleString("fullwide", { useGrouping: false });
+          }
+          obj[String(k)] = str;
         });
         return obj;
       })

@@ -14,7 +14,7 @@ import {
   purgeLegacyFhlStorage,
 } from "./types";
 
-const STORAGE_KEY = "fhl_master_data_clean_v3";
+const STORAGE_KEY = "fhl_master_data_clean_v5";
 
 interface MasterDataState {
   properties: MasterProperty[];

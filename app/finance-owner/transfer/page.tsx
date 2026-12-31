@@ -22,10 +22,8 @@ function TransferOwnerContent() {
   const { dspList, createOwnerTransfer } = useOwnerFinance();
 
   const availableDsp = dspList.filter((d) => d.status !== "Sudah Transfer");
-  const initialDsp =
-    dspList.find((d) => d.id === prefillDspId) ?? availableDsp[0] ?? null;
 
-  const [selectedDspId, setSelectedDspId] = useState(initialDsp?.id ?? "");
+  const [selectedDspId, setSelectedDspId] = useState("");
   const [tanggalTransfer, setTanggalTransfer] = useState("2026-12-18");
   const [bankPengirim, setBankPengirim] = useState("BCA FHL Operasional");
   const [buktiTransfer, setBuktiTransfer] = useState<string | null>(null);
@@ -33,7 +31,12 @@ function TransferOwnerContent() {
   const [copiedRek, setCopiedRek] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const selectedDsp = dspList.find((d) => d.id === selectedDspId) ?? null;
+  const effectiveDspId =
+    selectedDspId ||
+    (prefillDspId && dspList.some((d) => d.id === prefillDspId)
+      ? prefillDspId
+      : availableDsp[0]?.id ?? "");
+  const selectedDsp = dspList.find((d) => d.id === effectiveDspId) ?? null;
 
   const handleCopyRekening = async (noRek: string) => {
     try {
@@ -129,7 +132,7 @@ function TransferOwnerContent() {
               Pilih Unit DSP <span className="text-rose-500">*</span>
             </label>
             <select
-              value={selectedDspId}
+              value={effectiveDspId}
               onChange={(e) => setSelectedDspId(e.target.value)}
               className={inputBase}
             >

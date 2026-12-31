@@ -75,8 +75,14 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
   const [formError, setFormError] = useState<string | null>(null);
 
   const availableUnits = useMemo(
-    () => units.filter((u) => u.kodeProperty === kodeProperty),
-    [units, kodeProperty]
+    () =>
+      units.filter(
+        (u) =>
+          u.kodeProperty === kodeProperty &&
+          (u.status === "Tersedia" ||
+            doneEntries.some((entry) => entry.unitNo === u.unitNo))
+      ),
+    [units, kodeProperty, doneEntries]
   );
 
   const handlePropertyChange = (nextProp: string) => {
@@ -562,8 +568,13 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
                             : "Pilih Property dulu"}
                         </option>
                         {availableUnits.map((u) => (
-                          <option key={u.unitNo} value={u.unitNo}>
+                          <option
+                            key={u.id}
+                            value={u.unitNo}
+                            disabled={u.status !== "Tersedia" && entry.unitNo !== u.unitNo}
+                          >
                             {u.unitNo} ({u.type})
+                            {u.status !== "Tersedia" ? ` — ${u.status}` : ""}
                           </option>
                         ))}
                       </select>

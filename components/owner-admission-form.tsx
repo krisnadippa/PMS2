@@ -44,7 +44,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
   const { pics, properties, linkOwnerUnit } = useMasterData();
   const activeProperties = properties.filter((p) => p.status === "Aktif");
   const isEdit = Boolean(initialRecord);
-  const defaultProperty = initialRecord?.kodeProperty || sourceSurvey?.kodeProperty || "FHL-01";
+  const defaultProperty = initialRecord?.kodeProperty || sourceSurvey?.kodeProperty || "";
   const defaultNoUnit = initialRecord?.noUnit || sourceSurvey?.noUnit || "";
 
   const [namaPemilik, setNamaPemilik] = useState(
@@ -58,6 +58,9 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
   const [alamat, setAlamat] = useState(initialRecord?.alamat || "");
 
   const [kodeProperty, setKodeProperty] = useState(defaultProperty);
+  const effectiveKodeProperty = activeProperties.some((p) => p.code === kodeProperty)
+    ? kodeProperty
+    : activeProperties[0]?.code || kodeProperty;
   const [noUnit, setNoUnit] = useState(defaultNoUnit);
   const [tanggalSurvey, setTanggalSurvey] = useState(
     normalizeExcelDateToIso(initialRecord?.tanggalSurvey) ||
@@ -170,7 +173,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
 
   const handlePrintPks = () => {
     const dealNumeric = Number(dealOwner.replace(/\D/g, "")) || 0;
-    const propLabel = getPropertyLabel(kodeProperty);
+    const propLabel = getPropertyLabel(effectiveKodeProperty);
     const pksNo = initialRecord
       ? `${initialRecord.id.replace("OADM-", "")}/PKS-FHL/${new Date().getFullYear()}`
       : `DRAFT/PKS-FHL/${new Date().getFullYear()}`;
@@ -292,7 +295,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
       noWhatsapp: noWhatsapp.trim(),
       noKtp: noKtp.trim(),
       alamat: alamat.trim(),
-      kodeProperty,
+      kodeProperty: effectiveKodeProperty,
       noUnit: noUnit.trim(),
       tanggalSurvey,
       picSurvey,
@@ -315,7 +318,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
     if (isEdit && initialRecord) {
       updateOwnerAdmission(initialRecord.id, payload);
       linkOwnerUnit({
-        kodeProperty,
+        kodeProperty: effectiveKodeProperty,
         unitNo: noUnit,
         type: tipeUnit,
         floor: lantai.trim(),
@@ -327,7 +330,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
     } else {
       const created = addOwnerAdmission(payload);
       linkOwnerUnit({
-        kodeProperty,
+        kodeProperty: effectiveKodeProperty,
         unitNo: noUnit,
         type: tipeUnit,
         floor: lantai.trim(),
@@ -467,7 +470,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
               Kode Property <span className="text-red-500">*</span>
             </label>
             <select
-              value={kodeProperty}
+              value={effectiveKodeProperty}
               onChange={(e) => setKodeProperty(e.target.value)}
               className={inputCls}
             >

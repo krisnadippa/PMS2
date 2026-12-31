@@ -55,10 +55,8 @@ export default function DspPage() {
 
   const totalBruto = monthScoped.reduce((s, d) => s + d.jtpsBruto, 0);
   const totalRevFhl = monthScoped.reduce((s, d) => s + d.revFhl, 0);
-  const totalPotongan = monthScoped.reduce(
-    (s, d) => s + d.ipl + d.perbaikanLainnya,
-    0
-  );
+  const totalIpl = monthScoped.reduce((s, d) => s + d.ipl, 0);
+  const totalPerbaikan = monthScoped.reduce((s, d) => s + d.perbaikanLainnya, 0);
   const totalNetOwner = monthScoped.reduce((s, d) => s + d.dspNetOwner, 0);
 
   const q = searchQuery.trim().toLowerCase();
@@ -133,7 +131,7 @@ export default function DspPage() {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
         <div className="bg-white rounded-2xl border border-slate-200 p-5">
           <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
             Total JTPS (Bruto)
@@ -154,10 +152,19 @@ export default function DspPage() {
 
         <div className="bg-white rounded-2xl border border-slate-200 p-5">
           <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-            IPL & Perbaikan
+            Total IPL
+          </div>
+          <div className="text-2xl font-bold text-slate-700 mt-2 tabular-nums">
+            {formatRp(totalIpl)}
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl border border-slate-200 p-5">
+          <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+            Perbaikan &amp; Lainnya
           </div>
           <div className="text-2xl font-bold text-rose-600 mt-2 tabular-nums">
-            {formatRp(totalPotongan)}
+            {formatRp(totalPerbaikan)}
           </div>
         </div>
 

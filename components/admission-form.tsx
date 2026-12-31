@@ -15,10 +15,10 @@ import {
 import { useAdmissions } from "@/lib/admission-store";
 import { useShowUnits } from "@/lib/show-unit-store";
 import { useMasterData } from "@/lib/master-data-store";
+import { syncAllMasterStores } from "@/lib/master-sync";
 import { usePdfPreview } from "@/components/pdf-preview-modal";
 import { buildPdfHtml, escapePdfHtml } from "@/lib/pdf-template";
 import {
-  PIC_OPTIONS,
   REFERRAL_OPTIONS,
   ShowUnitRequest,
   TenantAdmission,
@@ -41,8 +41,9 @@ export function AdmissionForm({
   const router = useRouter();
   const { addAdmission, updateAdmission } = useAdmissions();
   const { updateStatus } = useShowUnits();
-  const { properties, units } = useMasterData();
+  const { properties, units, pics } = useMasterData();
   const activeProperties = properties.filter((p) => p.status === "Aktif");
+  const activePics = pics.filter((p) => p.status === "Aktif");
   const { openPdfPreview } = usePdfPreview();
   const isEdit = Boolean(initialRecord);
 
@@ -139,8 +140,14 @@ export function AdmissionForm({
   const [enlargedPhoto, setEnlargedPhoto] = useState<string | null>(null);
 
   const availableUnits = useMemo(
-    () => units.filter((u) => u.kodeProperty === kodeProperty),
-    [units, kodeProperty]
+    () =>
+      units.filter(
+        (u) =>
+          u.kodeProperty === kodeProperty &&
+          (u.status === "Tersedia" ||
+            (isEdit && u.unitNo === initialRecord?.nomorProperty))
+      ),
+    [units, kodeProperty, isEdit, initialRecord?.nomorProperty]
   );
 
   const handlePropertyChange = (nextProp: string) => {
@@ -297,12 +304,14 @@ export function AdmissionForm({
         ...payload,
         status: signedContractFile ? "Aktif" : initialRecord.status,
       });
+      syncAllMasterStores();
       router.push(`/admission?updated=${encodeURIComponent(initialRecord.id)}`);
     } else {
       const created = addAdmission(payload);
       if (sourceShowUnit) {
         updateStatus(sourceShowUnit.id, "Deal");
       }
+      syncAllMasterStores();
       router.push(`/admission?created=${encodeURIComponent(created.id)}`);
     }
   };
@@ -530,8 +539,8 @@ export function AdmissionForm({
                 className={inputBase}
               >
                 <option value="">Pilih PIC</option>
-                {PIC_OPTIONS.map((pic) => (
-                  <option key={pic.code} value={pic.code}>
+                {activePics.map((pic) => (
+                  <option key={pic.id} value={pic.code}>
                     {pic.code} — {pic.name}
                   </option>
                 ))}

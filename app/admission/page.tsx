@@ -15,6 +15,7 @@ import {
   Phone,
 } from "lucide-react";
 import { useAdmissions } from "@/lib/admission-store";
+import { syncAllMasterStores } from "@/lib/master-sync";
 import {
   AdmissionStatus,
   formatIndonesianDate,
@@ -266,12 +267,13 @@ export default function AdmissionListPage() {
                         <select
                           aria-label={`Ubah status ${item.nama}`}
                           value={item.status}
-                          onChange={(e) =>
+                          onChange={(e) => {
                             updateAdmissionStatus(
                               item.id,
                               e.target.value as AdmissionStatus
-                            )
-                          }
+                            );
+                            syncAllMasterStores();
+                          }}
                           className="text-[11px] rounded-lg border border-slate-200 bg-white px-2 py-1 text-slate-600 focus:border-[#EA580C] focus:outline-none"
                         >
                           {(
@@ -309,6 +311,7 @@ export default function AdmissionListPage() {
                   })
                 ) {
                   deleteAdmission(item.id);
+                  syncAllMasterStores();
                 }
               }}
                           className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-rose-600 hover:bg-rose-50 hover:border-rose-200 transition-colors cursor-pointer"

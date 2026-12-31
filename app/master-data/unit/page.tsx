@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   DoorOpen,
   Edit3,
+  Eye,
   FileSpreadsheet,
   Plus,
   Search,
@@ -15,6 +16,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { ExcelImportModal, ImportFieldDef } from "@/components/excel-import-modal";
+import { SyncMasterButton } from "@/components/sync-master-button";
+import { syncAllMasterStores } from "@/lib/master-sync";
 import { useMasterData } from "@/lib/master-data-store";
 import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
 import { useAdmissions } from "@/lib/admission-store";
@@ -67,6 +70,7 @@ export default function MasterUnitPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <SyncMasterButton />
           <button
             type="button"
             onClick={() => setImportOpen(true)}
@@ -301,6 +305,13 @@ export default function MasterUnitPage() {
                       <td className="px-3 py-3 text-right">
                         <div className="inline-flex items-center gap-1.5">
                           <Link
+                            href={`/master-data/unit/detail?id=${item.id}`}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
+                          >
+                            <Eye className="h-3 w-3" />
+                            View
+                          </Link>
+                          <Link
                             href={`/master-data/unit/edit?id=${item.id}`}
                             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
                           >
@@ -458,6 +469,7 @@ export default function MasterUnitPage() {
           });
           if (newUnits.length > 0 || newProps.length > 0) {
             importUnitsBulk(newProps, newUnits);
+            syncAllMasterStores();
           }
           return newUnits.length;
         }}

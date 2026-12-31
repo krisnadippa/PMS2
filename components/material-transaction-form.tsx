@@ -54,8 +54,11 @@ export function MaterialTransactionForm({
     initialRecord?.tipeTransaksi ?? prefillTipe
   );
   const [kodeProperty, setKodeProperty] = useState(
-    initialRecord?.kodeProperty ?? "FHL-01"
+    initialRecord?.kodeProperty ?? ""
   );
+  const effectiveKodeProperty = activeProperties.some((p) => p.code === kodeProperty)
+    ? kodeProperty
+    : activeProperties[0]?.code || kodeProperty;
   const [namaVendor, setNamaVendor] = useState(
     initialRecord?.namaVendor ?? ""
   );
@@ -114,7 +117,7 @@ export function MaterialTransactionForm({
     const payload = {
       tanggal,
       tipeTransaksi,
-      kodeProperty,
+      kodeProperty: effectiveKodeProperty,
       namaVendor: namaVendor.trim(),
       namaMaterial: namaMaterial.trim(),
       satuan,
@@ -239,7 +242,7 @@ export function MaterialTransactionForm({
                 Kode Property
               </label>
               <select
-                value={kodeProperty}
+                value={effectiveKodeProperty}
                 onChange={(e) => setKodeProperty(e.target.value)}
                 className={inputBase}
               >
@@ -415,7 +418,7 @@ export function MaterialTransactionForm({
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500">Property</span>
                 <span className="font-medium text-slate-800 text-right">
-                  {getPropertyLabel(kodeProperty)}
+                  {getPropertyLabel(effectiveKodeProperty)}
                 </span>
               </div>
               <div className="flex justify-between gap-2">

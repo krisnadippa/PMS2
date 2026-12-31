@@ -41,8 +41,11 @@ export function OwnerSurveyForm({
     initialRecord?.noWhatsapp ?? ""
   );
   const [kodeProperty, setKodeProperty] = useState(
-    initialRecord?.kodeProperty ?? "FHL-01"
+    initialRecord?.kodeProperty ?? ""
   );
+  const effectiveKodeProperty = activeProperties.some((p) => p.code === kodeProperty)
+    ? kodeProperty
+    : activeProperties[0]?.code || kodeProperty;
   const [noUnit, setNoUnit] = useState(initialRecord?.noUnit ?? "");
   const [tanggalSurvey, setTanggalSurvey] = useState(
     initialRecord?.tanggalSurvey ?? ""
@@ -57,7 +60,7 @@ export function OwnerSurveyForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!namaPemilik.trim() || !kodeProperty || !noUnit) {
+    if (!namaPemilik.trim() || !effectiveKodeProperty || !noUnit) {
       await dialog.notify({
         title: "Data belum lengkap",
         message: "Nama Pemilik Unit, Kode Property, dan No. Unit wajib diisi.",
@@ -76,7 +79,7 @@ export function OwnerSurveyForm({
     const payload = {
       namaPemilik: namaPemilik.trim(),
       noWhatsapp: noWhatsapp.trim(),
-      kodeProperty,
+      kodeProperty: effectiveKodeProperty,
       noUnit,
       tanggalSurvey,
       jamSurvey,
@@ -183,7 +186,7 @@ export function OwnerSurveyForm({
                 Kode Property <span className="text-rose-500">*</span>
               </label>
               <select
-                value={kodeProperty}
+                value={effectiveKodeProperty}
                 onChange={(e) => setKodeProperty(e.target.value)}
                 className={inputBase}
               >
@@ -283,7 +286,7 @@ export function OwnerSurveyForm({
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500">Property</span>
                 <span className="font-medium text-slate-800 text-right">
-                  {getPropertyLabel(kodeProperty)}
+                  {getPropertyLabel(effectiveKodeProperty)}
                 </span>
               </div>
               <div className="flex justify-between gap-2">

@@ -12,16 +12,14 @@ import {
   Plus,
   Search,
   UserCheck,
-  X,
 } from "lucide-react";
 import { ExcelImportModal, ImportFieldDef } from "@/components/excel-import-modal";
+import { SyncMasterButton } from "@/components/sync-master-button";
+import { extractCanonicalUnitKey, syncAllMasterStores } from "@/lib/master-sync";
 import { useMasterData } from "@/lib/master-data-store";
 import { useOwnerShowUnits } from "@/lib/owner-show-unit-store";
 import {
-  OwnerAdmission,
   OwnerAdmissionStatus,
-  formatIndonesianDate,
-  getPropertyLabel,
   normalizeBankName,
 } from "@/lib/types";
 
@@ -40,7 +38,6 @@ export default function MasterOwnerPage() {
     "Semua"
   );
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [selected, setSelected] = useState<OwnerAdmission | null>(null);
   const [importOpen, setImportOpen] = useState(false);
 
   const q = search.trim().toLowerCase();
@@ -79,6 +76,7 @@ export default function MasterOwnerPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <SyncMasterButton />
           <button
             type="button"
             onClick={() => setImportOpen(true)}
@@ -265,14 +263,13 @@ export default function MasterOwnerPage() {
                     </td>
                     <td className="px-3 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setSelected(item)}
+                        <Link
+                          href={`/master-data/owner/detail?id=${item.id}`}
                           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
                         >
                           <Eye className="h-3 w-3" />
                           Detail
-                        </button>
+                        </Link>
                         <Link
                           href={`/owner-admission/edit?id=${item.id}`}
                           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
@@ -290,90 +287,6 @@ export default function MasterOwnerPage() {
         </div>
       </div>
 
-      {/* Detail Modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
-          onClick={() => setSelected(null)}
-        >
-          <div
-            className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <h2 className="text-base font-bold text-slate-900">{selected.namaPemilik}</h2>
-                <p className="text-xs text-slate-500">
-                  {getPropertyLabel(selected.kodeProperty)} • {selected.noUnit}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">No. KTP / Identitas</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.noKtp || "-"}</div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">No HP / WhatsApp</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.noWhatsapp || "-"}</div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">No. Darurat</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.noDarurat || "-"}</div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Owner ID / Unit ID</div>
-                <div className="mt-0.5 font-mono font-semibold text-slate-900">
-                  {selected.unitId || selected.id}
-                </div>
-              </div>
-              <div className="col-span-2 rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Alamat Domisili</div>
-                <div className="mt-0.5 font-semibold text-slate-900">{selected.alamat || "-"}</div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Periode PKS</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {formatIndonesianDate(selected.tanggalMulaiPks)} –{" "}
-                  {formatIndonesianDate(selected.tanggalSelesaiPks)}
-                </div>
-              </div>
-              <div className="rounded-lg bg-slate-50 p-3">
-                <div className="text-slate-500">Rekening DSP</div>
-                <div className="mt-0.5 font-semibold text-slate-900">
-                  {selected.namaBank} {selected.noRekening || "-"}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-5 flex justify-end gap-2 border-t border-slate-100 pt-4">
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="h-9 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-              >
-                Tutup
-              </button>
-              <Link
-                href={`/owner-admission/edit?id=${selected.id}`}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#EA580C] px-4 text-xs font-semibold text-white hover:bg-[#C2410C]"
-              >
-                <Edit3 className="h-3.5 w-3.5" />
-                Kelola di Owner Admission
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
       <ExcelImportModal
         open={importOpen}
         onClose={() => setImportOpen(false)}
@@ -387,14 +300,16 @@ export default function MasterOwnerPage() {
             if (!namaPemilik) return;
 
             const rawUnitId = (r.unitId || "").trim();
+            const unitKey = extractCanonicalUnitKey(rawUnitId);
             const rawNoUnit = (r.noUnit || "").trim();
             const rawKodeProp = (r.kodeProperty || "").trim().toUpperCase();
 
             const matchedUnit = units.find(
               (u) =>
-                (rawUnitId &&
-                  (u.unitId?.toLowerCase() === rawUnitId.toLowerCase() ||
-                    u.id.toLowerCase() === rawUnitId.toLowerCase())) ||
+                (unitKey &&
+                  (extractCanonicalUnitKey(u.unitId) === unitKey ||
+                    extractCanonicalUnitKey(u.id) === unitKey ||
+                    extractCanonicalUnitKey(u.unitNo) === unitKey)) ||
                 (rawNoUnit &&
                   u.unitNo.toLowerCase() === rawNoUnit.toLowerCase() &&
                   (!rawKodeProp || u.kodeProperty === rawKodeProp))
@@ -446,6 +361,9 @@ export default function MasterOwnerPage() {
             }
             count++;
           });
+          if (count > 0) {
+            syncAllMasterStores();
+          }
           return count;
         }}
       />

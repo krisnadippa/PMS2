@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Plus, Save, X } from "lucide-react";
 import { useWorkOrders } from "@/lib/maintenance-store";
 import { useMasterData } from "@/lib/master-data-store";
+import { useMaterials } from "@/lib/material-store";
 import { Time24hInput } from "@/components/time-24h-input";
 import {
   PaymentStatus,
@@ -37,13 +38,17 @@ function formatNumber(n: number): string {
 export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
   const router = useRouter();
   const { properties, units } = useMasterData();
+  const { vendors } = useMaterials();
   const activeProperties = properties.filter((p) => p.status === "Aktif");
   const { addWorkOrder, updateWorkOrder } = useWorkOrders();
   const isEdit = Boolean(initialRecord);
 
   const [kodeProperty, setKodeProperty] = useState(
-    initialRecord?.kodeProperty ?? "FHL-01"
+    initialRecord?.kodeProperty ?? ""
   );
+  const effectiveKodeProperty = activeProperties.some((p) => p.code === kodeProperty)
+    ? kodeProperty
+    : activeProperties[0]?.code || kodeProperty;
   const [nomorProperty, setNomorProperty] = useState(
     initialRecord?.nomorProperty ?? ""
   );
@@ -99,9 +104,8 @@ export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
 
   const [formError, setFormError] = useState<string | null>(null);
 
-  const availableUnits = useMemo(
-    () => units.filter((u) => u.kodeProperty === kodeProperty),
-    [units, kodeProperty]
+  const availableUnits = units.filter(
+    (u) => u.kodeProperty === effectiveKodeProperty
   );
 
   const hargaTotalFormatted = useMemo(() => {
@@ -146,7 +150,7 @@ export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (
-      !kodeProperty ||
+      !effectiveKodeProperty ||
       !nomorProperty ||
       !keluhan.trim() ||
       !tanggalPengerjaan ||
@@ -163,7 +167,7 @@ export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
     setFormError(null);
     const cleanedMaterials = materials.filter((m) => m.materialName !== "");
     const payload = {
-      kodeProperty,
+      kodeProperty: effectiveKodeProperty,
       nomorProperty,
       requestOleh,
       keluhan: keluhan.trim(),
@@ -243,7 +247,7 @@ export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
               Kode Property <span className="text-rose-500">*</span>
             </label>
             <select
-              value={kodeProperty}
+              value={effectiveKodeProperty}
               onChange={(e) => handlePropertyChange(e.target.value)}
               className={inputBase}
             >
@@ -266,7 +270,8 @@ export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
             >
               <option value="">Pilih</option>
               {availableUnits.map((u) => (
-                <option key={u.unitNo} value={u.unitNo}>
+                <option key={u.id} value={u.unitNo}>
+                  {u.unitId ? `${u.unitId} — ` : ""}
                   {u.unitNo} ({u.type})
                 </option>
               ))}
@@ -383,12 +388,24 @@ export function WorkOrderForm({ initialRecord }: WorkOrderFormProps) {
             </label>
             <select
               value={kodeVendor}
-              onChange={(e) => setKodeVendor(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                setKodeVendor(val);
+                const found = vendors.find((v) => v.id === val);
+                if (found && !namaPetugas.trim()) {
+                  setNamaPetugas(found.namaVendor);
+                }
+              }}
               className={inputBase}
             >
               {VENDOR_CODES.map((v) => (
                 <option key={v} value={v}>
                   {v}
+                </option>
+              ))}
+              {vendors.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.id} — {v.namaVendor}
                 </option>
               ))}
             </select>

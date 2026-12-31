@@ -11,10 +11,15 @@ import {
   DspItem,
   OwnerTransferItem,
   TenantAdmission,
+  OwnerAdmission,
+  MasterUnit,
 } from "./types";
+import { extractCanonicalUnitKey } from "./master-sync";
 
-const STORAGE_KEY = "fhl_owner_finance_clean_v3";
-const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_clean_v3";
+const STORAGE_KEY = "fhl_owner_finance_clean_v5";
+const ADMISSION_STORAGE_KEY = "fhl_tenant_admissions_clean_v5";
+const OWNER_STORAGE_KEY = "fhl_owner_show_unit_clean_v5";
+const MASTER_STORAGE_KEY = "fhl_master_data_clean_v5";
 
 interface OwnerFinanceState {
   dspList: DspItem[];
@@ -60,31 +65,108 @@ function mergeDspWithAdmissions(baseDsp: DspItem[]): DspItem[] {
     const admissions = JSON.parse(rawAdm) as TenantAdmission[];
     if (!Array.isArray(admissions)) return baseDsp;
 
+    let owners: OwnerAdmission[] = [];
+    let units: MasterUnit[] = [];
+    try {
+      const rawOwn = window.localStorage.getItem(OWNER_STORAGE_KEY);
+      if (rawOwn) {
+        const parsedOwn = JSON.parse(rawOwn) as { admissions?: OwnerAdmission[] };
+        if (Array.isArray(parsedOwn.admissions)) owners = parsedOwn.admissions;
+      }
+    } catch {
+      // ignore
+    }
+    try {
+      const rawMaster = window.localStorage.getItem(MASTER_STORAGE_KEY);
+      if (rawMaster) {
+        const parsedMaster = JSON.parse(rawMaster) as { units?: MasterUnit[] };
+        if (Array.isArray(parsedMaster.units)) units = parsedMaster.units;
+      }
+    } catch {
+      // ignore
+    }
+
     const merged = [...baseDsp];
     for (const adm of admissions) {
+      if (adm.status !== "Aktif") continue;
       if (!adm.kodeProperty || !adm.nomorProperty) continue;
       const unitLabel = `${adm.kodeProperty} • ${adm.nomorProperty}`;
-      const exists = merged.some(
+      const uKey =
+        extractCanonicalUnitKey(adm.unitId) ||
+        extractCanonicalUnitKey(adm.tenantId) ||
+        extractCanonicalUnitKey(adm.nomorProperty);
+
+      const matchedUnit = units.find(
+        (u) =>
+          (uKey &&
+            (extractCanonicalUnitKey(u.unitId) === uKey ||
+              extractCanonicalUnitKey(u.id) === uKey ||
+              extractCanonicalUnitKey(u.unitNo) === uKey)) ||
+          (u.kodeProperty === adm.kodeProperty && u.unitNo === adm.nomorProperty)
+      );
+      const matchedOwner = owners.find(
+        (o) =>
+          (matchedUnit?.ownerAdmissionId && o.id === matchedUnit.ownerAdmissionId) ||
+          (uKey &&
+            (extractCanonicalUnitKey(o.unitId) === uKey ||
+              extractCanonicalUnitKey(o.ownerCode) === uKey)) ||
+          (o.kodeProperty === adm.kodeProperty && o.noUnit === adm.nomorProperty)
+      );
+
+      const jtpsBruto = parseCurrencyNumber(adm.hargaSewa);
+      const dealOwner = parseCurrencyNumber(matchedOwner?.dealOwner || "");
+      const iplVal =
+        parseCurrencyNumber(matchedOwner?.ipl || "") || matchedUnit?.ipl || 0;
+      const feeMgmt = parseCurrencyNumber(matchedOwner?.feeManagement || "");
+      const revFhl =
+        feeMgmt > 0
+          ? feeMgmt
+          : dealOwner > 0
+            ? Math.max(0, jtpsBruto - dealOwner)
+            : jtpsBruto;
+      const dspNetOwner =
+        dealOwner > 0 ? Math.max(0, dealOwner - iplVal) : 0;
+
+      const existingIdx = merged.findIndex(
         (d) =>
           d.id === `DSP-ADM-${adm.id}` ||
           d.noProperti.toLowerCase() === unitLabel.toLowerCase()
       );
-      if (!exists) {
-        const jtpsBruto = parseCurrencyNumber(adm.hargaSewa);
+      if (existingIdx === -1) {
         merged.unshift({
           id: `DSP-ADM-${adm.id}`,
           noProperti: unitLabel,
-          namaOwner: `Owner ${adm.nomorProperty} (Belum diisi)`,
-          namaBank: "",
-          noRekening: "",
+          namaOwner:
+            matchedOwner?.namaPemilik ||
+            matchedUnit?.ownerName ||
+            `Owner ${adm.nomorProperty} (Belum diisi)`,
+          namaBank: matchedOwner?.namaBank || "",
+          noRekening: matchedOwner?.noRekening || "",
           jtpsBruto,
-          dealOwner: 0,
-          ipl: 0,
-          revFhl: jtpsBruto,
+          dealOwner,
+          ipl: iplVal,
+          revFhl,
           perbaikanLainnya: 0,
-          dspNetOwner: 0,
+          dspNetOwner,
           status: "Pending",
         });
+      } else if (merged[existingIdx].id === `DSP-ADM-${adm.id}`) {
+        const cur = merged[existingIdx];
+        if (cur.dealOwner === 0 && dealOwner > 0) {
+          merged[existingIdx] = {
+            ...cur,
+            namaOwner: matchedOwner?.namaPemilik || matchedUnit?.ownerName || cur.namaOwner,
+            namaBank: matchedOwner?.namaBank || cur.namaBank,
+            noRekening: matchedOwner?.noRekening || cur.noRekening,
+            dealOwner,
+            ipl: cur.ipl > 0 ? cur.ipl : iplVal,
+            revFhl,
+            dspNetOwner: Math.max(
+              0,
+              dealOwner - (cur.ipl > 0 ? cur.ipl : iplVal) - cur.perbaikanLainnya
+            ),
+          };
+        }
       }
     }
     return merged;
@@ -128,8 +210,8 @@ function mergeDepositsWithAdmissions(
             potongan: 0,
             catatanPotongan: "",
             sisaRefund: t1 + t2,
-            bankRefund: "",
-            noRekeningRefund: "",
+            bankRefund: adm.namaBank || "",
+            noRekeningRefund: adm.noRekening || "",
             atasNamaRefund: adm.nama,
             statusRfd: "Ditahan",
             buktiRefund: null,
@@ -146,12 +228,24 @@ function mergeDepositsWithAdmissions(
 function subscribe(listener: () => void) {
   listeners.add(listener);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY || e.key === ADMISSION_STORAGE_KEY) listener();
+    if (
+      e.key === STORAGE_KEY ||
+      e.key === ADMISSION_STORAGE_KEY ||
+      e.key === OWNER_STORAGE_KEY ||
+      e.key === MASTER_STORAGE_KEY
+    ) {
+      listener();
+    }
   };
+  const onCustom = () => listener();
   window.addEventListener("storage", onStorage);
+  window.addEventListener("fhl_admission_updated", onCustom);
+  window.addEventListener("fhl_master_data_change", onCustom);
   return () => {
     listeners.delete(listener);
     window.removeEventListener("storage", onStorage);
+    window.removeEventListener("fhl_admission_updated", onCustom);
+    window.removeEventListener("fhl_master_data_change", onCustom);
   };
 }
 
