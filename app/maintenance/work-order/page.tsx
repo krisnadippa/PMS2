@@ -328,7 +328,7 @@ function WorkOrderExecution({ record }: { record: WorkOrderRequest }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#D49700] flex items-center justify-center shrink-0">
               <Building2 className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -349,7 +349,7 @@ function WorkOrderExecution({ record }: { record: WorkOrderRequest }) {
               <div className="text-[11px] font-medium text-slate-400">
                 Nomor Property
               </div>
-              <div className="text-sm font-bold text-[#EA580C] truncate">
+              <div className="text-sm font-bold text-[#D49700] truncate">
                 {record.nomorProperty}
               </div>
             </div>
@@ -396,7 +396,7 @@ function WorkOrderExecution({ record }: { record: WorkOrderRequest }) {
       <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-md bg-[#FFF7ED] text-[#EA580C] text-xs font-bold flex items-center justify-center">
+            <span className="w-6 h-6 rounded-md bg-amber-50 text-[#D49700] text-xs font-bold flex items-center justify-center">
               1
             </span>
             <h2 className="text-sm font-bold text-slate-900">
@@ -593,10 +593,10 @@ function WorkOrderExecution({ record }: { record: WorkOrderRequest }) {
       </div>
 
       {/* TAHAP 3: Verifikasi & Penyelesaian Akhir (Terkunci sebelum Tahap 2 punya foto) */}
-      <div className="rounded-2xl border border-orange-200 bg-[#FFF7ED] p-5 space-y-4">
+      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-md bg-white text-[#EA580C] border border-orange-200 text-xs font-bold flex items-center justify-center">
+            <span className="w-6 h-6 rounded-md bg-white text-[#D49700] border border-amber-200 text-xs font-bold flex items-center justify-center">
               3
             </span>
             <h2 className="text-sm font-bold text-slate-900">
@@ -604,14 +604,14 @@ function WorkOrderExecution({ record }: { record: WorkOrderRequest }) {
             </h2>
           </div>
 
-          <span className="px-3 py-1 rounded-full bg-white border border-orange-200 text-[#EA580C] text-xs font-semibold">
+          <span className="px-3 py-1 rounded-full bg-white border border-amber-200 text-[#D49700] text-xs font-semibold">
             {isStage3Unlocked ? "Siap Diverifikasi" : "Terkunci"}
           </span>
         </div>
 
         {!isStage3Unlocked && (
-          <div className="rounded-xl bg-white border border-orange-200 px-4 py-3 flex items-center gap-2.5 text-xs text-slate-700">
-            <Lock className="w-4 h-4 text-[#EA580C] shrink-0" />
+          <div className="rounded-xl bg-white border border-amber-200 px-4 py-3 flex items-center gap-2.5 text-xs text-slate-700">
+            <Lock className="w-4 h-4 text-[#D49700] shrink-0" />
             <span>
               Tahap 3 terkunci. Selesaikan <strong>Tahap 2</strong> (unggah
               minimal 1 foto pengerjaan) terlebih dahulu.
@@ -625,8 +625,8 @@ function WorkOrderExecution({ record }: { record: WorkOrderRequest }) {
           onRemove={(idx) => handleRemovePhoto(3, idx)}
           onEnlarge={setEnlargedPhoto}
           labelText="Upload Foto Akhir"
-          borderColor="border-orange-300"
-          textColor="text-[#EA580C]"
+          borderColor="border-amber-300"
+          textColor="text-[#D49700]"
           disabled={!isStage3Unlocked}
         />
 
@@ -645,7 +645,7 @@ function WorkOrderExecution({ record }: { record: WorkOrderRequest }) {
               onChange={(e) =>
                 setStatusPembayaran(e.target.value as PaymentStatus)
               }
-              className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#EA580C] focus:outline-none"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#F5B417] focus:outline-none"
             >
               <option value="Unpaid">Unpaid</option>
               <option value="Partial">Partial</option>
@@ -663,7 +663,7 @@ function WorkOrderExecution({ record }: { record: WorkOrderRequest }) {
               value={stage3Note}
               onChange={(e) => setStage3Note(e.target.value)}
               placeholder="Hasil pengecekan akhir oleh admin..."
-              className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 focus:border-[#EA580C] focus:outline-none"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 focus:border-[#F5B417] focus:outline-none"
             />
           </div>
 
@@ -671,7 +671,7 @@ function WorkOrderExecution({ record }: { record: WorkOrderRequest }) {
             type="button"
             disabled={!isStage3Unlocked}
             onClick={handleFinishStage3}
-            className="h-10 inline-flex items-center justify-center gap-2 px-5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-60 text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="h-10 inline-flex items-center justify-center gap-2 px-5 rounded-xl bg-[#E0A312] hover:bg-[#9A3412] disabled:opacity-60 text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4" />
             Selesaikan Work Order
@@ -725,7 +725,7 @@ function WorkOrderContent() {
         </p>
         <Link
           href="/maintenance"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-semibold hover:bg-[#C2410C] transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F5B417] text-[#18181B] text-xs font-semibold hover:bg-[#E0A312] transition-colors"
         >
           Kembali ke Daftar
         </Link>

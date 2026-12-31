@@ -100,7 +100,7 @@ export default function MasterPicPage() {
   };
 
   const inputCls =
-    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/15";
+    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#F5B417] focus:ring-2 focus:ring-[#F5B417]/15";
 
   return (
     <div className="space-y-6">
@@ -123,7 +123,7 @@ export default function MasterPicPage() {
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#F5B417] px-4 text-sm font-semibold text-[#18181B] transition-colors hover:bg-[#E0A312]"
           >
             <Plus className="h-4 w-4" />
             Tambah PIC
@@ -135,7 +135,7 @@ export default function MasterPicPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Total PIC</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#EA580C]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-[#D49700]">
               <UserCog className="h-4 w-4" />
             </span>
           </div>
@@ -170,7 +170,7 @@ export default function MasterPicPage() {
               onClick={() => setStatusFilter(tab)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 statusFilter === tab
-                  ? "bg-[#FFF7ED] text-[#C2410C] ring-1 ring-[#EA580C]/30"
+                  ? "bg-amber-50 text-[#B47B00] ring-1 ring-[#F5B417]/30"
                   : "text-slate-600 hover:bg-slate-50"
               }`}
             >
@@ -185,7 +185,7 @@ export default function MasterPicPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari kode, nama, jabatan..."
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#EA580C]"
+            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#F5B417]"
           />
         </div>
       </div>
@@ -214,7 +214,7 @@ export default function MasterPicPage() {
                 filtered.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50/70">
                     <td className="px-4 py-3.5">
-                      <span className="inline-flex rounded-md bg-[#FFF7ED] px-2.5 py-1 text-xs font-bold text-[#C2410C]">
+                      <span className="inline-flex rounded-md bg-amber-50 px-2.5 py-1 text-xs font-bold text-[#B47B00]">
                         {item.code}
                       </span>
                     </td>
@@ -237,7 +237,7 @@ export default function MasterPicPage() {
                         <button
                           type="button"
                           onClick={() => openEdit(item)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#F5B417] hover:text-[#D49700]"
                         >
                           <Edit3 className="h-3 w-3" />
                           Edit
@@ -371,7 +371,7 @@ export default function MasterPicPage() {
                 </button>
                 <button
                   type="submit"
-                  className="h-9 rounded-lg bg-[#EA580C] px-4 text-xs font-semibold text-white hover:bg-[#C2410C]"
+                  className="h-9 rounded-lg bg-[#F5B417] px-4 text-xs font-semibold text-[#18181B] hover:bg-[#E0A312]"
                 >
                   {editing ? "Simpan Perubahan" : "Simpan PIC"}
                 </button>

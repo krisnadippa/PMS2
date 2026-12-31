@@ -143,9 +143,9 @@ export function MaterialTransactionForm({
   };
 
   const inputBase =
-    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100 transition-colors";
+    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100 transition-colors";
   const groupWrap =
-    "flex h-10 w-full rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-[#EA580C] focus-within:ring-2 focus-within:ring-orange-100 transition-colors";
+    "flex h-10 w-full rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-[#F5B417] focus-within:ring-2 focus-within:ring-amber-100 transition-colors";
   const groupInput =
     "flex-1 min-w-0 px-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent";
 
@@ -164,7 +164,7 @@ export function MaterialTransactionForm({
             {isEdit ? (
               <>
                 Edit Transaksi —{" "}
-                <span className="font-mono text-[#EA580C]">
+                <span className="font-mono text-[#D49700]">
                   {initialRecord?.id}
                 </span>
               </>
@@ -274,7 +274,7 @@ export function MaterialTransactionForm({
                 ))}
               </datalist>
               {isNewVendor && (
-                <p className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-[#EA580C]">
+                <p className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-[#D49700]">
                   <Info className="w-3.5 h-3.5 shrink-0" />
                   Vendor baru — otomatis ditambahkan ke List Vendor.
                 </p>
@@ -437,7 +437,7 @@ export function MaterialTransactionForm({
                 <span className="font-semibold text-slate-800">
                   Total Harga
                 </span>
-                <span className="text-base font-bold text-[#EA580C]">
+                <span className="text-base font-bold text-[#D49700]">
                   Rp {totalHargaFormatted}
                 </span>
               </div>
@@ -447,7 +447,7 @@ export function MaterialTransactionForm({
           <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#E0A312] hover:bg-[#9A3412] text-white text-sm font-semibold transition-colors cursor-pointer"
             >
               <Save className="w-4 h-4" />
               {isEdit ? "Simpan Perubahan" : "Simpan Transaksi"}

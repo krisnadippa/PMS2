@@ -45,7 +45,7 @@ function UnitDetailContent() {
         <p className="text-sm font-medium text-slate-600">Data unit tidak ditemukan.</p>
         <Link
           href="/master-data/unit"
-          className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-xs font-semibold text-white hover:bg-[#C2410C]"
+          className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[#F5B417] px-4 text-xs font-semibold text-[#18181B] hover:bg-[#E0A312]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Kembali ke Data Unit
@@ -115,7 +115,7 @@ function UnitDetailContent() {
 
         <Link
           href={`/master-data/unit/edit?id=${unit.id}`}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white hover:bg-[#C2410C]"
+          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#F5B417] px-4 text-sm font-semibold text-[#18181B] hover:bg-[#E0A312]"
         >
           <Edit3 className="h-4 w-4" />
           Edit Unit
@@ -125,7 +125,7 @@ function UnitDetailContent() {
       {/* Card 1: Informasi Unit */}
       <div className="rounded-xl border border-slate-200 bg-white p-6">
         <h2 className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3 text-sm font-bold text-slate-900">
-          <Building2 className="h-4 w-4 text-[#EA580C]" />
+          <Building2 className="h-4 w-4 text-[#D49700]" />
           Informasi Lengkap Unit
         </h2>
         <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
@@ -189,20 +189,20 @@ function UnitDetailContent() {
       <div className="rounded-xl border border-slate-200 bg-white p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <UserCheck className="h-4 w-4 text-[#EA580C]" />
+            <UserCheck className="h-4 w-4 text-[#D49700]" />
             Pemilik Unit (Data Owner &amp; Kontrak PKS)
           </h2>
           {matchedOwner && (
             <div className="flex items-center gap-3">
               <Link
                 href={`/master-data/owner/detail?id=${matchedOwner.id}`}
-                className="text-xs font-semibold text-slate-600 hover:text-[#EA580C]"
+                className="text-xs font-semibold text-slate-600 hover:text-[#D49700]"
               >
                 Lihat Detail Owner →
               </Link>
               <Link
                 href={`/owner-admission/edit?id=${matchedOwner.id}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-[#F5B417] hover:text-[#D49700]"
               >
                 <Edit3 className="h-3 w-3" />
                 Kelola Owner Admission
@@ -290,20 +290,20 @@ function UnitDetailContent() {
       <div className="rounded-xl border border-slate-200 bg-white p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <Users className="h-4 w-4 text-[#EA580C]" />
+            <Users className="h-4 w-4 text-[#D49700]" />
             Penghuni Unit (Data Tenant &amp; Kontrak Sewa)
           </h2>
           {matchedTenant ? (
             <div className="flex items-center gap-3">
               <Link
                 href={`/master-data/tenant/detail?id=${matchedTenant.id}`}
-                className="text-xs font-semibold text-slate-600 hover:text-[#EA580C]"
+                className="text-xs font-semibold text-slate-600 hover:text-[#D49700]"
               >
                 Lihat Detail Tenant →
               </Link>
               <Link
                 href={`/admission/edit?id=${matchedTenant.id}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-[#F5B417] hover:text-[#D49700]"
               >
                 <FileSignature className="h-3 w-3" />
                 Kelola Tenant Admission
@@ -312,7 +312,7 @@ function UnitDetailContent() {
           ) : (
             <Link
               href="/admission/create"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#EA580C] px-3 text-xs font-semibold text-white hover:bg-[#C2410C]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#F5B417] px-3 text-xs font-semibold text-[#18181B] hover:bg-[#E0A312]"
             >
               + Tambah Tenant Baru
             </Link>

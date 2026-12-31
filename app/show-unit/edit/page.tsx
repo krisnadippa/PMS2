@@ -195,7 +195,7 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
   };
 
   const inputBase =
-    "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100 transition-colors";
+    "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100 transition-colors";
 
   return (
     <form onSubmit={handleSave} className="space-y-5">
@@ -212,7 +212,7 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
           <div>
             <h1 className="text-[20px] font-bold text-slate-900 tracking-tight">
               Edit Show Unit —{" "}
-              <span className="font-mono text-[#EA580C]">{record.id}</span>
+              <span className="font-mono text-[#D49700]">{record.id}</span>
             </h1>
             <p className="text-xs text-slate-500">
               Perbarui data calon tenant di kiri dan unggah bukti unit yang
@@ -238,7 +238,7 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
             </h2>
             <Link
               href="/show-unit/create"
-              className="text-xs font-semibold text-slate-500 hover:text-[#EA580C] transition-colors shrink-0"
+              className="text-xs font-semibold text-slate-500 hover:text-[#D49700] transition-colors shrink-0"
             >
               + Baru
             </Link>
@@ -303,7 +303,7 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
                 type="date"
                 value={tanggalShowUnit}
                 onChange={(e) => setTanggalShowUnit(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-xs text-slate-800 focus:border-[#EA580C] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-xs text-slate-800 focus:border-[#F5B417] focus:outline-none"
               />
             </div>
 
@@ -339,7 +339,7 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
                 type="date"
                 value={rencanaCheckIn}
                 onChange={(e) => setRencanaCheckIn(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-xs text-slate-800 focus:border-[#EA580C] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-xs text-slate-800 focus:border-[#F5B417] focus:outline-none"
               />
             </div>
           </div>
@@ -560,7 +560,7 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
                         onChange={(e) =>
                           handleUnitChange(entry.id, e.target.value)
                         }
-                        className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:border-[#EA580C] focus:outline-none"
+                        className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:border-[#F5B417] focus:outline-none"
                       >
                         <option value="">
                           {availableUnits.length > 0
@@ -679,7 +679,7 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
             <button
               type="button"
               onClick={handleAddDoneEntry}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-orange-200 bg-[#FFF7ED] hover:bg-orange-100/70 text-[#EA580C] text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100/70 text-[#D49700] text-xs font-semibold transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Add Show Unit
@@ -694,7 +694,7 @@ function EditShowUnitForm({ record }: { record: ShowUnitRequest }) {
               </Link>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#E0A312] hover:bg-[#9A3412] text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 Simpan Perubahan
@@ -750,7 +750,7 @@ function EditShowUnitContent() {
         </p>
         <Link
           href="/show-unit"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-semibold hover:bg-[#C2410C] transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F5B417] text-[#18181B] text-xs font-semibold hover:bg-[#E0A312] transition-colors"
         >
           Kembali ke List Show Unit
         </Link>

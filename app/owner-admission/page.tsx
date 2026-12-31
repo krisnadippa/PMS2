@@ -77,7 +77,7 @@ export default function OwnerAdmissionListPage() {
 
         <Link
           href="/owner-admission/create"
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
+          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#F5B417] px-4 text-sm font-semibold text-[#18181B] transition-colors hover:bg-[#E0A312]"
         >
           <Plus className="h-4 w-4" />
           Create Owner Admission
@@ -100,14 +100,14 @@ export default function OwnerAdmissionListPage() {
                 onClick={() => setActiveTab(tab)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? "bg-[#FFF7ED] text-[#C2410C] ring-1 ring-[#EA580C]/30"
+                    ? "bg-amber-50 text-[#B47B00] ring-1 ring-[#F5B417]/30"
                     : "text-slate-600 hover:bg-slate-50"
                 }`}
               >
                 <span>{tab}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] ${
-                    active ? "bg-[#EA580C] text-white" : "bg-slate-100 text-slate-600"
+                    active ? "bg-[#F5B417] text-[#18181B]" : "bg-slate-100 text-slate-600"
                   }`}
                 >
                   {count}
@@ -124,7 +124,7 @@ export default function OwnerAdmissionListPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari nama owner, properti, unit..."
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#EA580C]"
+            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#F5B417]"
           />
         </div>
       </div>
@@ -197,7 +197,7 @@ export default function OwnerAdmissionListPage() {
                           <button
                             type="button"
                             onClick={() => handleCopyRekening(item.id, item.noRekening)}
-                            className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 hover:text-[#EA580C]"
+                            className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 hover:text-[#D49700]"
                             title="Salin nomor rekening"
                           >
                             <span>{item.noRekening}</span>
@@ -257,7 +257,7 @@ export default function OwnerAdmissionListPage() {
                         <div className="inline-flex items-center gap-1.5">
                           <Link
                             href={`/owner-admission/edit?id=${item.id}`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#F5B417] hover:text-[#D49700]"
                           >
                             <Edit3 className="h-3 w-3" />
                             Edit

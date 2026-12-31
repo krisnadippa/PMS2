@@ -137,7 +137,7 @@ export default function VendorPaymentPage() {
           href="/material/vendors"
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[13px] font-semibold text-slate-700 transition-colors"
         >
-          <CreditCard className="w-4 h-4 text-[#EA580C]" />
+          <CreditCard className="w-4 h-4 text-[#D49700]" />
           Kelola Rekening Vendor
         </Link>
       </div>
@@ -154,7 +154,7 @@ export default function VendorPaymentPage() {
                 onClick={() => setFilterTab(tab)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#C2410C] text-white font-semibold"
+                    ? "bg-[#E0A312] text-white font-semibold"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium"
                 }`}
               >
@@ -171,7 +171,7 @@ export default function VendorPaymentPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari transaksi atau nama vendor..."
-            className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+            className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100"
           />
         </div>
       </div>
@@ -238,7 +238,7 @@ export default function VendorPaymentPage() {
                                   )}`
                                 : "/material/vendors"
                             }
-                            className="text-[11px] text-[#EA580C] hover:underline font-medium"
+                            className="text-[11px] text-[#D49700] hover:underline font-medium"
                           >
                             + Lengkapi No. Rekening
                           </Link>
@@ -278,7 +278,7 @@ export default function VendorPaymentPage() {
                           <button
                             type="button"
                             onClick={() => openPayModal(tx, false)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B] text-xs font-semibold transition-colors cursor-pointer"
                           >
                             <CreditCard className="w-3.5 h-3.5" />
                             Bayar
@@ -296,7 +296,7 @@ export default function VendorPaymentPage() {
                                 }
                                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
                               >
-                                <Eye className="w-3.5 h-3.5 text-[#EA580C]" />
+                                <Eye className="w-3.5 h-3.5 text-[#D49700]" />
                                 Lihat Bukti
                               </button>
                             )}
@@ -351,7 +351,7 @@ export default function VendorPaymentPage() {
             </div>
 
             {/* Total Tagihan */}
-            <div className="rounded-xl bg-[#FFF7ED] border border-orange-200 p-4 flex items-center justify-between">
+            <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 flex items-center justify-between">
               <div>
                 <div className="text-[11px] font-medium text-slate-500">
                   Total Pembayaran
@@ -360,7 +360,7 @@ export default function VendorPaymentPage() {
                   {payingTx.namaMaterial} ({payingTx.qty} {payingTx.satuan})
                 </div>
               </div>
-              <div className="text-xl font-bold text-[#EA580C] tabular-nums">
+              <div className="text-xl font-bold text-[#D49700] tabular-nums">
                 Rp {payingTx.totalHarga}
               </div>
             </div>

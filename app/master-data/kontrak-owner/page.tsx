@@ -81,7 +81,7 @@ export default function MasterKontrakOwnerPage() {
           </button>
           <Link
             href="/owner-admission/create"
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#F5B417] px-4 text-sm font-semibold text-[#18181B] transition-colors hover:bg-[#E0A312]"
           >
             <Plus className="h-4 w-4" />
             Buat Kontrak Owner
@@ -94,7 +94,7 @@ export default function MasterKontrakOwnerPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Total Kontrak PKS</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#EA580C]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-[#D49700]">
               <FileSignature className="h-4 w-4" />
             </span>
           </div>
@@ -146,7 +146,7 @@ export default function MasterKontrakOwnerPage() {
                 onClick={() => setStatusFilter(tab)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? "bg-[#FFF7ED] text-[#C2410C] ring-1 ring-[#EA580C]/30"
+                    ? "bg-amber-50 text-[#B47B00] ring-1 ring-[#F5B417]/30"
                     : "text-slate-600 hover:bg-slate-50"
                 }`}
               >
@@ -163,7 +163,7 @@ export default function MasterKontrakOwnerPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari ID, nama owner, unit..."
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#EA580C]"
+            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#F5B417]"
           />
         </div>
       </div>
@@ -285,14 +285,14 @@ export default function MasterKontrakOwnerPage() {
                       <div className="inline-flex items-center gap-1.5">
                         <Link
                           href={`/master-data/owner/detail?id=${item.id}`}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#F5B417] hover:text-[#D49700]"
                         >
                           <Eye className="h-3 w-3" />
                           Detail
                         </Link>
                         <Link
                           href={`/owner-admission/edit?id=${item.id}`}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#F5B417] hover:text-[#D49700]"
                         >
                           <Edit3 className="h-3 w-3" />
                           Kelola

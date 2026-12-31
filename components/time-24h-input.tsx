@@ -58,7 +58,7 @@ export function Time24hInput({
 
   return (
     <div
-      className={`flex h-10 w-full items-center rounded-xl border bg-white px-2 text-sm text-slate-800 transition-colors focus-within:border-[#EA580C] focus-within:ring-2 focus-within:ring-orange-100 ${
+      className={`flex h-10 w-full items-center rounded-xl border bg-white px-2 text-sm text-slate-800 transition-colors focus-within:border-[#F5B417] focus-within:ring-2 focus-within:ring-amber-100 ${
         hasError ? "border-rose-400" : "border-slate-200"
       } ${className}`}
     >

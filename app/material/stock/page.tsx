@@ -74,7 +74,7 @@ export default function MaterialStockPage() {
 
         <Link
           href="/material/create"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-[13px] font-semibold transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B] text-[13px] font-semibold transition-colors"
         >
           <PlusCircle className="w-4 h-4" />
           Create Transaksi
@@ -92,7 +92,7 @@ export default function MaterialStockPage() {
               {stocks.length}
             </div>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#D49700] flex items-center justify-center">
             <Boxes className="w-5 h-5" />
           </div>
         </div>
@@ -138,7 +138,7 @@ export default function MaterialStockPage() {
                 onClick={() => setFilterTab(tab)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#C2410C] text-white font-semibold"
+                    ? "bg-[#E0A312] text-white font-semibold"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium"
                 }`}
               >
@@ -155,7 +155,7 @@ export default function MaterialStockPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari kode atau nama material..."
-            className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+            className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100"
           />
         </div>
       </div>
@@ -226,7 +226,7 @@ export default function MaterialStockPage() {
                         <button
                           type="button"
                           onClick={() => setConfirmItem(item)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-orange-200 bg-[#FFF7ED] hover:bg-orange-100/80 text-[#EA580C] text-xs font-semibold transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100/80 text-[#D49700] text-xs font-semibold transition-colors cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           Tambah Stok
@@ -253,7 +253,7 @@ export default function MaterialStockPage() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#EA580C] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#D49700] flex items-center justify-center shrink-0">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div>
@@ -282,7 +282,7 @@ export default function MaterialStockPage() {
               ({confirmItem.kodeMaterial}), Anda harus membuat transaksi
               pembelian terlebih dahulu agar tercatat di riwayat transaksi dan
               vendor. Lanjutkan ke halaman{" "}
-              <span className="font-semibold text-[#EA580C]">
+              <span className="font-semibold text-[#D49700]">
                 Create Transaksi
               </span>
               ?
@@ -299,7 +299,7 @@ export default function MaterialStockPage() {
               <button
                 type="button"
                 onClick={handleProceedToTransaction}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#E0A312] hover:bg-[#9A3412] text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 Ya, Buat Transaksi
                 <ArrowRight className="w-3.5 h-3.5" />

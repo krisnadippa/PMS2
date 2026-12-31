@@ -175,9 +175,9 @@ function EditInvoiceForm({ invoice }: { invoice: FinanceInvoice }) {
   };
 
   const inputBase =
-    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100 transition-colors";
+    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100 transition-colors";
   const groupWrap =
-    "flex h-10 w-full rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-[#EA580C] focus-within:ring-2 focus-within:ring-orange-100 transition-colors";
+    "flex h-10 w-full rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-[#F5B417] focus-within:ring-2 focus-within:ring-amber-100 transition-colors";
   const groupInput =
     "flex-1 min-w-0 px-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent";
 
@@ -195,7 +195,7 @@ function EditInvoiceForm({ invoice }: { invoice: FinanceInvoice }) {
         <div>
           <h1 className="text-[20px] font-bold text-slate-900 tracking-tight">
             Edit Invoice —{" "}
-            <span className="font-mono text-[#EA580C]">
+            <span className="font-mono text-[#D49700]">
               {invoice.nomorInvoice}
             </span>
           </h1>
@@ -210,7 +210,7 @@ function EditInvoiceForm({ invoice }: { invoice: FinanceInvoice }) {
       <div className="bg-white rounded-2xl border border-slate-200 p-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#D49700] flex items-center justify-center shrink-0">
               <Building2 className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -231,7 +231,7 @@ function EditInvoiceForm({ invoice }: { invoice: FinanceInvoice }) {
               <div className="text-[11px] font-medium text-slate-400">
                 Nomor Property
               </div>
-              <div className="text-sm font-bold text-[#EA580C] truncate">
+              <div className="text-sm font-bold text-[#D49700] truncate">
                 {invoice.nomorProperty}
               </div>
             </div>
@@ -447,7 +447,7 @@ function EditInvoiceForm({ invoice }: { invoice: FinanceInvoice }) {
               <h2 className="text-[15px] font-bold text-slate-900">
                 Biaya Sewa & Periode
               </h2>
-              <span className="text-xs font-bold text-[#EA580C] tabular-nums">
+              <span className="text-xs font-bold text-[#D49700] tabular-nums">
                 Total Sewa: {formatRp(totalSewa)}
               </span>
             </div>
@@ -506,7 +506,7 @@ function EditInvoiceForm({ invoice }: { invoice: FinanceInvoice }) {
               <button
                 type="button"
                 onClick={handleAddCashOut}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-orange-200 bg-[#FFF7ED] hover:bg-orange-100/70 text-[#EA580C] text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100/70 text-[#D49700] text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Tambah Cash Out
@@ -651,7 +651,7 @@ function EditInvoiceForm({ invoice }: { invoice: FinanceInvoice }) {
                 <span className="font-bold text-slate-800">
                   Sisa Harus Dibayar
                 </span>
-                <span className="text-lg font-bold text-[#EA580C] tabular-nums">
+                <span className="text-lg font-bold text-[#D49700] tabular-nums">
                   {formatRp(sisaHarusDibayar)}
                 </span>
               </div>
@@ -672,7 +672,7 @@ function EditInvoiceForm({ invoice }: { invoice: FinanceInvoice }) {
           <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#E0A312] hover:bg-[#9A3412] text-white text-sm font-semibold transition-colors cursor-pointer"
             >
               <Save className="w-4 h-4" />
               Simpan Perubahan
@@ -705,7 +705,7 @@ function EditInvoiceContent() {
         </p>
         <Link
           href="/finance/invoices"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-semibold hover:bg-[#C2410C] transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F5B417] text-[#18181B] text-xs font-semibold hover:bg-[#E0A312] transition-colors"
         >
           Kembali ke List Invoice
         </Link>

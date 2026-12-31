@@ -136,7 +136,7 @@ export default function JtpsTrackingPage() {
                   onClick={() => setFilterTab(tab)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#C2410C] text-white font-semibold"
+                      ? "bg-[#E0A312] text-white font-semibold"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium"
                   }`}
                 >
@@ -162,7 +162,7 @@ export default function JtpsTrackingPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari unit atau nama penyewa..."
-              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100"
             />
           </div>
         </div>
@@ -229,7 +229,7 @@ export default function JtpsTrackingPage() {
                       <div
                         className={`text-[11px] font-semibold tabular-nums ${
                           item.sisaTagihan > 0
-                            ? "text-[#EA580C]"
+                            ? "text-[#D49700]"
                             : "text-emerald-600"
                         }`}
                       >

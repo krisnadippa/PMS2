@@ -125,7 +125,7 @@ function EditUnitForm({ unit }: { unit: MasterUnit }) {
   };
 
   const inputCls =
-    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/15";
+    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#F5B417] focus:ring-2 focus:ring-[#F5B417]/15";
   const labelCls = "mb-1.5 block text-xs font-semibold text-slate-700";
 
   return (
@@ -147,7 +147,7 @@ function EditUnitForm({ unit }: { unit: MasterUnit }) {
         </div>
         <button
           type="submit"
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-5 text-sm font-semibold text-white hover:bg-[#C2410C]"
+          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#F5B417] px-5 text-sm font-semibold text-[#18181B] hover:bg-[#E0A312]"
         >
           <Save className="h-4 w-4" />
           Simpan Perubahan
@@ -318,7 +318,7 @@ function EditUnitForm({ unit }: { unit: MasterUnit }) {
               value={catatan}
               onChange={(e) => setCatatan(e.target.value)}
               placeholder="Kelengkapan furniture, kondisi AC, dll..."
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#EA580C]"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#F5B417]"
             />
           </div>
         </div>
@@ -327,7 +327,7 @@ function EditUnitForm({ unit }: { unit: MasterUnit }) {
       {/* Owner */}
       <div className="rounded-xl border border-slate-200 bg-white p-6">
         <h2 className="mb-5 flex items-center gap-2 border-b border-slate-100 pb-3 text-base font-bold text-slate-900">
-          <UserCheck className="h-4 w-4 text-[#EA580C]" />
+          <UserCheck className="h-4 w-4 text-[#D49700]" />
           Owner Unit
         </h2>
 
@@ -389,7 +389,7 @@ function EditUnitForm({ unit }: { unit: MasterUnit }) {
             </span>
             <Link
               href="/owner-admission/create"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#C2410C] hover:underline"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#B47B00] hover:underline"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               Buka Owner Admission
@@ -413,7 +413,7 @@ function Content() {
         <p className="text-sm font-medium text-slate-700">Data unit tidak ditemukan.</p>
         <Link
           href="/master-data/unit"
-          className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#EA580C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#C2410C]"
+          className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#F5B417] px-4 py-2 text-xs font-semibold text-[#18181B] hover:bg-[#E0A312]"
         >
           Kembali ke Data Unit
         </Link>

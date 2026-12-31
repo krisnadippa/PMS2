@@ -96,7 +96,7 @@ export default function CreateShowUnitPage() {
   };
 
   const inputBase =
-    "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100 transition-colors";
+    "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100 transition-colors";
   const inputError =
     "border-rose-400 focus:border-rose-500 focus:ring-rose-100";
 
@@ -514,7 +514,7 @@ export default function CreateShowUnitPage() {
                 <span className="font-semibold text-slate-800">
                   Range Budget
                 </span>
-                <span className="text-base font-bold text-[#EA580C]">
+                <span className="text-base font-bold text-[#D49700]">
                   {rangeBudget ? `Rp ${rangeBudget}` : "Rp -"}
                 </span>
               </div>
@@ -536,7 +536,7 @@ export default function CreateShowUnitPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#E0A312] hover:bg-[#9A3412] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
             >
               <CalendarCheck className="w-4 h-4" />
               {isSubmitting ? "Menyimpan..." : "Simpan Show Unit"}

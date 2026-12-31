@@ -34,18 +34,18 @@ const DialogContext = createContext<DialogApi | null>(null);
 
 const ICON_STYLE: Record<DialogVariant, string> = {
   danger: "bg-red-50 text-red-600",
-  primary: "bg-[#FFF7ED] text-[#EA580C]",
+  primary: "bg-amber-50 text-[#D49700]",
   info: "bg-blue-50 text-blue-600",
   error: "bg-red-50 text-red-600",
   success: "bg-emerald-50 text-emerald-600",
 };
 
 const BUTTON_STYLE: Record<DialogVariant, string> = {
-  danger: "bg-red-600 hover:bg-red-700",
-  primary: "bg-[#EA580C] hover:bg-[#C2410C]",
-  info: "bg-[#EA580C] hover:bg-[#C2410C]",
-  error: "bg-[#EA580C] hover:bg-[#C2410C]",
-  success: "bg-[#EA580C] hover:bg-[#C2410C]",
+  danger: "bg-red-600 hover:bg-red-700 text-white",
+  primary: "bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B]",
+  info: "bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B]",
+  error: "bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B]",
+  success: "bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B]",
 };
 
 function VariantIcon({ variant }: { variant: DialogVariant }) {
@@ -132,7 +132,7 @@ export function DialogProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 autoFocus
                 onClick={() => close(true)}
-                className={`h-9 rounded-lg px-4 text-xs font-semibold text-white ${BUTTON_STYLE[variant]}`}
+                className={`h-9 rounded-lg px-4 text-xs font-semibold ${BUTTON_STYLE[variant]}`}
               >
                 {dialog.confirmText || (dialog.kind === "confirm" ? "Ya, Lanjutkan" : "OK, Mengerti")}
               </button>

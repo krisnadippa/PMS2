@@ -22,7 +22,7 @@ function EditOwnerAdmissionInner() {
         </p>
         <Link
           href="/owner-admission"
-          className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#EA580C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#C2410C]"
+          className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#F5B417] px-4 py-2 text-xs font-semibold text-[#18181B] hover:bg-[#E0A312]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Kembali ke List Owner Admission

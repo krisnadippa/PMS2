@@ -346,7 +346,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
   };
 
   const inputCls =
-    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/15";
+    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-[#F5B417] focus:ring-2 focus:ring-[#F5B417]/15";
   const labelCls = "mb-1.5 block text-xs font-semibold text-slate-700";
 
   return (
@@ -375,7 +375,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
 
         <button
           type="submit"
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
+          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#F5B417] px-5 text-sm font-semibold text-[#18181B] transition-colors hover:bg-[#E0A312]"
         >
           <Save className="h-4 w-4" />
           {isEdit ? "Simpan Perubahan" : "Simpan Owner Admission"}
@@ -652,7 +652,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
               value={catatanStandardisasi}
               onChange={(e) => setCatatanStandardisasi(e.target.value)}
               placeholder="Catatan kelengkapan furniture, elektronik, atau perbaikan sebelum unit siap huni..."
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/15"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-[#F5B417] focus:ring-2 focus:ring-[#F5B417]/15"
             />
           </div>
         </div>
@@ -693,7 +693,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
                 <button
                   type="button"
                   onClick={() => setLightboxSrc(ktpOwnerPhoto)}
-                  className="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-[#EA580C]"
+                  className="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-[#D49700]"
                 >
                   <ZoomIn className="h-3.5 w-3.5" /> Perbesar
                 </button>
@@ -710,7 +710,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
             <button
               type="button"
               onClick={() => ktpInputRef.current?.click()}
-              className="flex h-36 w-full max-w-xs flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 px-4 text-center transition-colors hover:border-[#EA580C] hover:bg-[#FFF7ED]"
+              className="flex h-36 w-full max-w-xs flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 px-4 text-center transition-colors hover:border-[#F5B417] hover:bg-amber-50"
             >
               <Upload className="mb-1.5 h-5 w-5 text-slate-400" />
               <span className="text-xs font-semibold text-slate-700">Upload Foto KTP Owner</span>
@@ -737,7 +737,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
           <button
             type="button"
             onClick={handlePrintPks}
-            className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-[#EA580C] hover:bg-[#FFF7ED]"
+            className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-[#F5B417] hover:bg-amber-50"
           >
             <span className="inline-flex items-center gap-1 rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
               PDF
@@ -780,7 +780,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
             {pksSignedFile ? (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#EA580C]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-[#D49700]">
                     <FileText className="h-5 w-5" />
                   </div>
                   <div>
@@ -824,7 +824,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
               <button
                 type="button"
                 onClick={() => pksInputRef.current?.click()}
-                className="flex h-28 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-white px-4 text-center transition-colors hover:border-[#EA580C] hover:bg-[#FFF7ED]"
+                className="flex h-28 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-white px-4 text-center transition-colors hover:border-[#F5B417] hover:bg-amber-50"
               >
                 <span className="text-xs font-semibold text-slate-700">Upload File PKS</span>
                 <span className="mt-0.5 text-[11px] text-slate-400">Max 10 MB</span>
@@ -884,7 +884,7 @@ export function OwnerAdmissionForm({ initialRecord, sourceSurvey }: OwnerAdmissi
                       <button
                         type="button"
                         onClick={() => unitInputRefs.current[idx]?.click()}
-                        className="flex h-32 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 px-4 text-center transition-colors hover:border-[#EA580C] hover:bg-[#FFF7ED]"
+                        className="flex h-32 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 px-4 text-center transition-colors hover:border-[#F5B417] hover:bg-amber-50"
                       >
                         <Upload className="mb-1 h-4 w-4 text-slate-400" />
                         <span className="text-xs font-semibold text-slate-700">Upload Foto</span>

@@ -143,7 +143,7 @@ export default function ReportRevenuePage() {
         </thead>
         <tbody>
           ${rowsHtml}
-          <tr style="background:#FFF7ED;font-weight:700;">
+          <tr style="background:#FFFBEB;font-weight:700;">
             <td>TOTAL KESELURUHAN</td>
             <td class="num">${activeUnitsCount} Unit</td>
             <td class="num">${formatRp(totalJtps)}</td>
@@ -182,7 +182,7 @@ export default function ReportRevenuePage() {
         <button
           type="button"
           onClick={handlePreviewPdf}
-          className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
+          className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:border-[#F5B417] hover:text-[#D49700]"
         >
           <FileText className="h-4 w-4 text-red-600" />
           Preview / Download PDF
@@ -196,7 +196,7 @@ export default function ReportRevenuePage() {
             <span className="text-xs font-semibold text-slate-500">
               Total Potensi Sewa (JTPS)
             </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#EA580C]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-[#D49700]">
               <Building2 className="h-4 w-4" />
             </span>
           </div>
@@ -280,7 +280,7 @@ export default function ReportRevenuePage() {
               Sinkron otomatis dengan DSP Monitor, Invoice, &amp; Final Transfer
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF7ED] px-3 py-1 text-[11px] font-semibold text-[#C2410C]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-semibold text-[#B47B00]">
             <Banknote className="h-3.5 w-3.5" />
             {propertyRows.length} Properti Aktif
           </span>
@@ -325,7 +325,7 @@ export default function ReportRevenuePage() {
                     <td className="px-4 py-3.5 text-right font-semibold text-emerald-700">
                       {formatRp(row.revFhl)}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-semibold text-[#C2410C]">
+                    <td className="px-4 py-3.5 text-right font-semibold text-[#B47B00]">
                       {formatRp(row.netOwner)}
                     </td>
                     <td className="px-5 py-3.5 text-right font-semibold text-slate-800">
@@ -344,7 +344,7 @@ export default function ReportRevenuePage() {
                   <td className="px-4 py-3.5 text-right text-emerald-700">
                     {formatRp(totalRevFhl)}
                   </td>
-                  <td className="px-4 py-3.5 text-right text-[#C2410C]">
+                  <td className="px-4 py-3.5 text-right text-[#B47B00]">
                     {formatRp(totalEstNetOwner)}
                   </td>
                   <td className="px-5 py-3.5 text-right">{formatRp(totalTransferred)}</td>

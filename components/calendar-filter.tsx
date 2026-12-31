@@ -109,13 +109,13 @@ export function CalendarFilter({
           onClick={handleToggleOpen}
           className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer ${
             value !== "Semua"
-              ? "border-[#EA580C]/40 bg-[#FFF7ED] text-[#C2410C]"
+              ? "border-[#F5B417]/40 bg-amber-50 text-[#B47B00]"
               : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
           }`}
         >
           <Calendar
             className={`h-3.5 w-3.5 shrink-0 ${
-              value !== "Semua" ? "text-[#EA580C]" : "text-slate-400"
+              value !== "Semua" ? "text-[#D49700]" : "text-slate-400"
             }`}
           />
           <span>{displayLabel}</span>
@@ -136,7 +136,7 @@ export function CalendarFilter({
                   setOpen(false);
                 }
               }}
-              className="ml-0.5 rounded-full p-0.5 hover:bg-orange-200/60"
+              className="ml-0.5 rounded-full p-0.5 hover:bg-amber-200/60"
             >
               <X className="h-3 w-3" />
             </span>
@@ -184,17 +184,17 @@ export function CalendarFilter({
                       }}
                       className={`relative flex h-9 flex-col items-center justify-center rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-[#EA580C] text-white"
+                          ? "bg-[#F5B417] text-[#18181B]"
                           : isCurrentMonth
-                          ? "bg-[#FFF7ED] text-[#C2410C] ring-1 ring-[#EA580C]/60"
-                          : "text-slate-700 hover:bg-[#FFF7ED] hover:text-[#C2410C]"
+                          ? "bg-amber-50 text-[#B47B00] ring-1 ring-[#F5B417]/60"
+                          : "text-slate-700 hover:bg-amber-50 hover:text-[#B47B00]"
                       }`}
                     >
                       <span>{label}</span>
                       {hasData && (
                         <span
                           className={`mt-0.5 h-1 w-1 rounded-full ${
-                            isSelected ? "bg-white" : "bg-[#EA580C]"
+                            isSelected ? "bg-[#18181B]" : "bg-[#F5B417]"
                           }`}
                         />
                       )}
@@ -205,7 +205,7 @@ export function CalendarFilter({
 
               <div className="mt-2.5 flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-600">
                 <span>Bulan ini:</span>
-                <span className="font-bold text-[#C2410C]">
+                <span className="font-bold text-[#B47B00]">
                   {formatMonthLabel(currentYm)}
                 </span>
               </div>
@@ -217,7 +217,7 @@ export function CalendarFilter({
                     onChange(currentYm);
                     setOpen(false);
                   }}
-                  className="flex-1 rounded-lg bg-[#FFF7ED] py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-orange-100"
+                  className="flex-1 rounded-lg bg-amber-50 py-1.5 text-xs font-semibold text-[#B47B00] hover:bg-amber-100"
                 >
                   Bulan Ini
                 </button>
@@ -286,17 +286,17 @@ export function CalendarFilter({
                       }}
                       className={`relative flex h-8 flex-col items-center justify-center rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-[#EA580C] font-bold text-white"
+                          ? "bg-[#F5B417] font-bold text-[#18181B]"
                           : isToday
-                          ? "bg-[#FFF7ED] font-bold text-[#C2410C] ring-1 ring-[#EA580C]/60"
-                          : "text-slate-700 hover:bg-[#FFF7ED] hover:text-[#C2410C]"
+                          ? "bg-amber-50 font-bold text-[#B47B00] ring-1 ring-[#F5B417]/60"
+                          : "text-slate-700 hover:bg-amber-50 hover:text-[#B47B00]"
                       }`}
                     >
                       <span>{day}</span>
                       {hasData && (
                         <span
                           className={`h-1 w-1 rounded-full ${
-                            isSelected ? "bg-white" : "bg-[#EA580C]"
+                            isSelected ? "bg-[#18181B]" : "bg-[#F5B417]"
                           }`}
                         />
                       )}
@@ -307,7 +307,7 @@ export function CalendarFilter({
 
               <div className="mt-2.5 flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-600">
                 <span>Hari ini:</span>
-                <span className="font-bold text-[#C2410C]">
+                <span className="font-bold text-[#B47B00]">
                   {formatIndonesianDate(todayIso)}
                 </span>
               </div>
@@ -319,7 +319,7 @@ export function CalendarFilter({
                     onChange(todayIso);
                     setOpen(false);
                   }}
-                  className="flex-1 rounded-lg bg-[#FFF7ED] py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-orange-100"
+                  className="flex-1 rounded-lg bg-amber-50 py-1.5 text-xs font-semibold text-[#B47B00] hover:bg-amber-100"
                 >
                   Hari Ini
                 </button>

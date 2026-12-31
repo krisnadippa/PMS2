@@ -94,7 +94,7 @@ export default function TransferOwnerListPage() {
 
         <Link
           href="/finance-owner/transfer"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-[13px] font-semibold transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B] text-[13px] font-semibold transition-colors"
         >
           <Send className="w-4 h-4" />
           Transfer Owner
@@ -123,7 +123,7 @@ export default function TransferOwnerListPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari kode, properti, owner, rekening..."
-              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100"
             />
           </div>
         </div>
@@ -202,7 +202,7 @@ export default function TransferOwnerListPage() {
                           }
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
                         >
-                          <Eye className="w-3.5 h-3.5 text-[#EA580C]" />
+                          <Eye className="w-3.5 h-3.5 text-[#D49700]" />
                           Lihat Bukti
                         </button>
                       ) : (

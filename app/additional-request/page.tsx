@@ -33,7 +33,7 @@ const REQUEST_TYPE_BADGE: Record<AdditionalRequestType, string> = {
   "Deep Cleaning": "bg-teal-50 text-teal-700 border-teal-200",
   Laundry: "bg-sky-50 text-sky-700 border-sky-200",
   "Parkir Bulanan": "bg-amber-50 text-amber-700 border-amber-200",
-  "Tambah Furniture": "bg-orange-50 text-[#EA580C] border-orange-200",
+  "Tambah Furniture": "bg-amber-50 text-[#D49700] border-amber-200",
 };
 
 function CreatedNotice() {
@@ -117,14 +117,14 @@ function ListContent() {
         <div className="flex items-center gap-2.5 flex-wrap">
           <Link
             href="/additional-request/parking/create"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-orange-200 bg-[#FFF7ED] hover:bg-orange-100/70 text-[#EA580C] text-[13px] font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100/70 text-[#D49700] text-[13px] font-semibold transition-colors"
           >
             <Car className="w-4 h-4" />
             Member Parkir
           </Link>
           <Link
             href="/additional-request/create"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-[13px] font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B] text-[13px] font-semibold transition-colors"
           >
             <PlusCircle className="w-4 h-4" />
             Create Request
@@ -150,7 +150,7 @@ function ListContent() {
                 onClick={() => setCategoryTab(tab.id)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#C2410C] text-white font-semibold"
+                    ? "bg-[#E0A312] text-white font-semibold"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium"
                 }`}
               >
@@ -174,7 +174,7 @@ function ListContent() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari kode, nama, unit, plat nomor..."
-              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100"
             />
           </div>
         </div>
@@ -245,7 +245,7 @@ function ListContent() {
                           ? getPropertyLabel(item.kodeProperty)
                           : "Parkir Apartemen"}
                       </div>
-                      <div className="text-xs font-semibold text-[#EA580C] mt-0.5">
+                      <div className="text-xs font-semibold text-[#D49700] mt-0.5">
                         Unit: {item.noUnit}
                       </div>
                     </td>
@@ -310,7 +310,7 @@ function ListContent() {
                               e.target.value as AdditionalItemStatus
                             )
                           }
-                          className="text-[11px] rounded-lg border border-slate-200 bg-white px-2 py-1 text-slate-600 focus:border-[#EA580C] focus:outline-none"
+                          className="text-[11px] rounded-lg border border-slate-200 bg-white px-2 py-1 text-slate-600 focus:border-[#F5B417] focus:outline-none"
                         >
                           {(
                             [

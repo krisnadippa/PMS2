@@ -1309,7 +1309,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               >
                 <Bell className="w-[18px] h-[18px]" />
                 {totalNotifCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#EA580C] text-white text-[10px] font-bold flex items-center justify-center">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F5B417] text-[#18181B] text-[10px] font-bold flex items-center justify-center">
                     {totalNotifCount > 99 ? "99+" : totalNotifCount}
                   </span>
                 )}
@@ -1329,7 +1329,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                         </p>
                       )}
                     </div>
-                    <span className="rounded-full bg-[#FFF7ED] px-2.5 py-0.5 text-[11px] font-bold text-[#C2410C]">
+                    <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-[#B47B00]">
                       {totalNotifCount} Aktif
                     </span>
                   </div>
@@ -1376,7 +1376,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                                           {wo.pekerjaan}
                                         </p>
                                         {isToday && (
-                                          <span className="shrink-0 rounded bg-[#EA580C] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                                          <span className="shrink-0 rounded bg-[#F5B417] px-1.5 py-0.5 text-[9px] font-bold text-[#18181B]">
                                             Hari Ini
                                           </span>
                                         )}
@@ -1418,7 +1418,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                                     onClick={() => setNotifOpen(false)}
                                     className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors"
                                   >
-                                    <div className="w-7 h-7 rounded-lg bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center shrink-0 mt-0.5">
+                                    <div className="w-7 h-7 rounded-lg bg-amber-50 text-[#D49700] flex items-center justify-center shrink-0 mt-0.5">
                                       <Clock className="w-3.5 h-3.5" />
                                     </div>
                                     <div className="min-w-0 flex-1">
@@ -1427,7 +1427,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                                           {item.nama}
                                         </p>
                                         {isToday && (
-                                          <span className="shrink-0 rounded bg-[#EA580C] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                                          <span className="shrink-0 rounded bg-[#F5B417] px-1.5 py-0.5 text-[9px] font-bold text-[#18181B]">
                                             Hari Ini
                                           </span>
                                         )}
@@ -1478,7 +1478,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                                           {s.namaPemilik}
                                         </p>
                                         {isToday && (
-                                          <span className="shrink-0 rounded bg-[#EA580C] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                                          <span className="shrink-0 rounded bg-[#F5B417] px-1.5 py-0.5 text-[9px] font-bold text-[#18181B]">
                                             Hari Ini
                                           </span>
                                         )}
@@ -1592,7 +1592,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
             {/* User Profile */}
             <div className="flex items-center gap-2.5 pl-2">
-              <div className="w-9 h-9 rounded-full bg-[#FFEDD5] text-[#C2410C] flex items-center justify-center font-semibold text-sm">
+              <div className="w-9 h-9 rounded-full bg-[#FFEDD5] text-[#B47B00] flex items-center justify-center font-semibold text-sm">
                 A
               </div>
               <div className="hidden sm:block leading-tight">

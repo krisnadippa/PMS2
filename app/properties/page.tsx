@@ -8,7 +8,7 @@ export default function PropertiesPage() {
       <div className="flex items-center gap-3">
         <Link
           href="/"
-          className="w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-amber-50 hover:text-orange-600 transition-colors"
+          className="w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
         </Link>
@@ -33,11 +33,11 @@ export default function PropertiesPage() {
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-lg bg-amber-50 text-[#D49700] flex items-center justify-center">
                     <Building2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-[#EA580C]">
+                    <span className="text-xs font-bold text-[#D49700]">
                       {prop.code}
                     </span>
                     <h2 className="text-base font-bold text-slate-900">

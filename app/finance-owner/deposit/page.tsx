@@ -347,7 +347,7 @@ export default function DepositListPage() {
           <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
             Sisa Belum Refund
           </div>
-          <div className="text-2xl font-bold text-[#EA580C] mt-2 tabular-nums">
+          <div className="text-2xl font-bold text-[#D49700] mt-2 tabular-nums">
             {formatRp(totalSisaRefund)}
           </div>
         </div>
@@ -375,7 +375,7 @@ export default function DepositListPage() {
                   onClick={() => setFilterTab(tab)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#C2410C] text-white font-semibold"
+                      ? "bg-[#E0A312] text-white font-semibold"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium"
                   }`}
                 >
@@ -401,7 +401,7 @@ export default function DepositListPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama tenant, unit, no rekening..."
-              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100"
             />
           </div>
         </div>
@@ -514,7 +514,7 @@ export default function DepositListPage() {
                               setBuktiRefund(item.buktiRefund);
                               setUploadErr(null);
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B] text-xs font-semibold transition-colors cursor-pointer"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             Proses RFD
@@ -541,7 +541,7 @@ export default function DepositListPage() {
                                 }
                                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
                               >
-                                <Eye className="w-3.5 h-3.5 text-[#EA580C]" />
+                                <Eye className="w-3.5 h-3.5 text-[#D49700]" />
                                 Bukti
                               </button>
                             )}
@@ -665,7 +665,7 @@ export default function DepositListPage() {
                 <button
                   type="button"
                   onClick={handleAddPotongan}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-orange-200 bg-[#FFF7ED] hover:bg-orange-100/70 text-[#EA580C] text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100/70 text-[#D49700] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Tambah Potongan
@@ -800,7 +800,7 @@ export default function DepositListPage() {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#E0A312] hover:bg-[#9A3412] text-white text-xs font-semibold cursor-pointer"
               >
                 Simpan Perubahan
               </button>
@@ -912,7 +912,7 @@ export default function DepositListPage() {
                 <span className="font-bold text-slate-900">
                   Total Sisa Refund
                 </span>
-                <span className="text-lg font-bold text-[#EA580C] tabular-nums">
+                <span className="text-lg font-bold text-[#D49700] tabular-nums">
                   {formatRp(refunding.sisaRefund)}
                 </span>
               </div>

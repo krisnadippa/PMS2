@@ -21,7 +21,7 @@ function EditWorkOrderContent() {
         </p>
         <Link
           href="/maintenance"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-semibold hover:bg-[#C2410C] transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F5B417] text-[#18181B] text-xs font-semibold hover:bg-[#E0A312] transition-colors"
         >
           Kembali ke List Work Order
         </Link>

@@ -88,7 +88,7 @@ function TransferOwnerContent() {
   };
 
   const inputBase =
-    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100 transition-colors";
+    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100 transition-colors";
 
   return (
     <div className="space-y-6">
@@ -174,7 +174,7 @@ function TransferOwnerContent() {
         </div>
 
         {selectedDsp && (
-          <div className="rounded-xl bg-[#FFF7ED] border border-orange-200 p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div>
               <span className="text-slate-500">Pemilik Unit</span>
               <div className="font-bold text-slate-900 mt-0.5">
@@ -192,7 +192,7 @@ function TransferOwnerContent() {
                   <button
                     type="button"
                     onClick={() => handleCopyRekening(selectedDsp.noRekening)}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-orange-200 bg-white hover:bg-orange-50 text-[11px] font-semibold text-slate-700 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-amber-200 bg-white hover:bg-amber-50 text-[11px] font-semibold text-slate-700 transition-colors cursor-pointer"
                   >
                     {copiedRek ? (
                       <>
@@ -211,7 +211,7 @@ function TransferOwnerContent() {
             </div>
             <div>
               <span className="text-slate-500">Nominal Transfer (DSP Net)</span>
-              <div className="text-base font-bold text-[#EA580C] mt-0.5 tabular-nums">
+              <div className="text-base font-bold text-[#D49700] mt-0.5 tabular-nums">
                 {formatRp(selectedDsp.dspNetOwner)}
               </div>
             </div>
@@ -271,7 +271,7 @@ function TransferOwnerContent() {
                 value={catatan}
                 onChange={(e) => setCatatan(e.target.value)}
                 placeholder="Catatan settlement / keterangan transfer ke owner..."
-                className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100 resize-none"
+                className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100 resize-none"
               />
             </div>
 
@@ -285,7 +285,7 @@ function TransferOwnerContent() {
               <button
                 type="submit"
                 disabled={!selectedDsp}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-50 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E0A312] hover:bg-[#9A3412] disabled:opacity-50 text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 Proses Final Transfer

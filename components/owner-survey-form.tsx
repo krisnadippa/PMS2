@@ -101,9 +101,9 @@ export function OwnerSurveyForm({
   const selectedPic = pics.find((p) => p.code === picSurvey);
 
   const inputBase =
-    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100 transition-colors";
+    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100 transition-colors";
   const groupWrap =
-    "flex h-10 w-full rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-[#EA580C] focus-within:ring-2 focus-within:ring-orange-100 transition-colors";
+    "flex h-10 w-full rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-[#F5B417] focus-within:ring-2 focus-within:ring-amber-100 transition-colors";
   const groupInput =
     "flex-1 min-w-0 px-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent";
 
@@ -265,7 +265,7 @@ export function OwnerSurveyForm({
                 value={catatanStandardisasi}
                 onChange={(e) => setCatatanStandardisasi(e.target.value)}
                 placeholder="Catatan kondisi unit, kelengkapan furniture, atau perbaikan yang dibutuhkan..."
-                className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100 resize-none"
+                className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100 resize-none"
               />
             </div>
           </div>
@@ -291,7 +291,7 @@ export function OwnerSurveyForm({
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500">No. Unit</span>
-                <span className="font-semibold text-[#EA580C]">
+                <span className="font-semibold text-[#D49700]">
                   {noUnit || "-"}
                 </span>
               </div>
@@ -314,7 +314,7 @@ export function OwnerSurveyForm({
           <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#E0A312] hover:bg-[#9A3412] text-white text-sm font-semibold transition-colors cursor-pointer"
             >
               <Save className="w-4 h-4" />
               {isEdit ? "Simpan Perubahan" : "Simpan Survey Owner"}

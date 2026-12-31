@@ -51,7 +51,7 @@ export function PdfPreviewProvider({ children }: { children: React.ReactNode }) 
             {/* Top Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3.5">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#EA580C]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-[#D49700]">
                   <FileText className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
@@ -68,7 +68,7 @@ export function PdfPreviewProvider({ children }: { children: React.ReactNode }) 
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C]"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F5B417] px-4 text-xs font-semibold text-[#18181B] transition-colors hover:bg-[#E0A312]"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   Cetak / Simpan PDF

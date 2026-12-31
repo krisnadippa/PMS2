@@ -113,7 +113,7 @@ export default function MaterialTransactionsPage() {
 
         <Link
           href="/material/create"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-[13px] font-semibold transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B] text-[13px] font-semibold transition-colors"
         >
           <PlusCircle className="w-4 h-4" />
           Create Transaksi
@@ -133,7 +133,7 @@ export default function MaterialTransactionsPage() {
                   onClick={() => setFilterTab(tab)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#C2410C] text-white font-semibold"
+                      ? "bg-[#E0A312] text-white font-semibold"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium"
                   }`}
                 >
@@ -158,7 +158,7 @@ export default function MaterialTransactionsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari kode, material, vendor..."
-              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100"
             />
           </div>
         </div>
@@ -210,7 +210,7 @@ export default function MaterialTransactionsPage() {
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${
                           item.tipeTransaksi === "Masuk"
                             ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                            : "bg-orange-50 text-[#EA580C] border-orange-200"
+                            : "bg-amber-50 text-[#D49700] border-amber-200"
                         }`}
                       >
                         {item.tipeTransaksi}
@@ -263,7 +263,7 @@ export default function MaterialTransactionsPage() {
                           href={`/material/edit?id=${encodeURIComponent(
                             item.id
                           )}`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#EA580C] transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#D49700] transition-colors"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                           Edit

@@ -45,7 +45,7 @@ function TenantDetailContent() {
         <p className="text-sm font-medium text-slate-600">Data tenant tidak ditemukan.</p>
         <Link
           href="/master-data/tenant"
-          className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-xs font-semibold text-white hover:bg-[#C2410C]"
+          className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[#F5B417] px-4 text-xs font-semibold text-[#18181B] hover:bg-[#E0A312]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Kembali ke Data Tenant
@@ -108,7 +108,7 @@ function TenantDetailContent() {
 
         <Link
           href={`/admission/edit?id=${tenant.id}`}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white hover:bg-[#C2410C]"
+          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#F5B417] px-4 text-sm font-semibold text-[#18181B] hover:bg-[#E0A312]"
         >
           <Edit3 className="h-4 w-4" />
           Kelola di Tenant Admission
@@ -118,7 +118,7 @@ function TenantDetailContent() {
       {/* Card 1: Identitas & Kontak */}
       <div className="rounded-xl border border-slate-200 bg-white p-6">
         <h2 className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3 text-sm font-bold text-slate-900">
-          <Users className="h-4 w-4 text-[#EA580C]" />
+          <Users className="h-4 w-4 text-[#D49700]" />
           Identitas &amp; Kontak Tenant
         </h2>
         <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
@@ -170,7 +170,7 @@ function TenantDetailContent() {
       {/* Card 2: Kontrak Sewa */}
       <div className="rounded-xl border border-slate-200 bg-white p-6">
         <h2 className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3 text-sm font-bold text-slate-900">
-          <FileSignature className="h-4 w-4 text-[#EA580C]" />
+          <FileSignature className="h-4 w-4 text-[#D49700]" />
           Detail Kontrak Sewa Tenant
         </h2>
         <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
@@ -234,14 +234,14 @@ function TenantDetailContent() {
       <div className="rounded-xl border border-slate-200 bg-white p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <Building2 className="h-4 w-4 text-[#EA580C]" />
+            <Building2 className="h-4 w-4 text-[#D49700]" />
             Unit yang Dihuni &amp; Pemilik (Owner)
           </h2>
           <div className="flex items-center gap-3">
             {matchedUnit && (
               <Link
                 href={`/master-data/unit/detail?id=${matchedUnit.id}`}
-                className="text-xs font-semibold text-[#EA580C] hover:underline"
+                className="text-xs font-semibold text-[#D49700] hover:underline"
               >
                 Lihat Detail Unit →
               </Link>
@@ -249,7 +249,7 @@ function TenantDetailContent() {
             {matchedOwner && (
               <Link
                 href={`/master-data/owner/detail?id=${matchedOwner.id}`}
-                className="text-xs font-semibold text-slate-600 hover:text-[#EA580C]"
+                className="text-xs font-semibold text-slate-600 hover:text-[#D49700]"
               >
                 Lihat Detail Owner →
               </Link>

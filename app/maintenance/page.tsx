@@ -130,7 +130,7 @@ export default function MaintenanceListPage() {
 
         <Link
           href="/maintenance/create"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-[13px] font-semibold transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B] text-[13px] font-semibold transition-colors"
         >
           <PlusCircle className="w-4 h-4" />
           Create Work Order
@@ -149,7 +149,7 @@ export default function MaintenanceListPage() {
                 onClick={() => setStatusFilter(tab)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#C2410C] text-white font-semibold"
+                    ? "bg-[#E0A312] text-white font-semibold"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium"
                 }`}
               >
@@ -173,7 +173,7 @@ export default function MaintenanceListPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari kode, pekerjaan, petugas, unit..."
-              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100"
+              className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100"
             />
           </div>
         </div>
@@ -221,7 +221,7 @@ export default function MaintenanceListPage() {
                       <div className="font-semibold text-slate-900">
                         {item.kodeProperty}
                       </div>
-                      <div className="text-xs text-[#EA580C] font-medium">
+                      <div className="text-xs text-[#D49700] font-medium">
                         {item.nomorProperty}
                       </div>
                     </td>
@@ -287,7 +287,7 @@ export default function MaintenanceListPage() {
                           href={`/maintenance/work-order?id=${encodeURIComponent(
                             item.id
                           )}`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F5B417] hover:bg-[#E0A312] text-[#18181B] text-xs font-semibold transition-colors"
                           title="Lanjut ke Halaman Work Order"
                         >
                           Lanjut
@@ -297,7 +297,7 @@ export default function MaintenanceListPage() {
                           href={`/maintenance/edit?id=${encodeURIComponent(
                             item.id
                           )}`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#EA580C] transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#D49700] transition-colors"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                           Edit

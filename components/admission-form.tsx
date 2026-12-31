@@ -317,9 +317,9 @@ export function AdmissionForm({
   };
 
   const inputBase =
-    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100 transition-colors";
+    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100 transition-colors";
   const groupWrap =
-    "flex h-10 w-full rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-[#EA580C] focus-within:ring-2 focus-within:ring-orange-100 transition-colors";
+    "flex h-10 w-full rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-[#F5B417] focus-within:ring-2 focus-within:ring-amber-100 transition-colors";
   const groupInput =
     "flex-1 min-w-0 px-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent";
 
@@ -430,7 +430,7 @@ export function AdmissionForm({
                       name="idType"
                       checked={idType === "KTP"}
                       onChange={() => setIdType("KTP")}
-                      className="accent-[#EA580C]"
+                      className="accent-[#F5B417]"
                     />
                     KTP
                   </label>
@@ -440,7 +440,7 @@ export function AdmissionForm({
                       name="idType"
                       checked={idType === "Passport"}
                       onChange={() => setIdType("Passport")}
-                      className="accent-[#EA580C]"
+                      className="accent-[#F5B417]"
                     />
                     Passport
                   </label>
@@ -760,7 +760,7 @@ export function AdmissionForm({
               type="checkbox"
               checked={lunasDiAwal}
               onChange={(e) => setLunasDiAwal(e.target.checked)}
-              className="w-4 h-4 rounded accent-[#EA580C]"
+              className="w-4 h-4 rounded accent-[#F5B417]"
             />
             <span className="text-xs font-semibold text-slate-700">
               Pembayaran Deposit Tanpa Termin ke-2 (Lunas di Awal)
@@ -940,7 +940,7 @@ export function AdmissionForm({
               type="text"
               value={contractNumber}
               onChange={(e) => setContractNumber(e.target.value)}
-              className="w-56 rounded-xl border border-slate-200 bg-[#F3F4F6] px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#EA580C] focus:bg-white focus:outline-none"
+              className="w-56 rounded-xl border border-slate-200 bg-[#F3F4F6] px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#F5B417] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -956,7 +956,7 @@ export function AdmissionForm({
               <button
                 type="button"
                 onClick={() => handleDownloadPrintable("Contract Agreement")}
-                className="w-16 h-16 rounded-xl bg-white border border-slate-200 flex flex-col items-center justify-center gap-1 hover:border-[#EA580C] transition-colors cursor-pointer"
+                className="w-16 h-16 rounded-xl bg-white border border-slate-200 flex flex-col items-center justify-center gap-1 hover:border-[#F5B417] transition-colors cursor-pointer"
               >
                 <span className="px-2 py-0.5 rounded bg-[#DC2626] text-white text-[10px] font-bold tracking-wider">
                   PDF
@@ -980,7 +980,7 @@ export function AdmissionForm({
               <button
                 type="button"
                 onClick={() => handleDownloadPrintable("Occupancy Permit")}
-                className="w-16 h-16 rounded-xl bg-white border border-slate-200 flex flex-col items-center justify-center gap-1 hover:border-[#EA580C] transition-colors cursor-pointer"
+                className="w-16 h-16 rounded-xl bg-white border border-slate-200 flex flex-col items-center justify-center gap-1 hover:border-[#F5B417] transition-colors cursor-pointer"
               >
                 <span className="px-2 py-0.5 rounded bg-[#DC2626] text-white text-[10px] font-bold tracking-wider">
                   PDF
@@ -1017,7 +1017,7 @@ export function AdmissionForm({
               {signedContractFile ? (
                 <div className="flex items-center justify-between w-full gap-3 px-2">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-lg bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-amber-50 text-[#D49700] flex items-center justify-center shrink-0">
                       <FileText className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
@@ -1078,7 +1078,7 @@ export function AdmissionForm({
           </Link>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E0A312] hover:bg-[#9A3412] text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             <Save className="w-4 h-4" />
             {isEdit ? "Simpan Perubahan" : "Simpan Admission"}

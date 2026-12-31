@@ -135,7 +135,7 @@ export default function ReportTieringPage() {
         <button
           type="button"
           onClick={handlePreviewPdf}
-          className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
+          className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:border-[#F5B417] hover:text-[#D49700]"
         >
           <FileText className="h-4 w-4 text-red-600" />
           Preview / Download PDF
@@ -149,7 +149,7 @@ export default function ReportTieringPage() {
             <span className="text-xs font-semibold text-slate-500">
               Total Biaya Maintenance
             </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#EA580C]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-[#D49700]">
               <Wrench className="h-4 w-4" />
             </span>
           </div>
@@ -221,7 +221,7 @@ export default function ReportTieringPage() {
         {/* Ringkasan Unit & Okupansi */}
         <div className="rounded-xl border border-slate-200 bg-white p-6">
           <div className="mb-4 flex items-center gap-2.5 border-b border-slate-100 pb-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#EA580C]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-[#D49700]">
               <Building2 className="h-4 w-4" />
             </span>
             <h2 className="text-base font-bold text-slate-900">
@@ -256,7 +256,7 @@ export default function ReportTieringPage() {
         {/* Ringkasan Show Unit */}
         <div className="rounded-xl border border-slate-200 bg-white p-6">
           <div className="mb-4 flex items-center gap-2.5 border-b border-slate-100 pb-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#EA580C]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-[#D49700]">
               <CalendarCheck className="h-4 w-4" />
             </span>
             <h2 className="text-base font-bold text-slate-900">

@@ -58,7 +58,7 @@ export function VendorForm({ vendor }: { vendor?: VendorItem }) {
   };
 
   const inputBase =
-    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100 transition-colors";
+    "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100 transition-colors";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
@@ -75,7 +75,7 @@ export function VendorForm({ vendor }: { vendor?: VendorItem }) {
             {isEdit ? (
               <>
                 Edit Vendor —{" "}
-                <span className="font-mono text-[#EA580C]">{vendor?.id}</span>
+                <span className="font-mono text-[#D49700]">{vendor?.id}</span>
               </>
             ) : (
               "Create Vendor"
@@ -249,7 +249,7 @@ export function VendorForm({ vendor }: { vendor?: VendorItem }) {
             value={catatan}
             onChange={(e) => setCatatan(e.target.value)}
             placeholder="Catatan tambahan terkait vendor..."
-            className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-100 resize-none"
+            className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#F5B417] focus:outline-none focus:ring-2 focus:ring-amber-100 resize-none"
           />
         </div>
 
@@ -262,7 +262,7 @@ export function VendorForm({ vendor }: { vendor?: VendorItem }) {
           </Link>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E0A312] hover:bg-[#9A3412] text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             <Save className="w-4 h-4" />
             {isEdit ? "Simpan Data Vendor" : "Simpan Vendor"}

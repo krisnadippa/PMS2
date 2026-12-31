@@ -21,7 +21,7 @@ export function SyncMasterButton() {
     <button
       type="button"
       onClick={handleSync}
-      className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#EA580C]/40 bg-[#FFF7ED] px-3.5 text-sm font-semibold text-[#C2410C] transition-colors hover:bg-[#FFEDD5]"
+      className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#F5B417]/40 bg-amber-50 px-3.5 text-sm font-semibold text-[#B47B00] transition-colors hover:bg-[#FFEDD5]"
     >
       <RefreshCw className="h-4 w-4" />
       Sinkronkan Data

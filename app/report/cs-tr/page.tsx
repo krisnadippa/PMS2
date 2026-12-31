@@ -225,7 +225,7 @@ export default function LaporanBulananCsTrPage() {
           <button
             type="button"
             onClick={handlePreviewPdf}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:border-[#F5B417] hover:text-[#D49700]"
           >
             <FileText className="h-4 w-4 text-red-600" />
             Preview / Download PDF
@@ -272,7 +272,7 @@ export default function LaporanBulananCsTrPage() {
               <span className="text-xs font-medium text-slate-500">
                 Total Show Unit
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#EA580C]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-[#D49700]">
                 <CalendarCheck className="h-4 w-4" />
               </span>
             </div>
@@ -395,7 +395,7 @@ export default function LaporanBulananCsTrPage() {
                         {formatRp(parseRp(w.hargaTotal))}
                       </td>
                       <td className="px-4 py-3">
-                        <span className="rounded bg-[#FFF7ED] px-2 py-0.5 text-[11px] font-semibold text-[#C2410C]">
+                        <span className="rounded bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-[#B47B00]">
                           {w.kodePembayaran}
                         </span>
                       </td>
